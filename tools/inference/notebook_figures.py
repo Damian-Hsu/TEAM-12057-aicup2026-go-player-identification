@@ -5,7 +5,8 @@ from math import ceil, floor
 from pathlib import Path
 
 import numpy as np
-from IPython.display import SVG
+
+from ..notebook_display import NotebookSVG
 
 
 INK, MUTED, TEAL, GRID = '#172c37', '#435966', '#08695e', '#ced9dd'
@@ -23,7 +24,7 @@ def _line(x1, y1, x2, y2, color=GRID, width=1):
 
 
 def _figure(title, subtitle, marks, caption, height):
-    return SVG(f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{height}" '
+    return NotebookSVG(f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{height}" '
                f'viewBox="0 0 780 {height}" style="max-width:100%;height:auto" role="img">'
                f'<title>{escape(title)}</title><desc>{escape(subtitle + "。" + caption)}</desc>'
                '<rect width="100%" height="100%" fill="#fff"/>'

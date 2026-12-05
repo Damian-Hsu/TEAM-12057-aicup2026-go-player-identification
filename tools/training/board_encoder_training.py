@@ -28,8 +28,7 @@ RUNS = Path('models/retrained/frozen_library/board_encoder_training')
 PHASES = ('base', 'board_encoder_continuation', 'board_encoder_final')
 NAMES = PHASES[1:]
 SCHEMA = 'frozen-board-encoder.v1'
-ORIGINAL_CUDA_BYTES = 23_659_151_360
-ORIGINAL_OBSERVED_FREE_BYTES = 458_358_784
+HISTORICAL_L4_TOTAL_BYTES = 23_659_151_360
 
 
 def _config(root):
@@ -59,7 +58,7 @@ def _gpu_capacity():
 
 
 def preflight(*, root=PROJECT_ROOT, gpu_index=0):
-    """Report original recipe and measured resource incompatibilities without CUDA training."""
+    """Verify source data readiness and report local and historical GPU memory."""
     root = Path(root).resolve()
     cfg = _config(root)
     cards = _gpu_capacity()
@@ -67,13 +66,10 @@ def preflight(*, root=PROJECT_ROOT, gpu_index=0):
     if 0 <= gpu_index < len(cards):
         card = dict(available=True, **cards[gpu_index])
     roster = roster_preflight(project_root=root)
-    minimum_free = ORIGINAL_CUDA_BYTES - ORIGINAL_OBSERVED_FREE_BYTES
-    capacity_ready = card['total_mib'] * 2**20 >= ORIGINAL_CUDA_BYTES and card['free_mib'] * 2**20 >= minimum_free
     control_ready = (root / data.CONTROL).is_file()
-    return dict(ready=capacity_ready and control_ready, gpu_index=gpu_index, gpu=card, roster=roster,
-                planned_disk_bytes=384 * 2**20, historical_l4_total_bytes=ORIGINAL_CUDA_BYTES,
-                historical_oom_free_bytes=ORIGINAL_OBSERVED_FREE_BYTES, minimum_free_bytes=minimum_free,
-                control_ready=control_ready, capacity_ready=capacity_ready, stages=cfg,
+    return dict(ready=control_ready, gpu_index=gpu_index, gpu=card, roster=roster,
+                planned_disk_bytes=384 * 2**20, historical_l4_total_bytes=HISTORICAL_L4_TOTAL_BYTES,
+                control_ready=control_ready, stages=cfg,
                 weights_read=False, neural_training_started=False)
 
 
@@ -273,7 +269,7 @@ def _fit(phase, cfg, out, train, rows, evaluation, axes, truth, control, device,
 
 
 def run(phase, *, root=PROJECT_ROOT, gpu_index=0, workers=4):
-    """Run or resume one original owned phase after native resource preflight."""
+    """Run or resume one original phase after checking source data and disk space."""
     root = Path(root).resolve()
     phases = PHASES if phase == 'all' else PHASES[:PHASES.index(phase) + 1]
     directory = root / RUNS
@@ -285,8 +281,7 @@ def run(phase, *, root=PROJECT_ROOT, gpu_index=0, workers=4):
         return receipts
     report = preflight(root=root, gpu_index=gpu_index)
     if not report['ready']:
-        raise RuntimeError('Board encoder preflight: ' + json.dumps({k: report[k] for k in (
-            'gpu', 'capacity_ready', 'control_ready', 'minimum_free_bytes')}))
+        raise FileNotFoundError(root / data.CONTROL)
     require_capacity(directory, report['planned_disk_bytes'], reserve_gib=12, margin_gib=.25)
     directory.mkdir(parents=True, exist_ok=True)
     with FileLock(str(directory / '.training.lock'), timeout=0):

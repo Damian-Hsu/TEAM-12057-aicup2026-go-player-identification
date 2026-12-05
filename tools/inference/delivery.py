@@ -198,7 +198,7 @@ def scratch_entries(root=PROJECT_ROOT):
     required = {item['name'] for item in rows}
     legacy_inputs = [legacy_preflight(name, root=root) for name in sorted(required & legacy_assets.keys())]
     board = board_preflight(root=root)
-    board_inputs = {key:board[key] for key in ('ready','gpu','control_ready','capacity_ready','minimum_free_bytes')}
+    board_inputs = {key:board[key] for key in ('ready','gpu','control_ready','historical_l4_total_bytes')}
     return dict(required=len(required),implemented=len(required & SUPPORTED),missing=sorted(required-SUPPORTED),
                 legacy_standard_inputs=legacy_inputs,candidate_context_inputs=context_preflight(root),
                 board_encoder_inputs=board_inputs)

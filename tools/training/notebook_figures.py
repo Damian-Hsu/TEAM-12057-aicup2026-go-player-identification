@@ -3,7 +3,8 @@
 from html import escape
 
 import numpy as np
-from IPython.display import SVG
+
+from ..notebook_display import NotebookSVG
 
 
 COLORS = ("#175779", "#bd542e", "#56723a")
@@ -47,7 +48,7 @@ def lines(title, series, *, xlabel, ylabel, zero=False):
         parts.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.8"/>'
                      f'<path d="M{legend_x},318h22" stroke="{color}" stroke-width="3"/>'
                      f'<text x="{legend_x+28}" y="323">{escape(label)}</text>')
-    return SVG("".join(parts) + "</svg>")
+    return NotebookSVG("".join(parts) + "</svg>")
 
 
 def validation_differences(labels, differences):
@@ -70,4 +71,4 @@ def validation_differences(labels, differences):
         parts.append(f'<text x="15" y="{y+13}">{escape(label)}</text>'
                      f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="16" fill="{fill}"/>'
                      f'<text x="671" y="{y+13}" text-anchor="end">{difference:+.3f}</text>')
-    return SVG("".join(parts) + "</svg>")
+    return NotebookSVG("".join(parts) + "</svg>")
