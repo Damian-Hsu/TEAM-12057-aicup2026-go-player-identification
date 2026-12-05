@@ -209,16 +209,23 @@ tar -xf replay.tar -C _features
 | `submission/` | 競賽實際上傳的原提交檔與比對報告，見[說明](submission/README.md) |
 | `models/` | 以功能命名的原提交權重、配套統計、版本化上游依賴與設定 |
 | `tools/` | 正式前處理、抽取、訓練、驗證、推論、聚合與集成程式 |
-| `_features/index.sqlite` | 特徵查找、覆蓋與來源的唯一主索引 |
-| `_features/katago_teacher/` | 標準網路特徵與盤級聚合 |
-| `_features/katago_humansl_3k/`、`katago_humansl_9d/` | 各自配方的人類策略特徵 |
-| `_features/replay/` | 與特徵配方對應的回放資料 |
-| `_features/inference/` | 每次重新推論的中間結果 |
-| `_features/recovery/` | 執行環境、名單與展開的輸入檔 |
-| `_features/validation/`、`audits/` | 驗證輸出與核對紀錄 |
-| `_training/` | 官方 v1.1 訓練資料與名單，獨立重訓時使用 |
 | `models/retrained/` | 新重建的權重、統計及訓練紀錄 |
-| `_logs/`、`_submissions/` | 日誌、新 CSV 及比較報告 |
+
+底線開頭的目錄由程式下載或產生，不進 git。特徵包由 `tools.preprocessing.download_features()` 從 Drive 安裝到 `_features/`，各包的檔名、大小、SHA-256 與內含目錄記在[特徵包清冊](models/ensemble/feature_archives.json)。
+
+| 路徑 | 內容 | 來源 |
+|---|---|---|
+| `_features/index.sqlite`（含 `-shm`、`-wal`） | 特徵主索引：每份分片的配方、資料集、池別、盤 ID、棋色、手序與 SHA-256，由 [index](tools/features/index.py) 與 `features.FeatureReader` 讀取 | Drive `index.sqlite` |
+| `_features/library_index.json` | 各配方、資料集與池別的分片清單 | Drive `library_index.json` |
+| `_features/katago_teacher/` | Teacher 網路的逐手與盤級特徵，分 `training/`、`validation/`、`official/` | Drive `katago_teacher_*.tar`、`validation.tar` |
+| `_features/katago_humansl_3k/`、`katago_humansl_9d/` | HumanSL 3K、9D 兩個棋力條件的特徵，同樣分三個資料集 | Drive `katago_humansl_*.tar`、`validation.tar` |
+| `_features/replay/` | 依規則、資料集與池別整理的棋譜回放 | Drive `replay.tar` |
+| `_features/inference/` | 每次推論的分數與中間結果，按池分為 `pub/`、`priv/`、`pub2/`、`priv2/` | [Pipeline](tools/pipeline.py) 推論時寫入 |
+| `_features/recovery/` | 名單、展開的輸入檔、下載暫存與容量估算；重訓前置的名單、核對紀錄與集成擬合用的模擬分數 | 名單生成與推論前置步驟；Release `training-prerequisites.zip` |
+| `_features/validation/`、`audits/` | 驗證輸出與核對紀錄 | 核對程式 |
+| `_training/` | 官方 v1.1 訓練資料與名單，獨立重訓時使用 | `preprocessing.download_training()` |
+| `_submissions/` | 每次推論的 1,600 題 CSV（預設 `submitted_<時間>_<識別碼>.csv`，可由 `run_delivery(output=...)` 指定）與同名 `.comparison.json`（合法性檢查；指定參考檔時另含按池與 Q 的逐題比較） | [submission](tools/inference/submission.py)、[validate](tools/validate/submission.py) |
+| `_logs/` | 執行日誌 | 各入口 |
 
 特徵依「抽取器 → 訓練／驗證／官方 → 池別」分類，Public 與 Private 分開存放。同一盤棋的不同抽取配方分別入庫，每個使用端讀自己的配方。歷史匯入保留原始來源、SHA、SGF／棋色／逐手軸與未知欄位。
 

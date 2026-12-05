@@ -5,9 +5,7 @@ __pycache__/
 # Regenerable products (underscore folders): downloaded or rebuilt by tools/
 /_training/
 /_features/*
-!/_features/README.md
 /_submissions/*
-!/_submissions/README.md
 
 # Release attachments: keep text settings and licenses in the repository.
 /models/**
