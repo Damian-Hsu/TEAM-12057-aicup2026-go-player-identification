@@ -1,0 +1,17 @@
+{
+  "origin": "versioned_historical_training_selection",
+  "roster_generation_rebuilt": false,
+  "roster": {
+    "path": "source_rows.parquet",
+    "sha256": "cc16e8d00a1c2028fd2f866725733a271febfdacf1ef3751f7dda99b31402585"
+  },
+  "games": 60207,
+  "players": 1733,
+  "selection_seed": 20261121,
+  "selection_order": "Initial source sampling precedes later player-role filters",
+  "generator": "tools/preprocessing/rosters/metric_source_selection.py",
+  "unresolved": [
+    "Exact parent-role and availability input binding for full roster regeneration"
+  ],
+  "historical_weights_used": false
+}

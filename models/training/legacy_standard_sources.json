@@ -1,0 +1,111 @@
+{
+  "data_policy": "verified_frozen_feature_library",
+  "directory": "_features/katago_teacher/training/historical_original_standard_training",
+  "index": {
+    "path": "teacher_index.parquet",
+    "sha256": "80c078743a1a771dfe7b969a6acb18a4a65a1ddab026e8533a7db4e0290c8c54",
+    "bytes": 80551800
+  },
+  "allmoves": {
+    "train": {
+      "games": 148125,
+      "manifest": {
+        "path": "encoded_allmoves/train/manifest.json",
+        "sha256": "1d13bb723efe65b5438b1f24b1e83814617b117c86d5d308908711eb35fff193",
+        "bytes": 1081
+      },
+      "rows": {
+        "path": "encoded_allmoves/train/row_id.npy",
+        "sha256": "de09c42c4779f34cf11bd3cbd4784686bddce82785f12d7d0e9c8d18bdd8493f",
+        "bytes": 1185128
+      },
+      "counts": {
+        "path": "encoded_allmoves/train/bin_count.npy",
+        "sha256": "507a0961047c9ad9f2a2ba7970c1af3a392e08230be9eac6ed2c8e33f07c2199",
+        "bytes": 5925128
+      },
+      "sums": {
+        "path": "encoded_allmoves/train/bin_sum.npy",
+        "sha256": "2c7c4bed5e19a28fe2c286bfe0c409e6eb49235522ffc017a8924e47fb3a6dfc",
+        "bytes": 4550400128
+      }
+    },
+    "internal": {
+      "games": 48000,
+      "manifest": {
+        "path": "encoded_allmoves/internal/manifest.json",
+        "sha256": "3d3de1b64c1c89bc397244b4947425ac23983f2259d5c5098b1914185e948b4d",
+        "bytes": 880
+      },
+      "rows": {
+        "path": "encoded_allmoves/internal/row_id.npy",
+        "sha256": "ffe89072e7491aa832ff829f4e96343c28ee524fec3d2f27eb69724b2953d724",
+        "bytes": 384128
+      },
+      "counts": {
+        "path": "encoded_allmoves/internal/bin_count.npy",
+        "sha256": "668482eff31e281e26350a3ff576f3dc5119185894b979bfe9f14d5a994123e3",
+        "bytes": 1920128
+      },
+      "sums": {
+        "path": "encoded_allmoves/internal/bin_sum.npy",
+        "sha256": "0f3aa64e3b6631a4053c36829148f5de317e354a5061cd60581b4a3975bcbd1a",
+        "bytes": 1474560128
+      }
+    },
+    "dev": {
+      "games": 48000,
+      "manifest": {
+        "path": "encoded_allmoves/dev/manifest.json",
+        "sha256": "3d3e6a3f6d7f1dcf064c4e56b2960e0aeb808d3afdbcbb0e31a031341a235fdd",
+        "bytes": 830
+      },
+      "rows": {
+        "path": "encoded_allmoves/dev/row_id.npy",
+        "sha256": "3f63d476e50537081dca980d76581d6645f6885ae067691371994d0e7df7d51b",
+        "bytes": 384128
+      },
+      "counts": {
+        "path": "encoded_allmoves/dev/bin_count.npy",
+        "sha256": "2bd6b5bf44230d3a3a101bf9fb9612a5ea800960c4c8a72b1636081f2747ac8c",
+        "bytes": 1920128
+      },
+      "sums": {
+        "path": "encoded_allmoves/dev/bin_sum.npy",
+        "sha256": "9ce67dd95214f51a06fa16b58292d8e1dca732773209d3e435964a098cf12cd7",
+        "bytes": 1474560128
+      }
+    }
+  },
+  "sampled": {
+    "train": {
+      "games": 148125,
+      "rows": {
+        "path": "features/el_train_rows.npy",
+        "sha256": "de09c42c4779f34cf11bd3cbd4784686bddce82785f12d7d0e9c8d18bdd8493f",
+        "bytes": 1185128
+      },
+      "values": {
+        "path": "features/ms_train.npy",
+        "sha256": "4da98309f8c7898abdcc4cdb040efeed005c31e7fee00b9e30f215665a775dd4",
+        "bytes": 910080128
+      }
+    },
+    "pool": {
+      "games": 96000,
+      "rows": {
+        "path": "features/el_pool_rows.npy",
+        "sha256": "0affabed8c09438dc31ab13277efb6089a3d869e967f0f9e44fba1128f3bc71f",
+        "bytes": 768128
+      },
+      "values": {
+        "path": "features/ms_pool.npy",
+        "sha256": "ab4588093a096a49732fafbd8ab07cd20648af57a1514e293db7e137d9429058",
+        "bytes": 589824128
+      }
+    }
+  },
+  "games": 244125,
+  "classes": 6978,
+  "same_row_id_union": true
+}

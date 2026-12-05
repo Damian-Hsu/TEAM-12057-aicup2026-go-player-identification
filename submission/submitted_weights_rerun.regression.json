@@ -1,0 +1,709 @@
+{
+  "passed": true,
+  "procedure": "Compare the official CSVs; recompute the four pool rankings from this run?s final scores; compare aligned stage outputs with an earlier rerun.",
+  "start_time": "2026-12-05T11:17:12+08:00",
+  "end_time": "2026-12-05T12:39:36+08:00",
+  "elapsed_seconds": 4944.14,
+  "csv": "submitted_weights_rerun.csv",
+  "csv_sha256": "70ada8d92ed02fb96f75e0903ca2a81fd1fb060118f71e890a8a36157e451032",
+  "reference": "S045_submission_V2.csv",
+  "reference_csv_sha256": "4574860126366e957f871ba1ad947ed78f2a056b043d74c30473c868fb410005",
+  "legal_questions": 1600,
+  "all_rankings_match_this_run_scores": true,
+  "pools": {
+    "pub": {
+      "rankings_recalculated": 400,
+      "candidate_count": 400,
+      "top1_matches": 400,
+      "ordered_top5_matches": 400
+    },
+    "priv": {
+      "rankings_recalculated": 400,
+      "candidate_count": 400,
+      "top1_matches": 400,
+      "ordered_top5_matches": 400
+    },
+    "pub2": {
+      "rankings_recalculated": 400,
+      "candidate_count": 600,
+      "top1_matches": 399,
+      "ordered_top5_matches": 397,
+      "previous_rerun_stage_comparison": {
+        "temporal_balanced2000.npz": {
+          "game_logits": {
+            "exact": false,
+            "max_absolute_difference": 2.5272369384765625e-05
+          },
+          "game_keys": {
+            "exact": true
+          },
+          "game_color": {
+            "exact": true
+          },
+          "checkpoint_sha256": {
+            "exact": true
+          }
+        },
+        "temporal_residual1000.npz": {
+          "game_logits": {
+            "exact": false,
+            "max_absolute_difference": 2.384185791015625e-05
+          },
+          "game_keys": {
+            "exact": true
+          },
+          "game_color": {
+            "exact": true
+          },
+          "checkpoint_sha256": {
+            "exact": true
+          }
+        },
+        "cnn_scores.npz": {
+          "standard_temporal": {
+            "exact": false,
+            "max_absolute_difference": 0.02974588556835478
+          },
+          "temporal_cosine_a": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cosine_b": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_deep50": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_tuned_a": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_tuned_b": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "reference_moves.npz": {
+          "reference_embedding": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "reference_move_match": {
+            "exact": false,
+            "max_absolute_difference": 6.566074371337891
+          },
+          "reference_move_shortlist": {
+            "exact": false
+          }
+        },
+        "evidence/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "relation_main/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "relation_auxiliary/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "selected/scores.npz": {
+          "paired_logits_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "paired_logits_hellinger_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cnn_residual_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cnn_additive_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "surprisal_stratified_choice_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "phase_stratified_choice_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_supervector_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "rare_corner_sequence_bm25_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "sgf_choice_early_fusion_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_supervector_ce_correction_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "wide_context_vlad_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "context_occupancy_ce_correction_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_fisher_vector_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_fisher_vector_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "cnn_reference_ce_adaptive_normalization_correction_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "dual_vlad_rbf_normalization_correction_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "paired_policy_cnn_cross_color_subspace_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "dual_vlad_within_color_plda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_choice_vlad_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_behavior_dynamics_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "length_weighted_choice_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_lda_cosine_score_mean_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "query_aware_choice_bayes_plda_q5": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "whole_board_opening_tfidf_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_kernel_gplda_q5": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "sgf_macro_board_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_diagonal_covariance_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "joint_multimodal_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_choice_mean_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "context_conditioned_move_matching_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "reverse_reference_game_matching_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "forward_query_game_matching_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "foundation/scores.npz": {
+          "refinement_foundation": {
+            "exact": false,
+            "max_absolute_difference": 0.28683328311985656
+          }
+        }
+      }
+    },
+    "priv2": {
+      "rankings_recalculated": 400,
+      "candidate_count": 600,
+      "top1_matches": 400,
+      "ordered_top5_matches": 396,
+      "previous_rerun_stage_comparison": {
+        "temporal_balanced2000.npz": {
+          "game_logits": {
+            "exact": false,
+            "max_absolute_difference": 2.47955322265625e-05
+          },
+          "game_keys": {
+            "exact": true
+          },
+          "game_color": {
+            "exact": true
+          },
+          "checkpoint_sha256": {
+            "exact": true
+          }
+        },
+        "temporal_residual1000.npz": {
+          "game_logits": {
+            "exact": false,
+            "max_absolute_difference": 2.014636993408203e-05
+          },
+          "game_keys": {
+            "exact": true
+          },
+          "game_color": {
+            "exact": true
+          },
+          "checkpoint_sha256": {
+            "exact": true
+          }
+        },
+        "cnn_scores.npz": {
+          "standard_temporal": {
+            "exact": false,
+            "max_absolute_difference": 0.025588428293342402
+          },
+          "temporal_cosine_a": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cosine_b": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_deep50": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_tuned_a": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_tuned_b": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "reference_moves.npz": {
+          "reference_embedding": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "reference_move_match": {
+            "exact": false,
+            "max_absolute_difference": 8.115614891052246
+          },
+          "reference_move_shortlist": {
+            "exact": false
+          }
+        },
+        "evidence/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "relation_main/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "relation_auxiliary/scores.npz": {
+          "scores": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "selected/scores.npz": {
+          "paired_logits_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "paired_logits_hellinger_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cnn_residual_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "temporal_cnn_additive_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "surprisal_stratified_choice_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "phase_stratified_choice_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_supervector_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "rare_corner_sequence_bm25_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "sgf_choice_early_fusion_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_supervector_ce_correction_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "wide_context_vlad_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "context_occupancy_ce_correction_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_fisher_vector_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_fisher_vector_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "cnn_reference_ce_adaptive_normalization_correction_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "dual_vlad_rbf_normalization_correction_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "paired_policy_cnn_cross_color_subspace_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "dual_vlad_within_color_plda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_choice_vlad_gplda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_behavior_dynamics_gplda_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "length_weighted_choice_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_lda_cosine_score_mean_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "query_aware_choice_bayes_plda_q5": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "whole_board_opening_tfidf_gplda_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_kernel_gplda_q5": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "sgf_macro_board_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "choice_diagonal_covariance_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "joint_multimodal_ce_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "expert_choice_mean_bayes_plda_q1": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "context_conditioned_move_matching_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "reverse_reference_game_matching_q2": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          },
+          "forward_query_game_matching_q3": {
+            "exact": true,
+            "max_absolute_difference": 0.0
+          }
+        },
+        "foundation/scores.npz": {
+          "refinement_foundation": {
+            "exact": false,
+            "max_absolute_difference": 0.30877930347629456
+          }
+        }
+      }
+    }
+  },
+  "first_rank_difference": {
+    "question_id": "pub2_q_0272",
+    "original_first": "pub2_p_0062",
+    "rerun_first": "pub2_p_0093",
+    "score_margin_rerun_first_minus_original_first": 1.354464750447093e-05,
+    "same_candidate_margin_in_previous_rerun": -0.0001205832199411283
+  },
+  "numeric_isolation": {
+    "method": "Compare explicit ID axes; replay final arithmetic in memory with previous-run values selected only for comparison.",
+    "pools": {
+      "pub2": {
+        "changed_final_inputs": [
+          "standard_temporal",
+          "reference_move_match",
+          "refinement_foundation"
+        ],
+        "unchanged_final_inputs": [
+          "temporal_cosine_a",
+          "temporal_cosine_b",
+          "temporal_deep50",
+          "temporal_tuned_a",
+          "temporal_tuned_b",
+          "reference_embedding",
+          "evidence_ensemble",
+          "relation_main",
+          "relation_auxiliary",
+          "rank_density",
+          "bf_sqrt_surprisal",
+          "bf_ply80",
+          "context_match",
+          "reference_length_logz",
+          "query_target_moves",
+          "paired_logits_gplda_q1",
+          "paired_logits_hellinger_q2",
+          "context_conditioned_move_matching_q3",
+          "reverse_reference_game_matching_q2",
+          "forward_query_game_matching_q3",
+          "surprisal_stratified_choice_ce_q1",
+          "phase_stratified_choice_gplda_q2",
+          "choice_supervector_gplda_q3",
+          "temporal_cnn_residual_q1",
+          "temporal_cnn_additive_q2",
+          "rare_corner_sequence_bm25_q1",
+          "sgf_choice_early_fusion_gplda_q2",
+          "choice_supervector_ce_correction_q3",
+          "wide_context_vlad_gplda_q1",
+          "context_occupancy_ce_correction_q2",
+          "choice_fisher_vector_gplda_q1",
+          "choice_fisher_vector_gplda_q3",
+          "cnn_reference_ce_adaptive_normalization_correction_q2",
+          "dual_vlad_rbf_normalization_correction_q3",
+          "expert_choice_vlad_gplda_q1",
+          "expert_behavior_dynamics_gplda_q2",
+          "whole_board_opening_tfidf_gplda_q3",
+          "choice_kernel_gplda_q5",
+          "length_weighted_choice_bayes_plda_q1",
+          "choice_lda_cosine_score_mean_q3",
+          "query_aware_choice_bayes_plda_q5",
+          "paired_policy_cnn_cross_color_subspace_q1",
+          "dual_vlad_within_color_plda_q3",
+          "sgf_macro_board_ce_q1",
+          "choice_diagonal_covariance_bayes_plda_q1",
+          "expert_choice_mean_bayes_plda_q1",
+          "joint_multimodal_ce_q1",
+          "refinement_cosine_baseline",
+          "refinement_reference_length_logz"
+        ],
+        "changed_foundation_input_sha": [
+          "cnn_scores.npz",
+          "latent_support/scores.npz",
+          "reference_moves.npz"
+        ],
+        "shortlist_order_changed_questions": 400,
+        "shortlist_membership_changed_questions": 69,
+        "counterfactuals": {
+          "all_new": {
+            "matches_rerun_ordered": 400,
+            "matches_previous_rerun_ordered": 395,
+            "max_score_diff_from_previous_rerun": 0.3365043892388041,
+            "max_score_diff_from_rerun": 0.0,
+            "q0272_score_margin_after_minus_before": 1.354464750447093e-05
+          },
+          "only_previous_standard_temporal": {
+            "matches_rerun_ordered": 397,
+            "matches_previous_rerun_ordered": 398,
+            "max_score_diff_from_previous_rerun": 0.335979271338983,
+            "max_score_diff_from_rerun": 0.005240456501542645,
+            "q0272_score_margin_after_minus_before": -9.807998667854534e-05
+          },
+          "only_previous_move_match": {
+            "matches_rerun_ordered": 400,
+            "matches_previous_rerun_ordered": 395,
+            "max_score_diff_from_previous_rerun": 0.0528840590037134,
+            "max_score_diff_from_rerun": 0.2836203302350907,
+            "q0272_score_margin_after_minus_before": 1.35450664995318e-05
+          },
+          "only_previous_foundation": {
+            "matches_rerun_ordered": 399,
+            "matches_previous_rerun_ordered": 396,
+            "max_score_diff_from_previous_rerun": 0.2841545022364521,
+            "max_score_diff_from_rerun": 0.05234988700235199,
+            "q0272_score_margin_after_minus_before": -8.959003751751737e-06
+          },
+          "all_previous_standard_cnn_descendants": {
+            "matches_rerun_ordered": 395,
+            "matches_previous_rerun_ordered": 400,
+            "max_score_diff_from_previous_rerun": 0.0,
+            "max_score_diff_from_rerun": 0.3365043892388041,
+            "q0272_score_margin_after_minus_before": -0.0001205832199411283
+          }
+        }
+      },
+      "priv2": {
+        "changed_final_inputs": [
+          "standard_temporal",
+          "reference_move_match",
+          "refinement_foundation"
+        ],
+        "unchanged_final_inputs": [
+          "temporal_cosine_a",
+          "temporal_cosine_b",
+          "temporal_deep50",
+          "temporal_tuned_a",
+          "temporal_tuned_b",
+          "reference_embedding",
+          "evidence_ensemble",
+          "relation_main",
+          "relation_auxiliary",
+          "rank_density",
+          "bf_sqrt_surprisal",
+          "bf_ply80",
+          "context_match",
+          "reference_length_logz",
+          "query_target_moves",
+          "paired_logits_gplda_q1",
+          "paired_logits_hellinger_q2",
+          "context_conditioned_move_matching_q3",
+          "reverse_reference_game_matching_q2",
+          "forward_query_game_matching_q3",
+          "surprisal_stratified_choice_ce_q1",
+          "phase_stratified_choice_gplda_q2",
+          "choice_supervector_gplda_q3",
+          "temporal_cnn_residual_q1",
+          "temporal_cnn_additive_q2",
+          "rare_corner_sequence_bm25_q1",
+          "sgf_choice_early_fusion_gplda_q2",
+          "choice_supervector_ce_correction_q3",
+          "wide_context_vlad_gplda_q1",
+          "context_occupancy_ce_correction_q2",
+          "choice_fisher_vector_gplda_q1",
+          "choice_fisher_vector_gplda_q3",
+          "cnn_reference_ce_adaptive_normalization_correction_q2",
+          "dual_vlad_rbf_normalization_correction_q3",
+          "expert_choice_vlad_gplda_q1",
+          "expert_behavior_dynamics_gplda_q2",
+          "whole_board_opening_tfidf_gplda_q3",
+          "choice_kernel_gplda_q5",
+          "length_weighted_choice_bayes_plda_q1",
+          "choice_lda_cosine_score_mean_q3",
+          "query_aware_choice_bayes_plda_q5",
+          "paired_policy_cnn_cross_color_subspace_q1",
+          "dual_vlad_within_color_plda_q3",
+          "sgf_macro_board_ce_q1",
+          "choice_diagonal_covariance_bayes_plda_q1",
+          "expert_choice_mean_bayes_plda_q1",
+          "joint_multimodal_ce_q1",
+          "refinement_cosine_baseline",
+          "refinement_reference_length_logz"
+        ],
+        "changed_foundation_input_sha": [
+          "cnn_scores.npz",
+          "latent_support/scores.npz",
+          "reference_moves.npz"
+        ],
+        "shortlist_order_changed_questions": 399,
+        "shortlist_membership_changed_questions": 62,
+        "counterfactuals": {
+          "all_new": {
+            "matches_rerun_ordered": 400,
+            "matches_previous_rerun_ordered": 396,
+            "max_score_diff_from_previous_rerun": 0.38854328365336577,
+            "max_score_diff_from_rerun": 0.0
+          },
+          "only_previous_standard_temporal": {
+            "matches_rerun_ordered": 396,
+            "matches_previous_rerun_ordered": 400,
+            "max_score_diff_from_previous_rerun": 0.3867114693355398,
+            "max_score_diff_from_rerun": 0.004789431749761652
+          },
+          "only_previous_move_match": {
+            "matches_rerun_ordered": 399,
+            "matches_previous_rerun_ordered": 395,
+            "max_score_diff_from_previous_rerun": 0.054832225903317156,
+            "max_score_diff_from_rerun": 0.3337110577500486
+          },
+          "only_previous_foundation": {
+            "matches_rerun_ordered": 399,
+            "matches_previous_rerun_ordered": 397,
+            "max_score_diff_from_previous_rerun": 0.33556358173076917,
+            "max_score_diff_from_rerun": 0.0529797019225966
+          },
+          "all_previous_standard_cnn_descendants": {
+            "matches_rerun_ordered": 396,
+            "matches_previous_rerun_ordered": 400,
+            "max_score_diff_from_previous_rerun": 0.0,
+            "max_score_diff_from_rerun": 0.38854328365336577
+          }
+        }
+      }
+    }
+  },
+  "verified_standard_cnn_runtime": {
+    "batch_size": 64,
+    "precision": "float32",
+    "cudnn_benchmark": true,
+    "allow_tf32": false,
+    "same_parameter_files": true,
+    "same_packed_feature_bytes": true,
+    "same_game_keys_and_colors": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "origin": "historical_execution_parameters",
+  "seed": 20261233,
+  "source_roles": [
+    "dev",
+    "test"
+  ],
+  "source_manifest_sha256": "11ebc3c9353a2caf5fd8c344c8990763a9c2e59ab584b94ea14dae4be043baf9",
+  "feature_values_included": false,
+  "reference_outputs_included": false,
+  "original_study_revision": "unknown"
+}

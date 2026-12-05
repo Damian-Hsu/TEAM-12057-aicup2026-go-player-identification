@@ -1,0 +1,29 @@
+{
+  "schema": "extended-reference-inputs.v1",
+  "episode_minimum_games": 15,
+  "inputs": {
+    "reference_contract": {
+      "path": "_features/recovery/rosters/capped_reference_inputs/common_keys.parquet",
+      "sha256": "04da4c37fd3029bbc0493f6a8de88c0f2e9179c0376bcb9ec3ad1cd850ff2806"
+    },
+    "reference_receipt": {
+      "path": "_features/recovery/rosters/capped_reference_inputs/receipt.json",
+      "sha256": "78375ce58942eb1749d74bcd372fb7db628d8838b39ce41ac7fecc142eb792cb"
+    },
+    "role_selection": {
+      "path": "_features/recovery/rosters/role_reference_inputs/selection.parquet",
+      "sha256": "28bd57ac85bf511f26a68c6f1db6aaade6634353ddefc53e984f7f57f7ed75c7"
+    },
+    "role_games": {
+      "path": "_features/recovery/rosters/role_reference_inputs/games.parquet",
+      "sha256": "dd5b80d9cf804cdcfc85fabd8de5f1a85ff2d471c2f060a2790cd244c6d429cd"
+    },
+    "role_receipt": {
+      "path": "_features/recovery/rosters/role_reference_inputs/receipt.json",
+      "sha256": "5db68e1917a02ce49a40a87210bbafee6828f5d8b0c2316996155e775295ad45"
+    }
+  },
+  "retrieved_source_sha256": "0c8dd85597c1852e55f539b28e2a9dff8738711c23322ae9fc99504b6380dbc1",
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}

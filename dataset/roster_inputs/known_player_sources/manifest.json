@@ -1,0 +1,26 @@
+{
+  "schema": "known-player-source-metadata.v1",
+  "feature_values_included": false,
+  "output_cohorts_included": false,
+  "upstream_selection_rebuilt": false,
+  "exclusion_pool": {
+    "path": "exclusion_pool.json",
+    "sha256": "f6b6fde92040b84118d1d9d139cabc8294ced76c70cf5d8b7cea872c3aab60e8",
+    "records": 1000,
+    "source_sha256": "2c0dba346e6ac718fabb9a0a5a17c268be84962012edfa11ad7ddecb4cb93dbc",
+    "projection": "train_players and train_targets arrays only, retain original order"
+  },
+  "validation_pool": {
+    "path": "validation_pool.jsonl.gz",
+    "sha256": "e1b756b8d4736402ad5d523b94460045ecd396da382953b47420e87f26a59bd4",
+    "records": 19480,
+    "source_sha256": "51ce163808e55d2e8a2c4c06b4fe2bd2190d9db253633bd3489e6648e5c30eb6",
+    "projection": "role equals validation; key and dual SGF SHA only, retain original order"
+  },
+  "original_selection_code_sha256": "5a9f37e6628dddfdbcaa65073ceb04a147040a2d94c3a00792b4bfd15c78f6fd",
+  "original_transfer_code_sha256": "bc4b6805585b45d383c7551ebe1f800ecb2e76a1b5bc7680dd64205af3678762",
+  "unresolved": [
+    "Upstream exclusion pool selection and validation pool selection are versioned inputs",
+    "Original inventory own-turn equals legal-turn gate is not rebuilt here"
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "schema": "board-encoder-training-history.v1",
+  "source_kind": "original_training_metadata",
+  "evaluation_pool": "internal",
+  "evaluation_metric": "mean exponential top-five utility",
+  "internal_weight1": "control score + one times board-encoder cosine score",
+  "internal_alone": "board-encoder cosine score",
+  "base_optimizer": {
+    "name": "AdamW",
+    "lr": 0.002,
+    "weight_decay": 0.01
+  },
+  "initialization": [
+    "new weights",
+    "base.last: model state only",
+    "board_encoder_continuation.last: model, optimizer, scheduler and random states"
+  ],
+  "stages": [
+    {
+      "stage": "base",
+      "config": {
+        "data_seed": 20261225,
+        "model_seed": 20261226,
+        "steps": 12000,
+        "warmup": 500,
+        "every": 1000,
+        "players": 128,
+        "games": 2,
+        "moves": 24,
+        "device": "cuda",
+        "channels": 128,
+        "blocks": 6,
+        "precision": "bf16",
+        "cudnn_benchmark": true,
+        "torch": "2.14.1+cu130",
+        "data_sha256": "e981498b3065ca16b3eb8bcdaa93b2238711f327f423025d116d4a10c461bbf5",
+        "positions": 40861230,
+        "training_games": 366516,
+        "training_players": 5904
+      },
+      "history": [
+        {
+          "step": 1000,
+          "internal_alone": 0.005170256768141495,
+          "internal_weight1": 0.5335225349765097
+        },
+        {
+          "step": 2000,
+          "internal_alone": 0.0040693986977294585,
+          "internal_weight1": 0.5348241855565602
+        },
+        {
+          "step": 3000,
+          "internal_alone": 0.008993894125326063,
+          "internal_weight1": 0.534656667942218
+        },
+        {
+          "step": 4000,
+          "internal_alone": 0.028026843926464765,
+          "internal_weight1": 0.538196532563556
+        },
+        {
+          "step": 5000,
+          "internal_alone": 0.023857139663141153,
+          "internal_weight1": 0.5478501602128368
+        },
+        {
+          "step": 6000,
+          "internal_alone": 0.05933527693179718,
+          "internal_weight1": 0.5419400582512468
+        },
+        {
+          "step": 7000,
+          "internal_alone": 0.10181201280373468,
+          "internal_weight1": 0.5514675267527842
+        },
+        {
+          "step": 8000,
+          "internal_alone": 0.15557436962374271,
+          "internal_weight1": 0.562368417491856
+        },
+        {
+          "step": 9000,
+          "internal_alone": 0.17769707908436877,
+          "internal_weight1": 0.5667762784638071
+        },
+        {
+          "step": 10000,
+          "internal_alone": 0.2053919584389135,
+          "internal_weight1": 0.5744365531717895
+        },
+        {
+          "step": 11000,
+          "internal_alone": 0.22137326332039664,
+          "internal_weight1": 0.5764074045142185
+        },
+        {
+          "step": 12000,
+          "internal_alone": 0.2297686214112122,
+          "internal_weight1": 0.5774063455164528
+        }
+      ],
+      "selected_step": 10000,
+      "last_step": 12000,
+      "selection": "internal_weight1 效用改善超過 0.003 的最佳步",
+      "selected_checkpoint_sha256": "e86185bfa8411dee3a159b63f71418050ee0ebad4c5117562dbee941f333d430",
+      "last_checkpoint_sha256": "a573ea663eaee2bd08f3c3e4dce7823d3a21618e5d0ee1ef174887dfcaa098bf",
+      "receipt_sha256": "9feebaa45929a3d7dc7c3115982cb30b8a788a279af805aeb441d0dbe73ef053",
+      "config_sha256": "41f8a07d543ee16d7724b2688c9ae3e042bd10197a2208dee7f13b961f89eef9",
+      "history_sha256": "bc7e5e2d84947b74f911afcb11f41e89d15d8f569a087d7795b71ad1dec64f71",
+      "training_source_sha256": "b9dcd54df5a6a6cf2189b7d1969dda33b61ea02028b444da3be31a40171703ac"
+    },
+    {
+      "stage": "board_encoder_continuation",
+      "config": {
+        "data_seed": 20261227,
+        "model_seed": 20261228,
+        "steps": 36000,
+        "warmup": 300,
+        "every": 2000,
+        "lr": 0.001,
+        "patience_from": 6000,
+        "export_train": 8,
+        "init_sha256": "a573ea663eaee2bd08f3c3e4dce7823d3a21618e5d0ee1ef174887dfcaa098bf",
+        "players": 128,
+        "games": 2,
+        "moves": 24,
+        "device": "cuda",
+        "channels": 128,
+        "blocks": 6,
+        "precision": "bf16",
+        "cudnn_benchmark": true,
+        "torch": "2.14.1+cu130",
+        "data_sha256": "e981498b3065ca16b3eb8bcdaa93b2238711f327f423025d116d4a10c461bbf5",
+        "positions": 40861230,
+        "training_games": 366516,
+        "training_players": 5904
+      },
+      "history": [
+        {
+          "step": 2000,
+          "internal_alone": 0.2612455470107273,
+          "internal_weight1": 0.5776089279354624
+        },
+        {
+          "step": 4000,
+          "internal_alone": 0.31223109920406317,
+          "internal_weight1": 0.579004332038148
+        },
+        {
+          "step": 6000,
+          "internal_alone": 0.35154188295237193,
+          "internal_weight1": 0.5840147252525396
+        },
+        {
+          "step": 8000,
+          "internal_alone": 0.39992963641127005,
+          "internal_weight1": 0.5838276526299624
+        },
+        {
+          "step": 10000,
+          "internal_alone": 0.3824632186914668,
+          "internal_weight1": 0.5821649348322908
+        },
+        {
+          "step": 12000,
+          "internal_alone": 0.41297342517028335,
+          "internal_weight1": 0.5820765306391416
+        }
+      ],
+      "selected_step": 6000,
+      "last_step": 12000,
+      "selection": "internal_weight1 效用改善超過 0.003 的最佳步",
+      "selected_checkpoint_sha256": "ccf1d9f929a938ec74a0a0d04592aa3ba98b0d9f72cc3529c1f9ca8957c81461",
+      "last_checkpoint_sha256": "40080d47eaa8286a7964607caf39a09570a24832d3a8f10ffc0d7ddf7aac4382",
+      "receipt_sha256": "7e90cf8fb44e887b7ae52a876edca767db9141693f267ff8e6e9c9a0e8ed5734",
+      "config_sha256": "5fb56b7045f5627ccc54f664873aba7e1142811e7cb9a980d58bd410f4f39192",
+      "history_sha256": "cfb74d710209586e0fca9ce7347443b6cfc5a325761f220adad17184fa5068ec",
+      "training_source_sha256": "1d2e4909fa3088679e44a495fc503b2f71b34a36b8709e3cd23596e26d058f61"
+    },
+    {
+      "stage": "board_encoder_final",
+      "config": {
+        "data_seed": 20261227,
+        "model_seed": 20261228,
+        "steps": 36000,
+        "warmup": 300,
+        "every": 2000,
+        "lr": 0.001,
+        "patience_from": 6000,
+        "export_train": 8,
+        "init_sha256": null,
+        "patience": 999,
+        "select": "last",
+        "resume_from_sha256": "40080d47eaa8286a7964607caf39a09570a24832d3a8f10ffc0d7ddf7aac4382",
+        "players": 128,
+        "games": 2,
+        "moves": 24,
+        "device": "cuda",
+        "channels": 128,
+        "blocks": 6,
+        "precision": "bf16",
+        "cudnn_benchmark": true,
+        "torch": "2.14.1+cu130",
+        "data_sha256": "e981498b3065ca16b3eb8bcdaa93b2238711f327f423025d116d4a10c461bbf5",
+        "positions": 40861230,
+        "training_games": 366516,
+        "training_players": 5904
+      },
+      "history": [
+        {
+          "step": 2000,
+          "internal_alone": 0.2612455470107273,
+          "internal_weight1": 0.5776089279354624
+        },
+        {
+          "step": 4000,
+          "internal_alone": 0.31223109920406317,
+          "internal_weight1": 0.579004332038148
+        },
+        {
+          "step": 6000,
+          "internal_alone": 0.35154188295237193,
+          "internal_weight1": 0.5840147252525396
+        },
+        {
+          "step": 8000,
+          "internal_alone": 0.39992963641127005,
+          "internal_weight1": 0.5838276526299624
+        },
+        {
+          "step": 10000,
+          "internal_alone": 0.3824632186914668,
+          "internal_weight1": 0.5821649348322908
+        },
+        {
+          "step": 12000,
+          "internal_alone": 0.41297342517028335,
+          "internal_weight1": 0.5820765306391416
+        },
+        {
+          "step": 14000,
+          "internal_alone": 0.4208807419662039,
+          "internal_weight1": 0.5902668489084659
+        },
+        {
+          "step": 16000,
+          "internal_alone": 0.41064032461836014,
+          "internal_weight1": 0.5839539102102531
+        },
+        {
+          "step": 18000,
+          "internal_alone": 0.4250003554797955,
+          "internal_weight1": 0.5872534427947723
+        },
+        {
+          "step": 20000,
+          "internal_alone": 0.42488123713836173,
+          "internal_weight1": 0.5795658063465872
+        },
+        {
+          "step": 22000,
+          "internal_alone": 0.4203968729209043,
+          "internal_weight1": 0.586698316488922
+        },
+        {
+          "step": 24000,
+          "internal_alone": 0.4187525334763793,
+          "internal_weight1": 0.5860894415806774
+        },
+        {
+          "step": 26000,
+          "internal_alone": 0.4214976020132035,
+          "internal_weight1": 0.5834574236184978
+        },
+        {
+          "step": 28000,
+          "internal_alone": 0.42678518721340764,
+          "internal_weight1": 0.5821131579425198
+        },
+        {
+          "step": 30000,
+          "internal_alone": 0.4249139482080501,
+          "internal_weight1": 0.5843442327449505
+        },
+        {
+          "step": 32000,
+          "internal_alone": 0.4259481324217394,
+          "internal_weight1": 0.586427215963161
+        },
+        {
+          "step": 34000,
+          "internal_alone": 0.4310343612866972,
+          "internal_weight1": 0.5863707025733849
+        },
+        {
+          "step": 36000,
+          "internal_alone": 0.4278117173665048,
+          "internal_weight1": 0.586292023999687
+        }
+      ],
+      "selected_step": 36000,
+      "last_step": 36000,
+      "selection": "固定排程最後一步",
+      "selected_checkpoint_sha256": "40edeecd0e959545fb186bc8558204c1d3e2941d864265bf479e41111ecfd160",
+      "last_checkpoint_sha256": "576fd5333c662d66b611648d0a3d755b7eccbc2bf317875966e75ac32a83c944",
+      "receipt_sha256": "dad7cb04342526da4cb4e060cc96854cb85275d1e62718b7283ab0cc7835960a",
+      "config_sha256": "cd622d4f6e9750ca71630e4c87633b7c9295e11b8acc2dcb7e272a81e9848e01",
+      "history_sha256": "2007c7aae795d7327c1ddd8c67afa042d94f10d220786bbf157eba1ab5a99c15",
+      "training_source_sha256": "27f7d23bab53961ab1e9c13f34fa7fb2d2492adde45996167ae4c1c66b9a237c"
+    }
+  ]
+}

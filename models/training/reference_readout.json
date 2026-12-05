@@ -1,0 +1,35 @@
+{
+  "schema": "standard-reference-readout.v1",
+  "players": 2000,
+  "train_games_per_player": 25,
+  "holdout_games_per_player": 2,
+  "input_width": 768,
+  "summary_width": 2304,
+  "projection_width": 256,
+  "summary": "ordered FP32 early/late/all move means",
+  "normalization": "per-player white-minus-black shift, then train-only FP32 population std clipped at 1e-6",
+  "inputs": {
+    "bank_manifest": "_features/recovery/rosters/raw_cnn/temporal_balanced2000/source_bank.json",
+    "raw_registry": "models/retrained/assets_raw_sgf.json",
+    "frozen_bank_manifest": "models/training/standard_frozen_library.json",
+    "frozen_registry": "models/retrained/assets.json",
+    "archive_control_bank_manifest": "models/training/standard_indexed_archive.json"
+  },
+  "training": {
+    "seed": 11008,
+    "epochs": 12,
+    "batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "scheduler": null,
+    "checkpoint_selection": "terminal_epoch"
+  },
+  "source_trainer_sha256": "e2644224728d7228e20626e573153c8bf340fe69cf57d047c8acbab35bc60b68",
+  "source_optimizer_defaults": "AdamW keyword defaults in source; explicit values pinned for execution",
+  "acceptance_ready": false
+}

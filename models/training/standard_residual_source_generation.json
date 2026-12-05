@@ -1,0 +1,7 @@
+{
+  "schema": "residual-source-generation.v1",
+  "prior_replacement_exclusions": {
+    "path": "dataset/roster_inputs/standard_residual_source/prior_replacement_exclusions.json",
+    "sha256": "babe264a8dce2e37f11a365112161044ffdeab1b70a971a4ef9556ffec62db6a"
+  }
+}

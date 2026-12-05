@@ -1,0 +1,84 @@
+{
+  "replay": {
+    "file": "replay.tar",
+    "bytes": 598568960,
+    "sha256": "5cbe4ea84f27e2ad4cdbd2b4e6083e24b29a3491e97af0060743f8bf453a7d95",
+    "contents": [
+      "replay"
+    ]
+  },
+  "validation": {
+    "file": "validation.tar",
+    "bytes": 7468779520,
+    "sha256": "34cd5b714fe5b0a62bc94e3bd19e5a72e0ee6b503c2ad5a382e21321e431990f",
+    "contents": [
+      "katago_teacher/validation",
+      "katago_humansl_3k/validation",
+      "katago_humansl_9d/validation"
+    ]
+  },
+  "katago_humansl_9d_official": {
+    "file": "katago_humansl_9d_official.tar",
+    "bytes": 8399073280,
+    "sha256": "a280dcd77cb48e14fa89ff7a4256d5f4b8f05bd1cf9ec173eada87419da77b87",
+    "contents": [
+      "katago_humansl_9d/official"
+    ]
+  },
+  "katago_humansl_3k_official": {
+    "file": "katago_humansl_3k_official.tar",
+    "bytes": 10918072320,
+    "sha256": "b5c3937fc6a7be963b6377facc0a5086288900624070bcb9d964d8d162f8b2a6",
+    "contents": [
+      "katago_humansl_3k/official"
+    ]
+  },
+  "katago_humansl_9d_training": {
+    "file": "katago_humansl_9d_training.tar",
+    "bytes": 17178972160,
+    "sha256": "1f822938aceca2d2ef8c542e0655b6aa515298a18c04f96898adc63e5d0c7cae",
+    "contents": [
+      "katago_humansl_9d/training"
+    ]
+  },
+  "katago_humansl_3k_training": {
+    "file": "katago_humansl_3k_training.tar",
+    "bytes": 42846801920,
+    "sha256": "515e6ad01d943f4d78c14181a349f80fcc41c6a51a265e7727fcd10cf030212f",
+    "contents": [
+      "katago_humansl_3k/training"
+    ]
+  },
+  "katago_teacher_training": {
+    "file": "katago_teacher_training.tar",
+    "bytes": 41366005760,
+    "sha256": "7ab8b4082c49b938e649fcb0124822704aa268df0e9a6abf16729627ccd2d0fe",
+    "contents": [
+      "katago_teacher/training"
+    ]
+  },
+  "katago_teacher_official": {
+    "file": "katago_teacher_official.tar",
+    "bytes": 46662901760,
+    "sha256": "2f9c6df8194f8325dacaf55f519480845f5c4523ecd2f149bbc68a3ace06b1ca",
+    "contents": [
+      "katago_teacher/official"
+    ]
+  },
+  "index.sqlite": {
+    "file": "index.sqlite",
+    "bytes": 1378320384,
+    "sha256": "33930f46b72f8db0ff7a6802c2663fbea197f2048cf61fdacfc9eaedd9b35331",
+    "contents": [
+      "index.sqlite"
+    ]
+  },
+  "library_index.json": {
+    "file": "library_index.json",
+    "bytes": 25069,
+    "sha256": "1b38375f03b9ca43fceac91a672f78722eeebf6d85bf865a11246a196a0ef143",
+    "contents": [
+      "library_index.json"
+    ]
+  }
+}

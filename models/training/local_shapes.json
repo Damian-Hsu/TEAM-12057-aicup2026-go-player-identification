@@ -1,0 +1,17 @@
+{
+  "schema": "local-shape-source.v1",
+  "vocabulary_size": 512,
+  "patch_sizes": [
+    3,
+    5
+  ],
+  "frequency": "Per-game document frequency; each token contributes at most once per game",
+  "ordering": "Descending document frequency, ascending token code for ties",
+  "representation": "sqrt(token_count / max(own_moves,1)); shape3 then shape5; float32",
+  "seed": null,
+  "feature_code": {
+    "tokens_sha256": "d6f1e4675a800f77857c0dc10872fc0c5edfc00cd62dc59e0acfbac5e787d7b4",
+    "dense_features_sha256": "46da0c2ffd1e486e99678c7d5fbeced9443d240a1dc5ed5baaef8e8386c6b739",
+    "vocabulary_sha256": "3e8b6cb9201690a4863dc4ffe0b51e8e83444a46d9b88a237eed9d3655d898b5"
+  }
+}

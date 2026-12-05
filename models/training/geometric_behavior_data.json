@@ -1,0 +1,14 @@
+{
+  "schema": "raw-sgf-behavior-data.v1",
+  "roster": null,
+  "catalog": null,
+  "source_settings": {
+    "path": "models/training/roster_generation.json",
+    "sha256": "e7fa2be0caf8848600f7203262a8b47afff40b52c46ed526bae593552038ef0d"
+  },
+  "feature_code": {
+    "behavior_sha256": "7391cc1ccd3a9c1f87dda3141ccf86ad10cfa0ceb88ba5ba0dae8ebba6f54ec4",
+    "parse_moves_sha256": "84a5d502d71195a5cbe53de63fcb9d8a0af846f670610545d7a319ee0419266c"
+  },
+  "scope": "Source-training roster; full-game geometric summaries computed on CPU; no neural network dependency"
+}

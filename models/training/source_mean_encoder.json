@@ -1,0 +1,60 @@
+{
+  "schema": "source-metric-encoder-training.v1",
+  "name": "source_mean_encoder",
+  "data_policy": "verified_frozen_feature_library",
+  "native_intake": {
+    "path": "_features/recovery/historical_sampled_mean_import/inputs/intake.json",
+    "sha256": "e3946b4b6781fe3a8f457e0c604e4ad513e56c1ccc643754cabbfb40de177585"
+  },
+  "expected_source": {
+    "games": 60207,
+    "players": 1733
+  },
+  "roster_generation_rebuilt": false,
+  "templates": {
+    "candidates": {
+      "path": "dataset/testing/player_identification_candidates2_public.csv",
+      "sha256": "ac3d7d20d1a19ee7e670638b556f5c3cc021904ca4e1644bc0d0bcec4ff6616d"
+    },
+    "questions": {
+      "path": "dataset/testing/player_identification_test2_public.csv",
+      "sha256": "33485b58da29a43d53526f9f83d92ebdc4610948cb0f5249e07bba5cbdd53d6a"
+    }
+  },
+  "training": {
+    "model_seed": 20261123,
+    "data_seed": 20261121,
+    "ways": 128,
+    "max_steps": 400,
+    "schedule_horizon": 600,
+    "warmup_steps": 100,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "checkpoint_every": 100,
+    "cpu_threads": 4
+  },
+  "normalization": "Train-only FP64 population column stats, block8192, std+1e-6; FP32 model buffers",
+  "checkpoint_selection": {
+    "mode": "terminal",
+    "step": 400
+  },
+  "model": {
+    "input_width": 768,
+    "color_one_hot_width": 2,
+    "hidden": 192,
+    "output_width": 128,
+    "dropout": 0.1
+  },
+  "original_internal_evaluation": "Performed only at terminal400 for reporting; not a training or checkpoint-selection input",
+  "execution": {
+    "device": "cuda",
+    "precision": "float32",
+    "autocast": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cuda_rng_checkpointed": true,
+    "original_device_binding": "pending exact run provenance"
+  }
+}

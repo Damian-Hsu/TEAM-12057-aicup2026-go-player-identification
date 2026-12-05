@@ -1,0 +1,201 @@
+{
+  "temporal_balanced2000": {
+    "model": {
+      "family": "width",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.1,
+      "score_mode": "affine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": false
+    },
+    "checkpoint": "temporal_balanced2000",
+    "normalization": "standard_normalizer",
+    "extractor": "katago_standard_hd",
+    "normalization_mask": "masked_fill",
+    "family": "cur",
+    "reference_blas_threads": 24,
+    "submitted_inference": {
+      "device": "cuda",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": true
+    }
+  },
+  "temporal_residual1000": {
+    "model": {
+      "family": "width",
+      "input_width": 768,
+      "width": 256,
+      "classes": 1000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.1,
+      "score_mode": "affine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": false
+    },
+    "checkpoint": "temporal_residual1000",
+    "normalization": "standard_normalizer",
+    "extractor": "katago_standard_hd",
+    "normalization_mask": "masked_fill",
+    "family": "cur",
+    "reference_blas_threads": 24,
+    "submitted_inference": {
+      "device": "cuda",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": true
+    }
+  },
+  "temporal_deep50": {
+    "model": {
+      "family": "phase_residual",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.1,
+      "score_mode": "affine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": false
+    },
+    "checkpoint": "temporal_deep50",
+    "normalization": "human_normalizer",
+    "extractor": "humansl_3k",
+    "normalization_mask": "masked_fill",
+    "family": "native",
+    "rank_inference": {
+      "device": "cpu",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "submitted_inference": {
+      "device": "cpu",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "reference_blas_threads": 12
+  },
+  "temporal_cosine_a": {
+    "model": {
+      "family": "phase_residual",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.0,
+      "score_mode": "cosine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": true
+    },
+    "checkpoint": "temporal_cosine_a",
+    "normalization": "human_normalizer",
+    "extractor": "humansl_3k",
+    "normalization_mask": "masked_fill",
+    "family": "angular",
+    "submitted_inference": {
+      "device": "cpu",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "reference_blas_threads": 2,
+    "latent_inference": {
+      "device": "cuda",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    }
+  },
+  "temporal_cosine_b": {
+    "model": {
+      "family": "phase_residual",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.0,
+      "score_mode": "cosine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": true
+    },
+    "checkpoint": "temporal_cosine_b",
+    "normalization": "human_normalizer",
+    "extractor": "humansl_3k",
+    "normalization_mask": "masked_fill",
+    "family": "angular",
+    "submitted_inference": {
+      "device": "cpu",
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "reference_blas_threads": 2
+  },
+  "temporal_tuned_a": {
+    "model": {
+      "family": "phase_residual",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.12185971732468626,
+      "score_mode": "cosine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": true
+    },
+    "checkpoint": "temporal_tuned_a",
+    "normalization": "human_normalizer",
+    "extractor": "humansl_3k",
+    "normalization_mask": "multiply",
+    "family": "hpo",
+    "submitted_inference": {
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "reference_blas_threads": 24
+  },
+  "temporal_tuned_b": {
+    "model": {
+      "family": "phase_residual",
+      "input_width": 768,
+      "width": 256,
+      "classes": 2000,
+      "residual_conv": true,
+      "phase_count": 3,
+      "second_dilation": 1,
+      "dropout": 0.0703815470709466,
+      "score_mode": "cosine",
+      "cosine_scale": 32.0,
+      "freeze_head_bias": true
+    },
+    "checkpoint": "temporal_tuned_b",
+    "normalization": "human_normalizer",
+    "extractor": "humansl_3k",
+    "normalization_mask": "multiply",
+    "family": "hpo",
+    "submitted_inference": {
+      "batch_size": 64,
+      "order": "canonical",
+      "cudnn_benchmark": false
+    },
+    "reference_blas_threads": 24
+  }
+}

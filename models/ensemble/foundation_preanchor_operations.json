@@ -1,0 +1,163 @@
+[
+  {
+    "stage": "strong_pair_integration",
+    "q": 1,
+    "kind": "normalized",
+    "coefficient": 0.77,
+    "signal": "0"
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "1"
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 3,
+    "kind": "normalized",
+    "coefficient": 0.91,
+    "signal": "2"
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 5,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "3"
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "4"
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "5"
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "6"
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 5,
+    "kind": "normalized",
+    "coefficient": 0.975,
+    "signal": "7"
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "8"
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "9"
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "10"
+  },
+  {
+    "stage": "quality_factorial_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "11"
+  },
+  {
+    "stage": "quality_factorial_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "12"
+  },
+  {
+    "stage": "single_query_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "13"
+  },
+  {
+    "stage": "negative_residual_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "14"
+  },
+  {
+    "stage": "negative_residual_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "15"
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "16"
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "17"
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "18"
+  },
+  {
+    "stage": "independent_seed_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "19"
+  },
+  {
+    "stage": "independent_seed_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "20"
+  },
+  {
+    "stage": "candidate_context_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "21"
+  },
+  {
+    "stage": "relation_affine_precision",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "22"
+  }
+]

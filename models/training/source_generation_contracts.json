@@ -1,0 +1,73 @@
+{
+  "schema": "source-generation-bindings.v1",
+  "families": {
+    "panel_protection": {
+      "producer_config": {
+        "path": "models/training/protected_source_rosters.json",
+        "sha256": "a9fda8e44507048e03a41b48043802fad7780422d17879f18cd48ef74f05b5b0"
+      },
+      "source_files": {
+        "protected_sources.py": "tools/preprocessing/rosters/protected_sources.py",
+        "protected_panels.py": "tools/preprocessing/rosters/protected_panels.py",
+        "raw_match_signatures.py": "tools/preprocessing/rosters/raw_match_signatures.py",
+        "selection.py": "tools/preprocessing/rosters/selection.py",
+        "raw_catalog.py": "tools/preprocessing/rosters/raw_catalog.py"
+      },
+      "historical_input_flag": "historical_cohorts_used_as_generation_inputs",
+      "outputs": {
+        "cross_color_source.json": {
+          "sha256": "84c27a9438a224e7f6684165e90f7be4353c0c8fa0e0f6b662f50d53fadef4af",
+          "bytes": 995043
+        },
+        "disjoint_cross_color_source.json": {
+          "sha256": "2bd2f9fc262225310feb4cbd619dd9f5409ce5faf7fbb16be073efbf759b77e9",
+          "bytes": 829203
+        },
+        "disjoint_mixed_query_source.json": {
+          "sha256": "9d3698feb7a8e346ffde560b7755319e82c8b803f70053459431f76bb41d55e9",
+          "bytes": 944803
+        },
+        "mixed_query_source.json": {
+          "sha256": "0cdd6e7ce8bf2aa53226f71cfe8ee04a9f2ed2a8d78845dcf7009ad1afdcad5b",
+          "bytes": 1133763
+        },
+        "training_depth_source.json": {
+          "sha256": "627a0c9836aab69fbd30681bb7a51dd158f57fb2179bc555435fef13031fd2f1",
+          "bytes": 2304895
+        }
+      }
+    },
+    "deep_extension": {
+      "producer_config": {
+        "path": "models/training/deep_source_inputs.json",
+        "sha256": "21ac7e00936e5d80a18ab176796a02df00b14e31c4273db26f4d6a43abd249a2"
+      },
+      "source_files": {
+        "deep_source_inputs.py": "tools/preprocessing/rosters/deep_source_inputs.py",
+        "selection.py": "tools/preprocessing/rosters/selection.py",
+        "source_sgfs.py": "tools/preprocessing/rosters/source_sgfs.py",
+        "raw_catalog.py": "tools/preprocessing/rosters/raw_catalog.py",
+        "generate.py": "tools/preprocessing/rosters/generate.py"
+      },
+      "historical_input_flag": "historical_selection_or_features_used_as_generation_inputs",
+      "outputs": {
+        "selection.parquet": {
+          "sha256": "ca1026785eeab7126bbf6f3c56dcdaa5c794a1dfe05c5c2b1b2bd4c52a08dc07",
+          "bytes": 9849270
+        },
+        "games.parquet": {
+          "sha256": "17ba983c62433cbc465f6dceb56d314f9f0e1584739c10b6566efddcb563b84a",
+          "bytes": 29803743
+        },
+        "training_roles.parquet": {
+          "sha256": "584c28b539bf7b2447f597175f35598227ccaf9739d4404a114bb35562d33670",
+          "bytes": 507261
+        },
+        "parent_keys.parquet": {
+          "sha256": "aff2dbfab3222cb6435283451fb91943396d59282917d76349b3d253b9ae07c5",
+          "bytes": 8647498
+        }
+      }
+    }
+  }
+}

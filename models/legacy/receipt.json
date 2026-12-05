@@ -1,0 +1,20 @@
+{
+  "EL_all": {
+    "n": 244125,
+    "classes": 6978,
+    "width": 1536,
+    "sha256": "bb455dd23993e031975a80ef4b4d07d53dcfd6b76e9dc566041713fa6fbf1acf"
+  },
+  "M_all": {
+    "n": 244125,
+    "classes": 6978,
+    "width": 768,
+    "sha256": "fc18f6a98482060785ab427d1cd52e5f94189aa83bc3376f726b4950b07a743c"
+  },
+  "MS": {
+    "n": 244125,
+    "classes": 6978,
+    "width": 1536,
+    "sha256": "d13703cd7ed628209c57604825f6862b6fa784f9c2421a6636317d1d75fd2436"
+  }
+}

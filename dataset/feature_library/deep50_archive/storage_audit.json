@@ -1,0 +1,25 @@
+{
+  "purpose": "archive_planning_only",
+  "relocation_performed": false,
+  "copy_performed": false,
+  "upload_performed": false,
+  "verified_same_volume": true,
+  "direct_reference_files_found": 18,
+  "consumer_categories": [
+    "historical source training and candidate builders",
+    "external multi-bank registry",
+    "cached full-run source bank and protocol",
+    "local training and smoke preparation scripts"
+  ],
+  "scan_scope": "Project tracked text plus legacy tools and source design directory; explicit generated training manifests/protocols. This is not a complete proof of all future consumers.",
+  "reader_snapshot": "No matching bank open files or mappings among inspected Python/KataGo processes; other processes and future readers not excluded.",
+  "reader_inspection_unknown_pids": [],
+  "free_bytes_at_snapshot": 23030775808,
+  "feature_bytes": 17131234048,
+  "after_full_copy_bytes": 5899541760,
+  "pause_guard_bytes": 12884901888,
+  "additional_bytes_required_for_copy_at_pause_guard": 6985360128,
+  "decision": "Metadata-only staging needs no relocation. Do not move: historical callers still refer to original names and exclusive access/compatibility have not been established. Same-volume identity alone is insufficient authorization for relocation.",
+  "acceptance": "Archives and cache-backed model derivatives are comparison-only.",
+  "recorded_utc": "2026-11-27T09:05:08.301360+00:00"
+}

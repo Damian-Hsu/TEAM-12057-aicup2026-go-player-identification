@@ -1,0 +1,31 @@
+{
+  "schema": "candidate-matched-source-roles.v1",
+  "inputs": {
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "previous_roles": {
+      "path": "_features/recovery/rosters/source_player_role_lineage_verified/balanced_roles.parquet",
+      "sha256": "cd08592270939fb2bd662cb680e9411d269b0ee02b1bf039dfb368a215f55ac0"
+    },
+    "official_candidates": {
+      "path": "dataset/testing/player_identification_candidates2_private.csv",
+      "sha256": "8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812"
+    }
+  },
+  "seeds": [
+    20261130,
+    20261204
+  ],
+  "pool_size": 600,
+  "reference_games": 10,
+  "minimum_games": 10,
+  "source_sha256": "e04a4e46a1d6512780bfddc84d61ab9cc64e77fc8ca25d0b230d794a7605d1ee",
+  "execution_manifest_sha256": [
+    "5bc269b393f50ff02a634aa4aa902aa343feab8423226a0310d7593a9f10ce64",
+    "bd05fe357cfe22f404cb281136588f7f0562d7f56e0b0eb2da259bf0a01ab7be"
+  ],
+  "scope": "Regenerate candidate-matched transitions from the regenerated balanced role chain; historical availability remains a versioned metadata root",
+  "acceptance_eligible": false
+}

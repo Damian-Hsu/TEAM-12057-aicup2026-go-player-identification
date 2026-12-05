@@ -1,0 +1,524 @@
+{
+  "schema": "source-head-methods.v1",
+  "description": "歷史配方與已使用選點。原始程序、配方及收據以 SHA-256 指紋定位。這份索引只含方法設定。重訓完成度以當次執行收據為準。",
+  "evidence": "producer_snapshot 指保存的原始程序版本。若僅有還原程序或事後版本，欄位名稱另標明。指紋取原檔位元組。",
+  "shared": {
+    "pair_residual": {
+      "source": "250 位固定來源棋手、每人十盤參考及最多五盤查詢，Q=1、2、3、5 各 250 題，訓練題固定為 1,000 題×250 候選。250 人與 A/B 棋手分開。",
+      "inputs": "h 為凍結關係模型每題／候選 256 維。b 為候選貝氏因子的列標準分數，q 包含查詢盤數與 log1p(己方手數)。串接 [h,b,b·h,b·q] 共 515 欄。分數為凍結關係分數的 row-Z 加 δ。",
+      "normalizer": "在原始來源面板 250,000 配對估 h 的逐維均值與母體標準差。品質兩欄在 1,000 題估尺度。標準差下限皆 1e-6，標準化 h 截於 ±8。各分支沿用該來源尺度。新增欄依個別項目規則。",
+      "training": "除另列者，模型與批次種子均 1843。十次打亂各 1,000 題，每次 50 批，每批 20 題，總共 500 次更新。GPU FP32，最後輸出層從零初始化，初始 δ=0。來源候選交叉熵的溫度初始 10、範圍 [1,30]。網路 AdamW WD 0.01，log-scale WD 0，梯度範數截於 1。",
+      "selection": "凍結來源權重後以等權 A、B 開發池比較固定快照與各 Q 混合，兩池共用同 Q 規則。各分支 snapshots 是主訓練保存的更新數，selected 是提交讀出的子集。早期與容量分支的實際 Q 操作及順序分別以 models/ensemble/foundation_preanchor_heads.json、models/ensemble/foundation_capacity_heads.json 為準。"
+    },
+    "linear_readout": {
+      "source": "同一 250 位來源棋手、R10、Q=1/2/3/5 共 1,000 題。每題對 250 候選，固定關係模型原生分數的 row-Z 作為基準。",
+      "training": "FP32、500 次全批更新，Adam LR 0.01，無 weight decay。貝氏通道初值 0.741177，其他係數 0。可學習的尺度以 log(2.64373756) 起始，exp 後截於 [1,30]，以 250 類交叉熵擬合。所有初值固定，全批訓練無隨機批序。色門控另有交互項懲罰。",
+      "snapshots": [
+        0,
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selection": "所有來源參數先凍結，再用 A/B 開發題依 Q 選擇與融合。第 0 步是套用初始值、尚未更新的讀出器。",
+      "initialization_origin": "原訓練使用先前由 250 人來源題擬合的單通道均勻貝氏讀出。來源報告將其斜率四捨五入至小數第六位。後續訓練器明訂此斜率與尺度為初始常數。原始未取整斜率未知。",
+      "initialization_receipt_sha256": "5861080ed5ac56f6441e48894c42228dd168b783155a35fbf1d7b9ac83cd06b0"
+    },
+    "human_retrieval": {
+      "inputs": "HumanSL 3K 的早／晚段及全盤均值共 2,304 維。以來源訓練盤估尺度，校正白棋相對黑棋的位移，線性投影至 256 維後 L2 正規化。",
+      "training": "每個 episode 256 位棋手，每人 10 盤參考，查詢 Q=1/2/3/5。以縮放的查詢與參考均值原型餘弦作交叉熵。模型與開發選人 seed 20261239，訓練 episode seed 20261240。AdamW LR 0.001、WD 0.01，暖身 100、cosine horizon 12,000。",
+      "selection": "每 400 步驗證。創下較高效用就保存最佳。進步超過 0.002 才重設早停計數。從 2,400 步起連續四次未達足夠進步即停止。"
+    }
+  },
+  "families": {
+    "strong_pair_residual": {
+      "base": "pair_residual",
+      "model": "515→32→1。僅配對表徵的版本把全部貝氏因子通道歸零。聯合版本啟用全 515 維。",
+      "optimizer": "AdamW LR 0.001",
+      "objective": "250 類交叉熵。",
+      "snapshots": [
+        0,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "聯合 100（Q1、Q2）",
+        "僅配對 250（Q3）、100（Q5）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "21223dfaf17cccec8f940117ac062e78a9850d181bb96359aa87ce76bf862903",
+        "protocol": "f4f60f8a17ddb19df6c2d7bec40063758e79970a7c811c8ac560d40bdbfe1005",
+        "run_receipt": "6acdbc482eb3cd57f4d64628b566bc87c1e2cbc58d481d787467b26dbcf6cf65"
+      }
+    },
+    "residual_width_controls": {
+      "base": "pair_residual",
+      "model": "保持聯合特徵與 tanh 校正。比較隱層 32、64 與三個學習率。",
+      "optimizer": "AdamW LR 0.0003、0.001、0.003",
+      "objective": "250 類交叉熵。",
+      "snapshots": [
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "64 / 0.003 / 100（Q1）、25（另一 Q1 修正）",
+        "32 / 0.001 / 500（Q2）",
+        "64 / 0.0003 / 500（Q3）",
+        "32 / 0.0003 / 500（Q5）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "5c8e81628714ef2f148dc5bfa3da9767f5e5df2838ea78227239f8ca3801c08a",
+        "protocol": "04730fc01e3d7bed37b8315ac9a47a054d7e746c51e33fa7f34dfeb5ef286dc5",
+        "run_receipt": "3b06023f1c9ccc65807d56414e95ed604398b93b70893b02939b2698aeb36f79"
+      }
+    },
+    "matched_pair_control": {
+      "base": "pair_residual",
+      "model": "515→64→1。同寬度與初始化下僅使用 256 維配對表徵，其餘通道為零。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵。",
+      "snapshots": [
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "250（Q2）",
+        "100 與 25（兩個依序套用的 Q3 修正）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "7f561ed2c733bbe974947fcd5e373e140f5fe411f8d84401111ab53da75b93ac",
+        "protocol": "854e0c5f90f0bf5b3846c08f11e64ef6dabc5befe5f2ed867d5e982f9fd3d357",
+        "run_receipt": "c2306f002d704af2da56825cce3856405823744b7471b73ff74e755c60b3ec79"
+      }
+    },
+    "quality_factorial": {
+      "base": "pair_residual",
+      "model": "515→64→1。選用貝氏因子及其與深度、配對表徵的交互作用，手數交互項遮蔽。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵。",
+      "snapshots": [
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "深度分支 250（Q2）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "acbb8634cb7ff518c98cb44d88b07c7e102b28d92bc2c42a14611b6de0e03f87",
+        "protocol": "e518bd3c2434820a1a1a1480fa8e81cc451ed026e5c5ffa83b333c1cdad639d7",
+        "run_receipt": "bfd1ec06eaa77fba8a5a1824a6acb788165840df61a62fb5b8baa58d34dbe8ef"
+      }
+    },
+    "single_query_specialist": {
+      "base": "pair_residual",
+      "model": "515→64→1，聯合特徵。選用每批 10 筆 Q1、10 筆其餘 Q，各組不放回抽樣，再打亂批內順序。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "半批單盤 500（Q1）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "b38ff72e4d41f66b4788f8d8ad44401b7cd88089fff595f56c92404940ff17cc",
+        "protocol": "e3146c703a047714970e60c491a80a860e9eb8c7790039d452fce9842af40621",
+        "run_receipt": "79828c9de9f8566e6976baa7e79fc651aec57ece85ea2e8a2cded792a3dd8ef8"
+      }
+    },
+    "negative_pair_residual": {
+      "base": "pair_residual",
+      "model": "515→64→1 聯合特徵。比較基本 CE 與加入五個混淆候選或隨機負例的版本。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "提交選用單純 250 類交叉熵的對照。其他版本附加 0.25 倍 softplus 配對損失。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "單純 CE 25（Q1、Q3）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "dc8d6cb7a7587d7fa3db1160be1158e6087ededaf7e7398502b6c872bdf16acc",
+        "protocol": "03f81b2083f9c924b9bbe4d0d280043e998765913626a4db1b51f18c7702417d",
+        "run_receipt": "37917ffe93d19a4ee1bd5aca8ed42b3adf03f89dedfa18db7b35245420d77f4d"
+      }
+    },
+    "regularized_pair_residual": {
+      "base": "pair_residual",
+      "model": "515→64→1 聯合特徵。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵 + λ mean(δ²)，λ 取 0.1 或 1。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "λ=0.1，25（Q1）、100（Q3）",
+        "λ=1，500（Q2）"
+      ],
+      "evidence_sha256": {
+        "producer_snapshot": "9cb2e5094d803971ae45a5221c9d7e1fd58014ed1387ce38a93ee67f4f93895c",
+        "protocol": "d682e7daaa2c0ccb05adc4757a9c2bcbe906f8ca98116a64cb469b570434bb6c",
+        "run_receipt": "feb2f637b79cbc5d0d304de9701b81295c1dc0045bde1eef0b0bac081bb327c3"
+      }
+    },
+    "independent_seed_pair_residual": {
+      "base": "pair_residual",
+      "model": "515→64→1 聯合特徵。只變更網路初始化，訓練題序仍固定。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵 + λ mean(δ²)。提交選用 λ=0。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "λ=0，500（Q1）、250（Q3）"
+      ],
+      "model_seed": 20261121,
+      "batch_seed": 1843,
+      "evidence_sha256": {
+        "producer_snapshot": "319f1e50bef886e45b3bfd7ee5d1cfdf2434fe52eaea6ecf9bb7a2690adba592",
+        "protocol": "4a3b2415f03b7b869c9fe25f05360c36db91958823ea564d615cbe722a75f513",
+        "run_receipt": "d641007d77a0f7e024c7240fc6b8c6bdf6fa5cb15333957e3542f50badee7213"
+      }
+    },
+    "candidate_context_midrank": {
+      "base": "pair_residual",
+      "model": "515→64 的仿射層與零初始化的 8→64 情境投影相加後 ReLU，再由 64→1 與 tanh 產生 δ。",
+      "optimizer": "AdamW LR 0.003，情境投影 WD 0.01",
+      "objective": "250 類交叉熵 + 0.1 mean(δ²)。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "分數情境 250（Q1）"
+      ],
+      "context_fields": [
+        "關係分數 row-Z",
+        "貝氏因子 row-Z",
+        "關係分數與列最大值之差",
+        "貝氏因子與列最大值之差",
+        "關係分數平均同名次比例",
+        "貝氏因子平均同名次比例",
+        "貝氏名次比例減關係名次比例",
+        "兩者差的絕對值"
+      ],
+      "normalizer": "8 項在 1,000×250 全部來源配對估母體均值、標準差，下限 1e-6，標準化後截於 ±8。名次比例為 (平均名次−1)/(候選數−1)。選用分支將最後四個名次欄歸零。",
+      "pending": "需接入新產生的來源配對表徵、情境尺度與所選頭的訓練及發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "3986347bcaf89069d7f9c145d787d3fcbe6a2b786769be99c6c60eccc6f90d6d",
+        "protocol": "0568a6560f04a8526cfa451adb30a1ec1618006263223930e8c94ad2a2cd2210",
+        "run_receipt": "4a834e2f174bdd72832e1887e86a99a1d4fa224d93a7b43893e21f52a51732c2",
+        "context_function": "a8d632fd7021d20f13006708244833584eeb5bc11991f2b956074207a8fde503"
+      }
+    },
+    "weighted_bayes_pair_heads": {
+      "base": "pair_residual",
+      "model": "515→64→1。新均勻版本使用候選參考盤重擬合的均勻貝氏分數。加權版本以 0.75×row-Z(以手序尺度 80 加權) + 0.25×row-Z(以驚訝度平方根加權) 取代原貝氏特徵，再做列標準化並形成交互項。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵 + 0.1 mean(δ²)。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "新均勻 100（Q1）",
+        "加權 10（Q3）"
+      ],
+      "pending": "需從來源十盤參考重擬合三個貝氏通道並連接來源頭訓練、尺度與發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "853a74de3cb177f52d866629e165b5ce15d0e251537f482f9c3d6af110a55ff9",
+        "protocol": "3baaf526f5c9a0d19ad33ccab668bb1fd281fed1a89ee6ba0e12a9d38432d7f2",
+        "run_receipt": "2c448c075a492656ed47f21fe6ef38b12f06d86c2b211fb4f6245b8987297bbc"
+      }
+    },
+    "reference_redraw_heads": {
+      "base": "pair_residual",
+      "model": "515→64→1。每人 15 盤，保留固定巢狀查詢、候選及順序。排除本人查詢後用 seed 2227 重抽 10 盤參考。比較原抽樣、重新平衡 5 黑 5 白、及黑盤數極端抽樣。以各抽樣重算關係表徵、關係分數與參考盤貝氏因子。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵 + 0.1 mean(δ²)。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "平衡 500（Q1）",
+        "原抽樣 25（Q3）"
+      ],
+      "normalizer": "沿用原 250 人面板的 h 與品質尺度。重抽後不另估這兩者。",
+      "pending": "需接入固定抽樣清單、按抽樣重算的關係與貝氏特徵、所選頭及發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "af15908792bb470dec97c2968bac82d1380b6561d5859819c7f0b5298ca4620e",
+        "protocol": "afd35702d9a9f264bc9b57c50b0efbb61f086b86173d27850c788616d812ed47",
+        "run_receipt": "4bda6e74b7cf3a33825afa5b0246e8ceb0dc03fcab35ee5a0184c3ef9981efe5",
+        "draw_protocol": "8062ad2cff60c8ca69b01674d9b86bec053bef08a31e17a169624c317ea2d0cf",
+        "reference_draw_manifest": "8072f266740f8dc3d8dd9eaab1776e40b36754fead1a961ee26a4460c2d9aaa3"
+      }
+    },
+    "opposite_color_redraw_heads": {
+      "base": "pair_residual",
+      "model": "515→64→1。沿用重抽優先序，將每位來源棋手原指定的低黑盤／高黑盤方向對調（各 125 人）。保留查詢、候選、盤數和全數 15 盤供應，Q5 的參考盤固定。按新參考盤重算兩類特徵。",
+      "optimizer": "AdamW LR 0.003",
+      "objective": "250 類交叉熵 + 0.1 mean(δ²)。",
+      "snapshots": [
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "原抽樣 25（Q1）",
+        "反向極端抽樣 10（Q2）"
+      ],
+      "normalizer": "沿用原 250 人面板的 h 與品質尺度。",
+      "pending": "需接入反向抽樣清單及對應關係與貝氏來源特徵、訓練與發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "17795d2cc3863c5d2a33337c1d922cf7da99308641922b1f79cb749bd3b93437",
+        "protocol": "b371d3e05b7f8275975b48c37aa8f5a94062da7313c5383c2e67cc77bef245b8",
+        "run_receipt": "d98c7d0699f7360e269e6e1aa717beb45b863e99a5e5f647e275dd8a8c4b44bc",
+        "draw_protocol": "0b35cff215c39c9243ffbce74ff70e054b74c1a3b5992e2b0c00f5fce835c7e4",
+        "reference_draw_manifest": "90d7ebdc9ec904b49e6389609ecbc30f4b4968f7d0f35c9764166276d884a1f3"
+      }
+    },
+    "quality_skip_heads": {
+      "base": "pair_residual",
+      "model": "573→64→1，以 515 個基本輸入加 58 個品質欄，經 tanh 後加三個零初始化、無界線性通道，分別對應原貝氏因子、早手尺度 80 及驚訝度平方根加權分數之 row-Z。比較開啟／遮蔽品質及開啟／停用線性通道。",
+      "optimizer": "AdamW LR 0.003，線性通道 WD 0.01",
+      "objective": "250 類交叉熵 + 0.1 mean((δMLP+δ線性)²)。",
+      "snapshots": [
+        0,
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "全品質＋線性 25（Q2）",
+        "遮蔽品質＋線性 50（Q3）"
+      ],
+      "normalizer": "共 58 維，48 個品質距離、5 個參考與查詢均有對應階段的參考盤比例、5 個查詢階段覆蓋欄。只用有觀測的來源配對估各維均值與標準差，10 個覆蓋欄始終可觀測。缺值在標準化後置零。原 h 與品質尺度沿用。",
+      "pending": "需接入觀測遮罩、品質與多個貝氏通道的來源配對及參數發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "5ae6ae4be1cdbf88ce8b19fc8bb75f2423631c4eb4f8dc1317d1e7ecde93bc31",
+        "protocol": "d63b46263f88f07c4b57c7816b2b2c81407c8539806387ff1381e668e7456a2d",
+        "run_receipt": "3ef92c966b8066420c660919c2309d9004815c2c2be4da147d9d30f5487ebdf2",
+        "quality_mask_protocol": "98c1b9379d773794c0aa7e9fdd9c14c661676b529db748c42440ec579142743e"
+      }
+    },
+    "linear_capacity_control": {
+      "base": "pair_residual",
+      "model": "保留 573→64→1 的 MLP 和三個線性貝氏通道，58 個品質欄均遮蔽。全容量版本啟用 MLP 與線性通道。對照僅保留線性通道。",
+      "optimizer": "AdamW LR 0.003，線性通道 WD 0.01",
+      "objective": "250 類交叉熵 + 0.1 mean((δMLP+δ線性)²)。",
+      "snapshots": [
+        0,
+        10,
+        25,
+        50,
+        100,
+        250,
+        500
+      ],
+      "selected": [
+        "全容量 500（Q2）"
+      ],
+      "normalizer": "共 58 維，48 個品質距離、5 個參考與查詢均有對應階段的參考盤比例、5 個查詢階段覆蓋欄。只用有觀測的來源配對估各維均值與標準差，10 個覆蓋欄始終可觀測。缺值在標準化後置零。原 h 與品質尺度沿用。",
+      "pending": "需接入所選全容量頭及其上游來源貝氏與配對特徵的重建與發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "ab109469bfc14661bef20021cdabfeb470463f7a0b140c245c5722d26dc2c19d",
+        "protocol": "3cbe25ce2a194453a68943048631bd5247413c3277dfed63320e20787651feb1",
+        "run_receipt": "4fc764166daf9a7818ce167aa0a804dd3030d5aa4260fb5dcf809a2421a8da55",
+        "quality_mask_protocol": "98c1b9379d773794c0aa7e9fdd9c14c661676b529db748c42440ec579142743e"
+      }
+    },
+    "whitened_choice_linear_readouts": {
+      "base": "linear_readout",
+      "channels": [
+        "均勻貝氏因子",
+        "Top-100 檢索遮罩",
+        "白化著手相似度",
+        "手序尺度 120 白化相似度",
+        "含參考群組對照的手序尺度 120 白化相似度",
+        "含局面與參考群組對照的手序尺度 120 相似度"
+      ],
+      "normalizer": "前兩欄按全部候選做 row-Z。後四欄在短名單內標準化，短名單外填零，再對全部候選做 row-Z。參考群組對照由各池參考盤擬合。",
+      "objective": "全批來源交叉熵。比較只開啟貝氏因子、加遮罩、使用全六欄。",
+      "selected": "Q2 加 0.5 ×（六欄輸出 row-Z − 單欄輸出 row-Z）。兩個頭都是第 50 步。",
+      "pending": "需建立來源短名單、白化著手欄、再擬合兩個讀出器並發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "9e794ca85087a4a357c01aa8a4309b294edcdc56a8838c8ce7d1aa774ae579bf",
+        "protocol": "d6a4df0dfc3e14a4f3d811a76c96a49577d2c53c4dac614e37d44f387e25592d",
+        "run_receipt": "167ece5911e99869f0dc1a95b9e051153cfb5bcff94acd1c3668ba16948d1286",
+        "channels_protocol": "550b0b8e6512dccdde5fff7a34c337f41613036a8b37ac807f513dcc8cd80a3c"
+      }
+    },
+    "game_bayes_linear_heads": {
+      "base": "linear_readout",
+      "channels": "在六欄白化著手輸入後加入每盤為一個觀測的貝氏因子。HumanSL 中心化 384 維依 exp(−手序/150) 取盤內均值。依參考棋色分開估平均，色間先驗相關 0.65，對角縮減 0.05，盤內與盤間變異下限分別 1e-4、1e-6。",
+      "objective": "同一來源全批交叉熵，比較六欄控制與七欄模型。",
+      "selected": "Q2 選六欄對照的第 0 步（僅初始貝氏係數非零）。父分數與控制分數各取 row-Z，以 0.95、0.05 混合。",
+      "pending": "需從來源資料與原始初始化規則產生第 0 步控制並發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "b7077be74c1ecdf30f30f6efe6c25179b464483d8b6c5a9c5dfe2ce3e038c04d",
+        "protocol": "b78d4a00d8bb4bfd45ead5187210296e6245f17c9cf6336b1fc8975b73ca6e51",
+        "run_receipt": "778957290969ce95d9059354f6e6eca4feb79940e7ab5750659d06eadb642b7a",
+        "game_feature_protocol": "b799e655fb5ab9ec46d71956b014c3c029912e5a9f6beec5841cbab98db09b15"
+      }
+    },
+    "color_gate_clip": {
+      "source": "250 人、相同的 1,000 題，對同一題的原始、平衡重抽、極端及反向極端四套十盤參考，共 4,000 個來源 episode。",
+      "fit": "對每個查詢／候選，求該候選與各查詢盤同色的參考盤數，取其中最少者 m。計算 g=(m−5)/5，以來源的 min、max 固定裁切界限。",
+      "selection": "先於 A/B 取來源觀測範圍 −0.4 至 0.4。",
+      "pending": "需接入四份來源參考抽樣與查詢執色後重新計算並發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "183ac5fa53733b81e95bf1f1fdbcd01d3a33686095bbb16437202686f3ba970b",
+        "protocol": "513542dedda46c1b6cb588a33c56120e70dc8e51a486461ca4b8f05d1fec74d0",
+        "run_receipt": "e8ac1f3bc73360209a8bda7d88377c7411d2cbdb3f1666d8d216d23fcb090887"
+      }
+    },
+    "color_gate_heads": {
+      "base": "linear_readout",
+      "source": "原始模型在 1,000 題訓練。增廣模型在四種參考抽樣所產生的 4,000 個 episode 全批訓練。",
+      "channels": "均勻貝氏因子和盤級貝氏因子的 row-Z，加兩個各自乘以 g 的交互項。g 的來源定義見 color_gate_clip。",
+      "objective": "250 類交叉熵 + 0.01 倍兩個啟用的交互斜率平方和。原始全域分支的交互斜率固定為零。",
+      "selected": "Q2 增廣條件分支的 row-Z 減原始全域分支的 row-Z。兩者選第 10 步。",
+      "pending": "需接入增廣後的關係與貝氏特徵、來源 gate 及兩個所選係數組的發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "0686c01ae1ab750b177393874166d6901fdf77f9681932bd549df1f4315a5802",
+        "protocol": "eb34eca2340d5e33c2e5f4f4fe8794f6df83638900aaec83434b9dfb68d9104a",
+        "run_receipt": "9a91395cd791109b54dbdd28ebc47cdb81b5f878297bd903f6370ab20b2c10a2"
+      }
+    },
+    "move_evidence": {
+      "base": "linear_readout",
+      "source": "250 人、3,750 盤、416,389 個己方著手。以 2,500 盤候選參考分別估 3K 與 9D 之原始實著點 384 維的白化尺度，盤內／盤間變異下限為 1e-5／1e-6。",
+      "channels": "原始七欄為六項白化著手輸入及盤級貝氏因子。另三欄為 FP32 row-Z：3K、9D、雙視角共同匹配中，早手加權相對均勻權重的差。三者使用的手序尺度依序為 80、120、80。",
+      "objective": "四個 10 維係數遮罩版本（七欄控制、加入 3K、加入 9D、全欄），全批交叉熵，未開啟的係數梯度為零。總共保存 28 組。",
+      "selected": "Q1 比較全欄與七欄控制同為第 10 步，兩者 row-Z 差乘 −0.5。Q2 比較加入 9D 與七欄控制同為第 25 步，差乘 −1。",
+      "pending": "需連接來源七欄、獨立白化的跨視角三欄以及係數訓練與發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "23c6004faa1c4027ee4c75cf063edef0bac7d5ab555ecdf82b0c70404f4e614c",
+        "protocol": "31592825d9cb2d09eac8beaaeacfbdac73f0819ee9993934132593332102f61f",
+        "run_receipt": "ab7dd0114e728d6748b7d19aac49bdb061b5caf7e604ac391d1a9d872bb5d8ee",
+        "channel_protocol": "5ddd1c2522a90200a07be38ecdeeca4e60f5e896f75b4b185a90c9e615aad640"
+      }
+    },
+    "source_support_corrector": {
+      "source": "A、B 各 600 位參考棋手 ×10 盤。每位棋手的 10 盤以 seed 20261121、池、匿名棋手鍵的 SHA-256 決定排列，十折各留一盤為偽查詢，其餘九盤適配。每池固定分 480 位擬合與 120 位選輪。",
+      "inputs": "每折只用 5,400 參考盤對餘弦時序分類器 logits 估均值、尺度和 PCA128。依顏色建立 [z, ±0.5z] 並均衡同人各色權重。對 600 人做具偏置之線性 CE＋0.0125∑W²，FP64 L-BFGS-B 最多100步，留一得分 row-Z 為基準。8 個餘弦／一致性欄、2 個留一半徑欄及 8 個同色支持欄共 18 維。",
+      "normalizer": "只以訓練棋手彼此間的來源配對估 18 欄尺度，下限 1e-6、截於 ±8。對來源基準分數的正尺度由導數夾界後二分 64 次擬合。兩者在最終重擬合固定。",
+      "model": "18→16 tanh→1，外層 tanh 限制校正幅度，321 個參數。seed 20261121，第一層 Xavier，輸出層與偏置歸零。",
+      "objective": "480 候選全類別交叉熵 + 0.001/2 × (∑W1² + ∑W2²)，只依偽查詢的持有者給標籤。",
+      "optimizer": "Adam LR 0.003，β=(0.9,0.999)，eps=1e-8，batch 32。",
+      "snapshots": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "selected": "以每池 120 位留出棋手對 600 候選的等池平均 Top-5 指數效用選輪。並列取較低交叉熵、再取較早輪。實際第 8 輪。從相同初始化以兩池所有參考棋手與各池 600 候選重新擬合 8 輪。",
+      "pending": "需由重建的來源分類器、兩池參考與十折面板產生基準和幾何欄，再串起重新擬合及發布。",
+      "evidence_sha256": {
+        "producer_snapshot": "30c54ab3af08ac58a8034525b00695dfcde328ef30dbea0fc32ad866e27c7032",
+        "protocol": "5a3f2f7d143691081156452df967a37816161b96eace8ef6dfe921e60af50edf",
+        "model_receipt": "da09a903ac6604119d92b4b4a49cfa825e8a367f21d8a07815afa8da526e0096",
+        "selection_receipt": "d16deb08d7442cf080731981dfc05632f89eef9e55688aad7be5c3ec2ecb3e1b"
+      }
+    },
+    "source_reference_embedding": {
+      "base": "human_retrieval",
+      "source": "65,774 原始與 151,821 擴充盤依已核對次序合併為 217,595 盤。排除 500 位開發棋手後 195,814 盤估尺度，每人至少 15 盤者共 4,314 人、185,117 盤可抽梯度 episode。",
+      "selected": "觀測最佳 8,800 步，停止於 10,400 步。",
+      "pending": "需連接這份有序名單、已核對的開發題組、完整 HumanSL 聚合特徵與來源重訓發布。",
+      "provenance_limit": "名單及選點已核對。由現存銀行重算的來源 mean、std 與原訓練存檔尚有微差。",
+      "evidence_sha256": {
+        "original_run_report": "811cbb7687b56c123ac54fd20e8baad6c0f0394bdff25558fa3542b5fcd95124",
+        "roster_receipt": "c1e8679c88d7462e544ffafc9bb1eeaf7d62bd529cbb055f09464ac5f4b8e3dc",
+        "ordered_roster": "d8f5f37b1fefd5029f6ff4a7a2f28777a04c97f94b35aeaf172ff1bdaa3ca57b",
+        "dev_episodes": "96d0d21755799cd7594c925a4d23ce6614000d045a6537d6e3f2ad4b1829c912",
+        "post_run_trainer_snapshot": "4e642e5c99d7397ba64447bd9e3081af2a4c8e3130bee5afb76726b9c8bf25a3"
+      }
+    },
+    "standalone_human_retrieval": {
+      "base": "human_retrieval",
+      "source": "同樣的 217,595 盤輸入，依本版本的棋手及 SGF 排除條件，另留出 500 位開發棋手。175,354 盤估尺度。3,622 位棋手、169,373 盤可抽梯度 episode。",
+      "runtime": "原訓練在 CPU 以 10 threads 執行。",
+      "selected": "原始執行報告與 stdout 一致，最佳與停止皆為第 5,200 步。重訓依原評分規則選步。",
+      "pending": "需綁定完整新聚合矩陣並從零訓練、發布選中參數。",
+      "provenance_limit": "保存的訓練程式從事後快照與有記錄的編輯還原。原進程未記錄程式 SHA 及逐步 episode。",
+      "evidence_sha256": {
+        "reconstructed_producer": "43e25b80c4ec4c9f13107e1f1fe1083c2bc6bee03e8754d1534cb68b00bb39fa",
+        "original_run_report": "3cbc357ec3245aa40f378e2c892e0b4dae4cb0770afa80352e95bb554d2ce0d5",
+        "original_stdout": "2ead79c7c30cd119ff23262da85f69a8ae06dea55798ef44d90ee4041bf23d30",
+        "ordered_roster": "2b89975ff0191198b534bf9bcfa4d37a690de00e89a0fa4c664cea4a2775c1be"
+      }
+    },
+    "source_mean_encoder": {
+      "source": "讓子數 >1、SGF 雜湊重複的盤不入選。依原始來源角色與特徵可用名單保留每色至少 10 盤者，每人每色固定抽至多 20 盤，依原列號排序後套用後續來源角色篩選。最終 60,207 盤、1,733 人。輸入為選定 Teacher 手位之 768 維盤均值及黑白 one-hot。",
+      "normalizer": "訓練盤 768 維 FP64 母體均值、標準差加 1e-6，FP32 儲存。",
+      "model": "770→192 GELU、dropout 0.1→128。128-way episode 對查詢與 10 盤參考的均值原型作縮放餘弦分類。",
+      "objective": "對每人查詢對應正確候選的 128 類交叉熵。",
+      "optimizer": "AdamW LR 0.001，WD 0.01。前 100 步暖身乘 600 步 cosine 排程。模型／資料種子 20261123／20261121。",
+      "selected": "固定第 400 步。此模型在終點的內部評估只用於記錄。",
+      "pending": "需驗證完整選盤重建並發布新訓練參數。",
+      "provenance_limit": "原執行裝置尚未核定。已有來源數學等值檢查。",
+      "evidence_sha256": {
+        "math_source": "8c534207854faa8d8b85d4ea89db21c23a9afb8faefbbda248f3e611e3314213",
+        "math_verification": "11b71f2a5e5221774fe4d87b5edc939a7d8caee2d4d63cdcfaa01ff6e965b8fc",
+        "training_config": "3c863547d16d7c0564390d6f8408d93d81a78954da2a4485c1b3d0f9e4141b1d",
+        "source_roster": "cc16e8d00a1c2028fd2f866725733a271febfdacf1ef3751f7dda99b31402585",
+        "original_run_summary": "633b8e086ff5fa9fb2b7f097dbabeea729a80362da602a64df84436f9446111c"
+      },
+      "episode": "128 人不放回，每人分色抽 10 盤參考及 Q 盤查詢，兩組不共用棋局。參考黑盤數及查詢棋色序列依公開新題型的無標籤版型抽樣。"
+    }
+  }
+}

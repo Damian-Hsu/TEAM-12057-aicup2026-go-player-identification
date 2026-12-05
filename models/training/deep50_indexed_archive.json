@@ -1,0 +1,29 @@
+{
+  "schema": "primary-index-human-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "acceptance_eligible": false,
+  "roster": {
+    "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+    "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+  },
+  "roster_receipt": {
+    "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+    "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+  },
+  "normalization": {
+    "path": "models/retrained/normalizers/human_normalizer/normalization.npz",
+    "sha256": "1b8c3872be30b5dcbbe67a54199de2226411c31b6fb03af1b3e5bb9a19f9d8ab"
+  },
+  "normalizer_origin": "archive-derived comparison; not raw-SGF acceptance statistics",
+  "games": 100229,
+  "base_games": 54000,
+  "positions": 11153147,
+  "training_games": 96229,
+  "holdout_games": 4000,
+  "classes": 2000,
+  "extractors": {
+    "base": "historical_human_raw_base",
+    "additional": "historical_human_raw_additional"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "temporal_balanced2000": {
+    "path": "models/neural/temporal_balanced2000.pt",
+    "sha256": "045b833ec08210818fb94497a67d547d8d084dbcadc229c2f2a4c702ce150657",
+    "bytes": 21156189
+  },
+  "temporal_residual1000": {
+    "path": "models/neural/temporal_residual1000.pt",
+    "sha256": "594cb792e8e8bf7fcc42f8714269c29536e94007a741db0648e7c04ab5547389",
+    "bytes": 18069563
+  },
+  "reference_embedding": {
+    "path": "models/neural/reference_embedding.npz",
+    "sha256": "1cd87ee7265e3150d09418789b4619642694ed7a8d8cdeb80a8b5250968f0fcc",
+    "bytes": 2389210
+  },
+  "temporal_deep50": {
+    "path": "models/neural/temporal_deep50.pt",
+    "sha256": "9a1cc7a5ce035e0c411545b8333bf373af743009a0722c7a652e8528f15dc50c",
+    "bytes": 7049697
+  },
+  "temporal_cosine_a": {
+    "path": "models/neural/temporal_cosine_a.pt",
+    "sha256": "8de16bfcaf5405c68e3b808dd2f960d8e724315c56ecd350d08ddacc80f76541",
+    "bytes": 21153419
+  },
+  "temporal_cosine_b": {
+    "path": "models/neural/temporal_cosine_b.pt",
+    "sha256": "7ac43ce5f2039ceb1d8416141cfe155cef8694fd844dfedb1b048f2972927357",
+    "bytes": 21153419
+  },
+  "human_normalizer": {
+    "path": "models/neural/human_normalizer.npz",
+    "sha256": "1b8c3872be30b5dcbbe67a54199de2226411c31b6fb03af1b3e5bb9a19f9d8ab",
+    "bytes": 6644
+  },
+  "temporal_tuned_a": {
+    "path": "models/neural/temporal_tuned_a.pt",
+    "sha256": "5047effc0b70c65c932fbbb94262e2d03c9971e4c4fe57f7c8f480a696ded2a0",
+    "bytes": 7050783
+  },
+  "temporal_tuned_b": {
+    "path": "models/neural/temporal_tuned_b.pt",
+    "sha256": "38e2d2de9f070fc632c3233ad39a8d0ef71f25d3c420f9b9ed9566906efed25f",
+    "bytes": 7050783
+  },
+  "relation_main": {
+    "path": "models/neural/relation_main.pt",
+    "sha256": "08c455a6cb0ce82455904ffebacfb6cc64e26966dceb52e78f9457ea117aba33",
+    "bytes": 5204155
+  },
+  "relation_main_normalizer": {
+    "path": "models/neural/relation_main_normalizer.npz",
+    "sha256": "1197dc61dfa98e1f29472924680e436803ceb94e390de36d576be413ddf0d5d8",
+    "bytes": 6638
+  },
+  "relation_auxiliary": {
+    "path": "models/neural/relation_auxiliary.pt",
+    "sha256": "febd006e950e0596c582c939e65bb49a37a9c1e527d3414204a321042841c52c",
+    "bytes": 5204155
+  },
+  "relation_auxiliary_normalizer": {
+    "path": "models/neural/relation_auxiliary_normalizer.npz",
+    "sha256": "3efde5ae9025fa8da3c320de97e52029dd9f5d5deab95386422da3ea3556022a",
+    "bytes": 6638
+  },
+  "paired_same_profile": {
+    "path": "models/neural/paired_same_profile.pt",
+    "sha256": "007bed619c8c73ffdaee69ce114bcd714ca084f209ae4d3f2cdb196441026ae3",
+    "bytes": 9408950
+  },
+  "paired_cross_profile": {
+    "path": "models/neural/paired_cross_profile.pt",
+    "sha256": "4a0a75fdbea6541c80a461e689481b9765b681cf8e65c4b1b67b370df2a0b006",
+    "bytes": 9408950
+  },
+  "paired_3k_normalizer": {
+    "path": "models/neural/paired_3k_normalizer.npz",
+    "sha256": "d03efe7291d4efb8bd651d5b798c2f8ef5cb4362ed502acb5f4304d21f790d81",
+    "bytes": 6644
+  },
+  "paired_9d_normalizer": {
+    "path": "models/neural/paired_9d_normalizer.npz",
+    "sha256": "24db7559447c35fad4dc2b37989ca2630eec180e6e5ab46faab8dcdd08fbb078",
+    "bytes": 6644
+  },
+  "standard_normalizer": {
+    "path": "models/neural/standard_normalizer.npz",
+    "sha256": "8f18bb8fe2b80f75004d146e764a121671329a2fcf2cd1a1a61bcd15de2835d5",
+    "bytes": 6902
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "s045.cnn-training.v1",
+  "model_id": "temporal_deep50",
+  "enable_training": true,
+  "model": {
+    "family": "phase_residual",
+    "input_width": 768,
+    "width": 256,
+    "classes": 2000,
+    "residual_conv": true,
+    "phase_count": 3,
+    "second_dilation": 1,
+    "dropout": 0.1,
+    "score_mode": "affine",
+    "cosine_scale": 32.0,
+    "freeze_head_bias": false
+  },
+  "inputs": {
+    "bank_manifest": "../../_features/katago_humansl_3k/training/train/human_source_bank.json",
+    "normalization": {
+      "path": "../retrained/normalizers/human_normalizer/normalization.npz"
+    },
+    "schedule": {
+      "mode": "epoch_permutation",
+      "order_seed": 20261702,
+      "epochs": 15
+    },
+    "archive_control_bank_manifest": "deep50_indexed_archive.json",
+    "frozen_bank_manifest": "deep50_frozen_library.json",
+    "frozen_normalizer_asset": "human_normalizer"
+  },
+  "initialization": {
+    "mode": "fresh"
+  },
+  "recipe_fidelity": "Pinned source architecture, optimizer and schedule; full roster and rebuilt normalization required.",
+  "training": {
+    "seed": 20261531,
+    "batch_size": 40,
+    "epochs": 15,
+    "steps_per_epoch": 2405,
+    "total_steps": 36075,
+    "lr": 0.001,
+    "eta_min": 0.00015,
+    "weight_decay": 0.0001,
+    "normalization_mask": "masked_fill",
+    "apply_dropout": true,
+    "stop_step": 36075,
+    "checkpoint_selection": {
+      "mode": "terminal",
+      "step": 36075
+    },
+    "bank_already_normalized": false,
+    "cpu_threads": 1,
+    "log_every": 5
+  },
+  "normalization_mask": "masked_fill",
+  "feature_profile": "three_k",
+  "expected_roles": {
+    "training_games": 96229,
+    "holdout_games": 4000
+  },
+  "provenance": {
+    "source_config_sha256": "b85a107afd85be708d7cd570770ddbbdfcaa10a8eb8afccf2f2a996e2f9371c2",
+    "source_trainer_sha256": "6c889727f20202d04403a10a1284579dd3380c3ca4caa905560f0e8d618537d5"
+  }
+}

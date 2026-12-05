@@ -1,0 +1,14 @@
+{
+  "origin": "projected_versioned_training_roster",
+  "original_source_sha256": {
+    "cohort": "6afde3d6bcc6433e20570a5483d4a9d6501b2a7a42f52afa21030261d5efb939",
+    "base_manifest": "1684bacc004141799412e3dd7fcdc9166975ee73c29095b81f39295cf6767fc4",
+    "known": "a0fd00674a1d5cc6cf6646e7a1204bf52311772bbf28734fd62b21a1189ab765",
+    "additional": "42d6f0ecf1c40ac012c98db277937f127b79ad54ed06a00bb9f84f6b09f445d3",
+    "split": "76aa9955f577184d248c6b296d349aca4896be7a86191bffa826a205feb5bf99"
+  },
+  "projection": "Only ordered source keys, old-class membership and train/val indices; source account selection remains a versioned input",
+  "feature_values_included": false,
+  "model_weights_included": false,
+  "acceptance_eligible": false
+}

@@ -1,0 +1,31 @@
+{
+  "feature_banks": [
+    {
+      "segment": "base",
+      "path": "_features/recovery/historical_game_aggregate_import/inputs/human/intake.json",
+      "sha256": "6564312201da10d5eff6c212cd40edd5a85f556dc4828265b8afc6a295fa8c18"
+    },
+    {
+      "segment": "expanded",
+      "path": "_features/recovery/historical_game_aggregate_import/inputs/human_expansion/intake.json",
+      "sha256": "e7d5b456f103a81e36a67528d7072be29d96ee391a3a6d45057715f61e146ed4"
+    }
+  ],
+  "families": {
+    "standalone_human_retrieval": {
+      "exclusion_pools": [
+        {
+          "path": "tools/validate/pools/A.csv",
+          "sha256": "b66d59b6712459af77492679fa75f106e637d59ca41e528096a3f770835c5efd"
+        },
+        {
+          "path": "tools/validate/pools/B.csv",
+          "sha256": "2bcea099a88ab604a7166ac0b791cf5b5e9832e6fd8fa61bfefaf1280c1552f2"
+        }
+      ]
+    },
+    "source_reference_embedding": {
+      "exclusion_pools": []
+    }
+  }
+}

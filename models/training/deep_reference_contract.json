@@ -1,0 +1,33 @@
+{
+  "schema": "deep-reference-contract.v1",
+  "logical_row_offset": 20000000,
+  "inputs": {
+    "selection": {
+      "path": "_features/recovery/rosters/deep_source_extension/selection.parquet",
+      "sha256": "25ec8cdba630a8ec4eeba0dcc38b2b72587ae0fd715c935e4e70f2018caff80d"
+    },
+    "selection_receipt": {
+      "path": "_features/recovery/rosters/deep_source_extension/receipt.json",
+      "sha256": "838d7b72bad8684781c0de6ab4ca5275c9af9be0d997d112cfd1be0e92ae5fbf"
+    },
+    "common": {
+      "path": "_features/recovery/rosters/shared_reference_inputs/common_keys.parquet",
+      "sha256": "b0d911e479e0ea0b3b022470ba069f976a4605d5a8dec11d55e7049f4e49c3d3"
+    },
+    "common_receipt": {
+      "path": "_features/recovery/rosters/shared_reference_inputs/receipt.json",
+      "sha256": "27473065c6bbac8720afe46c3b0173ca6c6bfd65a990d7782e431359c6035783"
+    },
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "parent_settings": {
+      "path": "models/training/roster_generation.json",
+      "sha256": "e7fa2be0caf8848600f7203262a8b47afff40b52c46ed526bae593552038ef0d"
+    }
+  },
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false,
+  "retrieved_source_sha256": "572afe1ccdaf813bda3f9e8328921eef89178dfef7b0311e229725bec90a85b9"
+}

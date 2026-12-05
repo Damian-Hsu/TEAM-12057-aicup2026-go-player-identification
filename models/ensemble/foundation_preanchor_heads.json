@@ -1,0 +1,178 @@
+[
+  {
+    "stage": "strong_pair_integration",
+    "q": 1,
+    "family": "strong_pair_residual",
+    "name": "joint_step100",
+    "mode": "mixture",
+    "value": 0.23
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 2,
+    "family": "strong_pair_residual",
+    "name": "joint_step100",
+    "mode": "delta",
+    "value": 0.05
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 3,
+    "family": "strong_pair_residual",
+    "name": "pair_step250",
+    "mode": "mixture",
+    "value": 0.09
+  },
+  {
+    "stage": "strong_pair_integration",
+    "q": 5,
+    "family": "strong_pair_residual",
+    "name": "pair_step100",
+    "mode": "delta",
+    "value": -0.4
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 1,
+    "family": "residual_width_controls",
+    "name": "joint_w64_lr0.003_s100",
+    "mode": "delta",
+    "value": 0.2
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 2,
+    "family": "residual_width_controls",
+    "name": "joint_w32_lr0.001_s500",
+    "mode": "delta",
+    "value": 0.2
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 3,
+    "family": "residual_width_controls",
+    "name": "joint_w64_lr0.0003_s500",
+    "mode": "delta",
+    "value": 0.125
+  },
+  {
+    "stage": "residual_width_integration",
+    "q": 5,
+    "family": "residual_width_controls",
+    "name": "joint_w32_lr0.0003_s500",
+    "mode": "mixture",
+    "value": 0.025
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 1,
+    "family": "residual_width_controls",
+    "name": "joint_w64_lr0.003_s25",
+    "mode": "bounded_delta",
+    "value": 0.225
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 2,
+    "family": "matched_pair_control",
+    "name": "pair_w64_lr0.003_s250",
+    "mode": "bounded_delta",
+    "value": -0.15
+  },
+  {
+    "stage": "matched_control_integration",
+    "q": 3,
+    "family": "matched_pair_control",
+    "name": "pair_w64_lr0.003_s100",
+    "mode": "delta",
+    "value": -0.2
+  },
+  {
+    "stage": "quality_factorial_integration",
+    "q": 2,
+    "family": "quality_factorial",
+    "name": "bf1_depth_w64_lr0.003_s250",
+    "mode": "delta",
+    "value": 0.025
+  },
+  {
+    "stage": "quality_factorial_integration",
+    "q": 3,
+    "family": "matched_pair_control",
+    "name": "pair_w64_lr0.003_s25",
+    "mode": "delta",
+    "value": -0.25
+  },
+  {
+    "stage": "single_query_integration",
+    "q": 1,
+    "family": "single_query_specialist",
+    "name": "q1_half_w64_lr0.003_s500",
+    "mode": "delta",
+    "value": -0.05
+  },
+  {
+    "stage": "negative_residual_integration",
+    "q": 1,
+    "family": "negative_pair_residual",
+    "name": "ce_w64_lr0.003_s25",
+    "mode": "delta",
+    "value": -0.075
+  },
+  {
+    "stage": "negative_residual_integration",
+    "q": 3,
+    "family": "negative_pair_residual",
+    "name": "ce_w64_lr0.003_s25",
+    "mode": "bounded_delta",
+    "value": -0.125
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 1,
+    "family": "regularized_pair_residual",
+    "name": "reg0.1_w64_lr0.003_s25",
+    "mode": "bounded_delta",
+    "value": -0.025
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 2,
+    "family": "regularized_pair_residual",
+    "name": "reg1_w64_lr0.003_s500",
+    "mode": "delta",
+    "value": 0.075
+  },
+  {
+    "stage": "regularized_residual_integration",
+    "q": 3,
+    "family": "regularized_pair_residual",
+    "name": "reg0.1_w64_lr0.003_s100",
+    "mode": "delta",
+    "value": -0.025
+  },
+  {
+    "stage": "independent_seed_integration",
+    "q": 1,
+    "family": "independent_seed_pair_residual",
+    "name": "reg0_seed20261121_w64_lr0.003_s500",
+    "mode": "delta",
+    "value": 0.05
+  },
+  {
+    "stage": "independent_seed_integration",
+    "q": 3,
+    "family": "independent_seed_pair_residual",
+    "name": "reg0_seed20261121_w64_lr0.003_s250",
+    "mode": "delta",
+    "value": 0.025
+  },
+  {
+    "stage": "candidate_context_integration",
+    "q": 1,
+    "family": "candidate_context_midrank",
+    "name": "score_context_w64_lr0.003_s250",
+    "mode": "delta",
+    "value": -0.1
+  }
+]

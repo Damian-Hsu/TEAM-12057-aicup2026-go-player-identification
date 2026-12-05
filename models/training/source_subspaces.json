@@ -1,0 +1,17 @@
+{
+  "schema": "source-subspace-training.v1",
+  "scope": "Source-only sufficient statistics; each feature matrix and ordered role layout must be bound independently",
+  "normalization": "FP64 population column std + 1e-6; block 8192",
+  "spaces": {
+    "source_subspace_standard_early_late": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_standard_mean": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_standard_sampled_distribution": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_local_shapes": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_geometric_behavior": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_human_early_late": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_human_mean": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_human_sampled_distribution": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_board_continuation": {"inputs": {"values": null, "layout": null}},
+    "source_subspace_board_final": {"inputs": {"values": null, "layout": null}}
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "base_url": "https://github.com/Damian-Hsu/TEAM-12057-aicup2026-go-player-identification/releases/download/v1.0/",
+  "packages": {
+    "weights": {
+      "file": "model-weights.zip",
+      "bytes": 871436903,
+      "sha256": "28e479f4ae0900b8a627b7059de5d27018c0502235ace88785cb67532677e56e",
+      "contents": [
+        {
+          "path": "models/extractors/katago_b18c384_teacher.ckpt",
+          "bytes": 231259929,
+          "sha256": "a25d2048f4995f4006dfb5a46d47e99dd0b13f9ef82fcfc43e7c6dcd6f6e29c5"
+        },
+        {
+          "path": "models/extractors/katago_humansl_b18c384_v0.ckpt",
+          "bytes": 215843241,
+          "sha256": "f5fcac3335d032e14aa2a0a7afaaf13b819d4ea97b2f1f38c596387122a54a58"
+        },
+        {
+          "path": "models/extractors/KATAGO_NETWORK_LICENSE.txt",
+          "bytes": 1322,
+          "sha256": "cac8af8a3e8ea888f6bbfaf9461eeb43d2bc078e42b26c11b7dc50d5c421a375"
+        },
+        {
+          "path": "models/legacy/EL_all.npz",
+          "bytes": 39574002,
+          "sha256": "bb455dd23993e031975a80ef4b4d07d53dcfd6b76e9dc566041713fa6fbf1acf"
+        },
+        {
+          "path": "models/legacy/M_all.npz",
+          "bytes": 11244018,
+          "sha256": "fc18f6a98482060785ab427d1cd52e5f94189aa83bc3376f726b4950b07a743c"
+        },
+        {
+          "path": "models/legacy/MS.npz",
+          "bytes": 39574002,
+          "sha256": "d13703cd7ed628209c57604825f6862b6fa784f9c2421a6636317d1d75fd2436"
+        },
+        {
+          "path": "models/neural/conditional_choice_fold_0.pt",
+          "bytes": 511449,
+          "sha256": "4b447b75fdde33dc1b558859c990a65149dce2f81e998eeda2e9ef4be88c8b6d"
+        },
+        {
+          "path": "models/neural/conditional_choice_fold_1.pt",
+          "bytes": 511449,
+          "sha256": "8130a74384377901ab32df605a3ff471ff961bb3d836ea0c53f2336e7fd57796"
+        },
+        {
+          "path": "models/neural/human_normalizer.npz",
+          "bytes": 6644,
+          "sha256": "1b8c3872be30b5dcbbe67a54199de2226411c31b6fb03af1b3e5bb9a19f9d8ab"
+        },
+        {
+          "path": "models/neural/paired_3k_normalizer.npz",
+          "bytes": 6644,
+          "sha256": "d03efe7291d4efb8bd651d5b798c2f8ef5cb4362ed502acb5f4304d21f790d81"
+        },
+        {
+          "path": "models/neural/paired_9d_normalizer.npz",
+          "bytes": 6644,
+          "sha256": "24db7559447c35fad4dc2b37989ca2630eec180e6e5ab46faab8dcdd08fbb078"
+        },
+        {
+          "path": "models/neural/paired_cross_profile.pt",
+          "bytes": 9408950,
+          "sha256": "4a0a75fdbea6541c80a461e689481b9765b681cf8e65c4b1b67b370df2a0b006"
+        },
+        {
+          "path": "models/neural/paired_same_profile.pt",
+          "bytes": 9408950,
+          "sha256": "007bed619c8c73ffdaee69ce114bcd714ca084f209ae4d3f2cdb196441026ae3"
+        },
+        {
+          "path": "models/neural/reference_embedding.npz",
+          "bytes": 2389210,
+          "sha256": "1cd87ee7265e3150d09418789b4619642694ed7a8d8cdeb80a8b5250968f0fcc"
+        },
+        {
+          "path": "models/neural/relation_auxiliary.pt",
+          "bytes": 5204155,
+          "sha256": "febd006e950e0596c582c939e65bb49a37a9c1e527d3414204a321042841c52c"
+        },
+        {
+          "path": "models/neural/relation_auxiliary_normalizer.npz",
+          "bytes": 6638,
+          "sha256": "3efde5ae9025fa8da3c320de97e52029dd9f5d5deab95386422da3ea3556022a"
+        },
+        {
+          "path": "models/neural/relation_main.pt",
+          "bytes": 5204155,
+          "sha256": "08c455a6cb0ce82455904ffebacfb6cc64e26966dceb52e78f9457ea117aba33"
+        },
+        {
+          "path": "models/neural/relation_main_normalizer.npz",
+          "bytes": 6638,
+          "sha256": "1197dc61dfa98e1f29472924680e436803ceb94e390de36d576be413ddf0d5d8"
+        },
+        {
+          "path": "models/neural/standard_normalizer.npz",
+          "bytes": 6902,
+          "sha256": "8f18bb8fe2b80f75004d146e764a121671329a2fcf2cd1a1a61bcd15de2835d5"
+        },
+        {
+          "path": "models/neural/temporal_balanced2000.pt",
+          "bytes": 21156189,
+          "sha256": "045b833ec08210818fb94497a67d547d8d084dbcadc229c2f2a4c702ce150657"
+        },
+        {
+          "path": "models/neural/temporal_cosine_a.pt",
+          "bytes": 21153419,
+          "sha256": "8de16bfcaf5405c68e3b808dd2f960d8e724315c56ecd350d08ddacc80f76541"
+        },
+        {
+          "path": "models/neural/temporal_cosine_b.pt",
+          "bytes": 21153419,
+          "sha256": "7ac43ce5f2039ceb1d8416141cfe155cef8694fd844dfedb1b048f2972927357"
+        },
+        {
+          "path": "models/neural/temporal_deep50.pt",
+          "bytes": 7049697,
+          "sha256": "9a1cc7a5ce035e0c411545b8333bf373af743009a0722c7a652e8528f15dc50c"
+        },
+        {
+          "path": "models/neural/temporal_residual1000.pt",
+          "bytes": 18069563,
+          "sha256": "594cb792e8e8bf7fcc42f8714269c29536e94007a741db0648e7c04ab5547389"
+        },
+        {
+          "path": "models/neural/temporal_tuned_a.pt",
+          "bytes": 7050783,
+          "sha256": "5047effc0b70c65c932fbbb94262e2d03c9971e4c4fe57f7c8f480a696ded2a0"
+        },
+        {
+          "path": "models/neural/temporal_tuned_b.pt",
+          "bytes": 7050783,
+          "sha256": "38e2d2de9f070fc632c3233ad39a8d0ef71f25d3c420f9b9ed9566906efed25f"
+        },
+        {
+          "path": "models/residual/candidate_context_midrank__source_context_normalizer.npz",
+          "bytes": 89982,
+          "sha256": "5b38a1330e703d352b6ba168c41d49b80d54810ea117b035a78b33bed7317293"
+        },
+        {
+          "path": "models/residual/sourcehead__candidate_context_midrank__score_context_w64_lr0.003_s250.pt",
+          "bytes": 137833,
+          "sha256": "2093f1938308a62e8221b75eb6212226b76052ddcbfb04c7781a628faceea344"
+        },
+        {
+          "path": "models/residual/sourcehead__independent_seed_pair_residual__reg0_seed20261121_w64_lr0.003_s250.pt",
+          "bytes": 135490,
+          "sha256": "7f3a899e55b1b7cd91dd3317e462598acaf5ea324c49ee96e51418185d53ce6b"
+        },
+        {
+          "path": "models/residual/sourcehead__independent_seed_pair_residual__reg0_seed20261121_w64_lr0.003_s500.pt",
+          "bytes": 135490,
+          "sha256": "b11c89973eb7147dad5356c70145d18d92ac4110479f54dd0c440c071bc82dea"
+        },
+        {
+          "path": "models/residual/sourcehead__linear_capacity_control__full_s500.pt",
+          "bytes": 150189,
+          "sha256": "4d95407a7393de8483012c79296b13227260f34de354109bd8e115420d0ae22b"
+        },
+        {
+          "path": "models/residual/sourcehead__matched_pair_control__pair_w64_lr0.003_s100.pt",
+          "bytes": 135219,
+          "sha256": "330c020d9d8389d977021550fabcaeb8765c768edf2bd6c5bbb8c20b8c4ab87e"
+        },
+        {
+          "path": "models/residual/sourcehead__matched_pair_control__pair_w64_lr0.003_s25.pt",
+          "bytes": 135208,
+          "sha256": "dca40931406c77d6d2e7b62fa73c84a59bdef2fc882f321ba5bdcdfbfb689481"
+        },
+        {
+          "path": "models/residual/sourcehead__matched_pair_control__pair_w64_lr0.003_s250.pt",
+          "bytes": 135219,
+          "sha256": "f9661124e504469e07e32378bfc2a6c1deb23edcff9b73fa9d4e8cfa8b1f4f1a"
+        },
+        {
+          "path": "models/residual/sourcehead__negative_pair_residual__ce_w64_lr0.003_s25.pt",
+          "bytes": 135250,
+          "sha256": "5ca852d24084f2699ca6708dd0cbc5d5ffbeecce73e2dbd5843f7cdc607ec359"
+        },
+        {
+          "path": "models/residual/sourcehead__opposite_color_redraw_heads__extreme_s10.pt",
+          "bytes": 135109,
+          "sha256": "8b0b0e655c02e6da182e9d41ca09557ebd66566b21bee62006df47e637ddf08d"
+        },
+        {
+          "path": "models/residual/sourcehead__quality_factorial__bf1_depth_w64_lr0.003_s250.pt",
+          "bytes": 135402,
+          "sha256": "02592c9a9c18712c58d9fb82f7f40b8f68af14b9c0be34f4293d65cecb2a579d"
+        },
+        {
+          "path": "models/residual/sourcehead__quality_skip_heads__skip_full_s25.pt",
+          "bytes": 150237,
+          "sha256": "b13990d9e08c7d89916d5684aa62348a88d5fbc64fe410d3a7c762025679f486"
+        },
+        {
+          "path": "models/residual/sourcehead__quality_skip_heads__skip_masked_s50.pt",
+          "bytes": 150261,
+          "sha256": "7e4fcd5572ea9beffbb626cda5d70befcbe46ca3a08ee3f30fae7fdae76ea6cb"
+        },
+        {
+          "path": "models/residual/sourcehead__reference_redraw_heads__balanced_s500.pt",
+          "bytes": 135131,
+          "sha256": "415faab75f06f4b2ea3f899820129ce3ba5dac2754959b2603a259d59cf93054"
+        },
+        {
+          "path": "models/residual/sourcehead__reference_redraw_heads__old_s25.pt",
+          "bytes": 134873,
+          "sha256": "aba325b8c3b2583050946fdc4882ea1ba57c16e2d89f7210cbe56abaf6c500ed"
+        },
+        {
+          "path": "models/residual/sourcehead__regularized_pair_residual__reg0.1_w64_lr0.003_s100.pt",
+          "bytes": 135369,
+          "sha256": "f437a0fd5f7fea117e02912fdb7f0614b8a7af58c8435fe58f09c3e378c661f3"
+        },
+        {
+          "path": "models/residual/sourcehead__regularized_pair_residual__reg0.1_w64_lr0.003_s25.pt",
+          "bytes": 135358,
+          "sha256": "19c5be56112a36914ebf935bda7d40eb35550687623f0e21a560acafc29a3497"
+        },
+        {
+          "path": "models/residual/sourcehead__regularized_pair_residual__reg1_w64_lr0.003_s500.pt",
+          "bytes": 135283,
+          "sha256": "f47f59a0ec47e85d76c120ce021b5e7fc98de8edc823811b11b41f5f65559822"
+        },
+        {
+          "path": "models/residual/sourcehead__residual_width_controls__joint_w32_lr0.0003_s500.pt",
+          "bytes": 69129,
+          "sha256": "84c5b2eb4439972421180baf4ff7787140a20bcd520b0e2b358209ef9f696ddb"
+        },
+        {
+          "path": "models/residual/sourcehead__residual_width_controls__joint_w32_lr0.001_s500.pt",
+          "bytes": 69118,
+          "sha256": "d3c91adc72e05cda4863272b11931e254a8039d1dc250e7adc866d8bf10f0438"
+        },
+        {
+          "path": "models/residual/sourcehead__residual_width_controls__joint_w64_lr0.0003_s500.pt",
+          "bytes": 135305,
+          "sha256": "1322b920cbe4a8e10ae7af82ae02e5895ef044e57c0994363b50477a2a33e6e0"
+        },
+        {
+          "path": "models/residual/sourcehead__residual_width_controls__joint_w64_lr0.003_s100.pt",
+          "bytes": 135294,
+          "sha256": "093de8d45bf5c54b5099968cc02abbe37d34040e5d8f62461d5a1e4480193ff8"
+        },
+        {
+          "path": "models/residual/sourcehead__residual_width_controls__joint_w64_lr0.003_s25.pt",
+          "bytes": 135219,
+          "sha256": "2dafc13ef34ce93196b4321c1822a2657813abda7a4674aec6620ab9d46dd994"
+        },
+        {
+          "path": "models/residual/sourcehead__single_query_specialist__q1_half_w64_lr0.003_s500.pt",
+          "bytes": 135380,
+          "sha256": "215b7b4a210002523ae18688de444b5e866f0af638d6f38015465eee0f2a33f5"
+        },
+        {
+          "path": "models/residual/sourcehead__strong_pair_residual__joint_step100.pt",
+          "bytes": 68891,
+          "sha256": "cfecab225d22e3ca74147b69506136a8eae36565c01c8ff7b65aef5f1bab03f2"
+        },
+        {
+          "path": "models/residual/sourcehead__strong_pair_residual__pair_step100.pt",
+          "bytes": 68880,
+          "sha256": "dfadacbbeb063b1a7d7fa3bf67a35ec20beb8eceb430f3d1a108011cb56b6b6f"
+        },
+        {
+          "path": "models/residual/sourcehead__strong_pair_residual__pair_step250.pt",
+          "bytes": 68880,
+          "sha256": "f9c49000498f7b0af5f001cc8740797df0b85c7ba3ade499184c93afddc437eb"
+        },
+        {
+          "path": "models/residual/sourcehead__weighted_bayes_pair_heads__new_uniform_s100.pt",
+          "bytes": 135164,
+          "sha256": "63d3e521066edb2585e55e7d9f59d0032502a6816e30f0547f1eb0453f7177e0"
+        },
+        {
+          "path": "models/residual/sourcehead__weighted_bayes_pair_heads__weighted_s10.pt",
+          "bytes": 135120,
+          "sha256": "b74657db1b3a11bd5e3167c2ab3f69b5f0967cb0fc151acbe1bf1869ccdb4745"
+        },
+        {
+          "path": "models/residual/strong_pair_residual__source_normalizer.npz",
+          "bytes": 93678,
+          "sha256": "f152d796eb1ec0b9b8930dac4640cf701c76a7e836c1acb5a551201ccf0777a3"
+        },
+        {
+          "path": "models/statistics/board_encoder_continuation.pt",
+          "bytes": 13486087,
+          "sha256": "ccf1d9f929a938ec74a0a0d04592aa3ba98b0d9f72cc3529c1f9ca8957c81461"
+        },
+        {
+          "path": "models/statistics/board_encoder_final.pt",
+          "bytes": 13486174,
+          "sha256": "40edeecd0e959545fb186bc8558204c1d3e2941d864265bf479e41111ecfd160"
+        },
+        {
+          "path": "models/statistics/local_shape3_vocabulary.npy",
+          "bytes": 4224,
+          "sha256": "fbe9270b8f4526daa93d909d85d73a6bb36f21c8975e9b5aec4ad9df80da8e50"
+        },
+        {
+          "path": "models/statistics/local_shape5_vocabulary.npy",
+          "bytes": 4224,
+          "sha256": "cce29756267e2a2c164cdb9ee150279a031015325ae534d5259927d43dc61d88"
+        },
+        {
+          "path": "models/statistics/source_color_covariance.npz",
+          "bytes": 2982599,
+          "sha256": "12f6795ae5944c42994e293c1fa60cf83c25d2669a6872d844ef61976dc41e24"
+        },
+        {
+          "path": "models/statistics/source_game_quality_normalizer.npz",
+          "bytes": 18300,
+          "sha256": "149e1cfe96c8e725c4aab3057361ad477b39ba8eb28b2e8941f54d2d33ae9881"
+        },
+        {
+          "path": "models/statistics/source_mean_encoder.pt",
+          "bytes": 700382,
+          "sha256": "3bc0e36418fe1d037ea8d47651d64bc94fcec5b654be1fdb8aff6c8026ae84bf"
+        },
+        {
+          "path": "models/statistics/source_pair_quality_normalizer.npz",
+          "bytes": 18400,
+          "sha256": "c2834d71b52b9958ec2fa68982a38a9a6c8c7dda452246d78d4414010cf5c705"
+        },
+        {
+          "path": "models/statistics/source_rank_covariances.npz",
+          "bytes": 20015311,
+          "sha256": "94ef89b8a1722cf619005ef08242418d68131557eaca50193f58d24c0a979b3b"
+        },
+        {
+          "path": "models/statistics/source_reference_embedding.pt",
+          "bytes": 4768583,
+          "sha256": "98316c7db6d543ab8eac0b9ff8b9701bac98fe4f70ddb91d82615fb93b73fc34"
+        },
+        {
+          "path": "models/statistics/source_subspace_board_continuation.npz",
+          "bytes": 1553060,
+          "sha256": "0a1cf622ffc8e3d4f4f8eb2864273fed64babb8df4036eafca0c9d1f1aa9e6c0"
+        },
+        {
+          "path": "models/statistics/source_subspace_board_final.npz",
+          "bytes": 1553060,
+          "sha256": "57464bd7af7af70ee11beb8017220d095651a3d396126fda4a6b10751c850d35"
+        },
+        {
+          "path": "models/statistics/source_subspace_geometric_behavior.npz",
+          "bytes": 2282460,
+          "sha256": "547d42306ba3d8221304683f87a5a7b3822bde5b7efbd75465a85c1ec3e2863a"
+        },
+        {
+          "path": "models/statistics/source_subspace_human_early_late.npz",
+          "bytes": 38088420,
+          "sha256": "aac15a8b0df2b8022e6997528f1ef3271aee81bfba8f866e41c674dfe90a6ac5"
+        },
+        {
+          "path": "models/statistics/source_subspace_human_mean.npz",
+          "bytes": 9758436,
+          "sha256": "94914c1934fce4733a8a605f6f3a54e65e145be413f833d209d94ecb066d7307"
+        },
+        {
+          "path": "models/statistics/source_subspace_human_sampled_distribution.npz",
+          "bytes": 38088420,
+          "sha256": "2a2d499bceffd22f6adff8b84198dbf6afed94a0c8ff4699ae1318f89075fa98"
+        },
+        {
+          "path": "models/statistics/source_subspace_local_shapes.npz",
+          "bytes": 17104612,
+          "sha256": "2df90d26b917dee67dcf57a4c7348a78aebe5e901622aa0bdd19bb97cc1d0116"
+        },
+        {
+          "path": "models/statistics/source_subspace_standard_early_late.npz",
+          "bytes": 38036708,
+          "sha256": "d5e45cfc26e3535ac025bca8cff69db707a852294f07da01801d45ae0f88ef2c"
+        },
+        {
+          "path": "models/statistics/source_subspace_standard_mean.npz",
+          "bytes": 9706724,
+          "sha256": "4f7af39a1ee9cf129c2519c18afd95cd7fdc164a18ee596089b255b59b4cfa6f"
+        },
+        {
+          "path": "models/statistics/source_subspace_standard_sampled_distribution.npz",
+          "bytes": 38036708,
+          "sha256": "b6a4a2ecf1cca47572936df5a7c2310d728969d010d8d5ed0d4b76abeaece7f7"
+        },
+        {
+          "path": "models/statistics/source_support_corrector.npz",
+          "bytes": 5051,
+          "sha256": "fe869f5cc99fcfe69024377d1ce660f22ee67adf1134d80fecac7fb8e5c221ac"
+        },
+        {
+          "path": "models/statistics/standalone_human_retrieval.pt",
+          "bytes": 4768909,
+          "sha256": "9e5d96667dd8558598dd34b0c4320d7b7203ce2f433f3c487056a9eb0a3ffe36"
+        },
+        {
+          "path": "models/training/rosters/temporal_deep50.parquet",
+          "bytes": 5501087,
+          "sha256": "999e5e8bdaeb02101bdf1f11dd73b2cf782be7ce0edd32c10a720464193661b3"
+        }
+      ]
+    },
+    "official_test_data": {
+      "file": "official-test-data.zip",
+      "bytes": 35830044,
+      "sha256": "5bc4503c9802aa97f3c561992ce5fbf36ebd1c503576df2098382cb492aadfee",
+      "contents": [
+        {
+          "path": "dataset/testing/player_identification_candidates2_private.csv",
+          "bytes": 8210305,
+          "sha256": "8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812"
+        },
+        {
+          "path": "dataset/testing/player_identification_candidates2_public.csv",
+          "bytes": 8114857,
+          "sha256": "ac3d7d20d1a19ee7e670638b556f5c3cc021904ca4e1644bc0d0bcec4ff6616d"
+        },
+        {
+          "path": "dataset/testing/player_identification_candidates_private.csv",
+          "bytes": 55008481,
+          "sha256": "db2cfe33be9c1e36355fac5664b758909ef80bce1be257e55bae056fba40d963"
+        },
+        {
+          "path": "dataset/testing/player_identification_candidates_public.csv",
+          "bytes": 54956081,
+          "sha256": "e662242cb0f0b2be2009c129abd291c9c852af7fae25d8f1e1c00208785ee24d"
+        },
+        {
+          "path": "dataset/testing/player_identification_test2_private.csv",
+          "bytes": 1481715,
+          "sha256": "52e01bcc508e3e350f47b6430a7c841531976ac4a9d294fc2328b4570ca8a527"
+        },
+        {
+          "path": "dataset/testing/player_identification_test2_public.csv",
+          "bytes": 1468253,
+          "sha256": "33485b58da29a43d53526f9f83d92ebdc4610948cb0f5249e07bba5cbdd53d6a"
+        },
+        {
+          "path": "dataset/testing/player_identification_test_private.csv",
+          "bytes": 6756005,
+          "sha256": "eedd2630731070633dfa264897ac739aec03879f90ac57149bba033d9bd53dee"
+        },
+        {
+          "path": "dataset/testing/player_identification_test_public.csv",
+          "bytes": 6705235,
+          "sha256": "fbf6f14de57bc37bbec6e3d732143a2561887d37b1f36271223ad1a14810ac74"
+        },
+        {
+          "path": "dataset/testing/sample_submission_player_v2.csv",
+          "bytes": 116843,
+          "sha256": "70bf0e3cd31ce8aa0ad438c576f77b3f8c0ca3a49a8089bd026108ad3ba26c9c"
+        }
+      ]
+    },
+    "training_prerequisites": {
+      "file": "training-prerequisites.zip",
+      "bytes": 141370800,
+      "sha256": "9e97a4ad9b32d5c6b20e2b98bdadee0d43dd70ee1fbc6dd0941dd0e4175223cc",
+      "contents": [
+        {
+          "path": "_features/recovery/historical_game_aggregate_import/inputs/human/intake.json",
+          "bytes": 3218,
+          "sha256": "6564312201da10d5eff6c212cd40edd5a85f556dc4828265b8afc6a295fa8c18"
+        },
+        {
+          "path": "_features/recovery/historical_game_aggregate_import/inputs/human_expansion/intake.json",
+          "bytes": 7147,
+          "sha256": "e7d5b456f103a81e36a67528d7072be29d96ee391a3a6d45057715f61e146ed4"
+        },
+        {
+          "path": "_features/recovery/historical_game_aggregate_import/inputs/human_expansion/packet_roster.parquet",
+          "bytes": 11236884,
+          "sha256": "cb5c8ce0dfeb8300aa02e0ef872c7925ecc99cb23352b0c53000455176838286"
+        },
+        {
+          "path": "_features/recovery/historical_sampled_mean_import/inputs/intake.json",
+          "bytes": 1531,
+          "sha256": "e3946b4b6781fe3a8f457e0c604e4ad513e56c1ccc643754cabbfb40de177585"
+        },
+        {
+          "path": "_features/recovery/rosters/capped_reference_inputs/common_keys.parquet",
+          "bytes": 4283710,
+          "sha256": "04da4c37fd3029bbc0493f6a8de88c0f2e9179c0376bcb9ec3ad1cd850ff2806"
+        },
+        {
+          "path": "_features/recovery/rosters/capped_reference_inputs/receipt.json",
+          "bytes": 4198,
+          "sha256": "78375ce58942eb1749d74bcd372fb7db628d8838b39ce41ac7fecc142eb792cb"
+        },
+        {
+          "path": "_features/recovery/rosters/deep_reference_contract/common_keys.parquet",
+          "bytes": 829236,
+          "sha256": "5b9015b4bde1d6d89188bfab51181db781dd0ccd1213a8d1c808dea74eeb13a2"
+        },
+        {
+          "path": "_features/recovery/rosters/deep_reference_contract/receipt.json",
+          "bytes": 2520,
+          "sha256": "6bbe1aeace25beea9245e8a8fe8d5e8f5bfd93ebbad20bec6036033ccf82ec6f"
+        },
+        {
+          "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+          "bytes": 5507,
+          "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+        },
+        {
+          "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+          "bytes": 5331457,
+          "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+        },
+        {
+          "path": "_features/recovery/rosters/deep_sequence_roster/source_rows.parquet",
+          "bytes": 16357592,
+          "sha256": "9ac37ef547de945db2e89dc6deab1c922f064e2d3eea4a4599435cc10c11f363"
+        },
+        {
+          "path": "_features/recovery/rosters/extended_reference_inputs/common_keys.parquet",
+          "bytes": 5521714,
+          "sha256": "28a627ec131d297cf6041cfe09a6f09ef3bb3e99df5b6326517d81716697e825"
+        },
+        {
+          "path": "_features/recovery/rosters/extended_reference_inputs/receipt.json",
+          "bytes": 2695,
+          "sha256": "f714a03ae3965f07d6956c9a326f298703dce027f65938680dd9cddc7bca1c92"
+        },
+        {
+          "path": "_features/recovery/rosters/geometric_behavior_sources_generated_roles/training_rows.parquet",
+          "bytes": 4932105,
+          "sha256": "1537531e770d9c19b70ddb716e97149bf6743b0cd4dcfb5d67d6db57123117ed"
+        },
+        {
+          "path": "_features/recovery/rosters/limited_reference_inputs/games.parquet",
+          "bytes": 25827533,
+          "sha256": "5acf4808a8eeb41a13723952066d78580ce26552dd0e6a8269d7b71d5804f36a"
+        },
+        {
+          "path": "_features/recovery/rosters/limited_reference_inputs/receipt.json",
+          "bytes": 3662,
+          "sha256": "8db78e370833cc4680bbb30e5605c312437c11c4103af936bbdc589010ad282e"
+        },
+        {
+          "path": "_features/recovery/rosters/limited_reference_inputs/selection.parquet",
+          "bytes": 8570067,
+          "sha256": "f5d5479fb63adb8fb1005d912ad8e62da2dbfa47e43593a913d0e7e89f3993c2"
+        },
+        {
+          "path": "_features/recovery/rosters/move_source_inputs/part0/games_trainm_00.parquet",
+          "bytes": 7637161,
+          "sha256": "fd34f47ad7b81b7defadab845f274e394d9433a53756327e736ec63afb80bb5e"
+        },
+        {
+          "path": "_features/recovery/rosters/move_source_inputs/part1/games_trainm_00.parquet",
+          "bytes": 7678692,
+          "sha256": "03e2f4ff0a9e9cac49f6b254f946b6a97c2f1bdea961a9ff670baeed80fb7267"
+        },
+        {
+          "path": "_features/recovery/rosters/move_source_inputs/receipt.json",
+          "bytes": 3900,
+          "sha256": "ce68e08ae90436940067655bc8f775653b34eebcaab3ebb336640b5147e2ce0d"
+        },
+        {
+          "path": "_features/recovery/rosters/research_source_expansion/packet_order.npy",
+          "bytes": 1214696,
+          "sha256": "297a6cf1ec2a7bc2fa542e0ecc950a989f8026bde82b004d015713be5adfe46a"
+        },
+        {
+          "path": "_features/recovery/rosters/research_source_expansion/receipt.json",
+          "bytes": 2460,
+          "sha256": "1ca140e911963ef75474e304f12b66282386fedf4184c3543abf1236b2813c42"
+        },
+        {
+          "path": "_features/recovery/rosters/research_source_expansion/rows.parquet",
+          "bytes": 11262176,
+          "sha256": "b9ee98305768e602f0f9f017d58c0894e66a0bd478cce92c8d3e441ce77a4261"
+        },
+        {
+          "path": "_features/recovery/rosters/role_reference_inputs/games.parquet",
+          "bytes": 40620350,
+          "sha256": "dd5b80d9cf804cdcfc85fabd8de5f1a85ff2d471c2f060a2790cd244c6d429cd"
+        },
+        {
+          "path": "_features/recovery/rosters/role_reference_inputs/receipt.json",
+          "bytes": 2531,
+          "sha256": "5db68e1917a02ce49a40a87210bbafee6828f5d8b0c2316996155e775295ad45"
+        },
+        {
+          "path": "_features/recovery/rosters/role_reference_inputs/selection.parquet",
+          "bytes": 13309537,
+          "sha256": "28bd57ac85bf511f26a68c6f1db6aaade6634353ddefc53e984f7f57f7ed75c7"
+        },
+        {
+          "path": "_features/recovery/rosters/shared_reference_inputs/common_keys.parquet",
+          "bytes": 653396,
+          "sha256": "b0d911e479e0ea0b3b022470ba069f976a4605d5a8dec11d55e7049f4e49c3d3"
+        },
+        {
+          "path": "_features/recovery/rosters/shared_reference_inputs/receipt.json",
+          "bytes": 3655,
+          "sha256": "27473065c6bbac8720afe46c3b0173ca6c6bfd65a990d7782e431359c6035783"
+        },
+        {
+          "path": "_features/recovery/statistical_ensemble/calibration_scores.npz",
+          "bytes": 14911341,
+          "sha256": "b1c15efdac3308604b23159a284dbe9c623d41f211f63b810e32c936432243d1"
+        }
+      ]
+    }
+  }
+}

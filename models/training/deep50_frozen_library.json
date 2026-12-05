@@ -1,0 +1,32 @@
+{
+  "schema": "primary-index-frozen-human-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "roster": {
+    "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+    "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+  },
+  "roster_receipt": {
+    "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+    "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+  },
+  "games": 100229,
+  "base_games": 54000,
+  "positions": 11153147,
+  "training_games": 96229,
+  "holdout_games": 4000,
+  "classes": 2000,
+  "extractors": {
+    "base": "historical_human_raw_base",
+    "additional": "historical_human_raw_additional"
+  },
+  "data_policy": "verified_frozen_feature_library",
+  "complete": true,
+  "fresh_sgf_extraction": false,
+  "normalizer_asset": "human_normalizer",
+  "reader": {
+    "mode": "ram_deflate_checkpoints",
+    "checkpoint_budget_bytes": 1342177280,
+    "checkpoint_interval_bytes": 2097152
+  }
+}

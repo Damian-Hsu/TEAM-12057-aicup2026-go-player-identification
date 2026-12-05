@@ -1,0 +1,283 @@
+{
+  "passed": true,
+  "validation_policy": "official_submission_legality",
+  "questions": 1600,
+  "csv_sha256": "70ada8d92ed02fb96f75e0903ca2a81fd1fb060118f71e890a8a36157e451032",
+  "csv_sha256_equal": false,
+  "ordered_top5_matches": 1593,
+  "comparison_informational": true,
+  "comparison": {
+    "groups": {
+      "pub/all": {
+        "questions": 400,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub/Q5": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub/Q10": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub/Q15": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub/Q20": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv/all": {
+        "questions": 400,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv/Q5": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv/Q10": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv/Q15": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv/Q20": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub2/all": {
+        "questions": 400,
+        "top1_equal": 0.9975,
+        "ordered_top5_equal": 0.9925,
+        "mean_top5_overlap": 4.995
+      },
+      "pub2/Q1": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 0.99,
+        "mean_top5_overlap": 4.99
+      },
+      "pub2/Q2": {
+        "questions": 100,
+        "top1_equal": 0.99,
+        "ordered_top5_equal": 0.99,
+        "mean_top5_overlap": 5.0
+      },
+      "pub2/Q3": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "pub2/Q5": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 0.99,
+        "mean_top5_overlap": 4.99
+      },
+      "priv2/all": {
+        "questions": 400,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 0.99,
+        "mean_top5_overlap": 5.0
+      },
+      "priv2/Q1": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv2/Q2": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv2/Q3": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 1.0,
+        "mean_top5_overlap": 5.0
+      },
+      "priv2/Q5": {
+        "questions": 100,
+        "top1_equal": 1.0,
+        "ordered_top5_equal": 0.96,
+        "mean_top5_overlap": 5.0
+      }
+    },
+    "different_questions": [
+      "pub2_q_0103",
+      "pub2_q_0208",
+      "pub2_q_0272",
+      "priv2_q_0005",
+      "priv2_q_0039",
+      "priv2_q_0138",
+      "priv2_q_0339"
+    ],
+    "ordered_top5_matches": 1593,
+    "questions": 1600,
+    "csv_sha256": "70ada8d92ed02fb96f75e0903ca2a81fd1fb060118f71e890a8a36157e451032",
+    "reference_csv_sha256": "4574860126366e957f871ba1ad947ed78f2a056b043d74c30473c868fb410005",
+    "csv_sha256_equal": false,
+    "reference_is_original": true,
+    "passed": false
+  },
+  "exact_match": false,
+  "groups": {
+    "pub/all": {
+      "questions": 400,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub/Q5": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub/Q10": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub/Q15": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub/Q20": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv/all": {
+      "questions": 400,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv/Q5": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv/Q10": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv/Q15": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv/Q20": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub2/all": {
+      "questions": 400,
+      "top1_equal": 0.9975,
+      "ordered_top5_equal": 0.9925,
+      "mean_top5_overlap": 4.995
+    },
+    "pub2/Q1": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 0.99,
+      "mean_top5_overlap": 4.99
+    },
+    "pub2/Q2": {
+      "questions": 100,
+      "top1_equal": 0.99,
+      "ordered_top5_equal": 0.99,
+      "mean_top5_overlap": 5.0
+    },
+    "pub2/Q3": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "pub2/Q5": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 0.99,
+      "mean_top5_overlap": 4.99
+    },
+    "priv2/all": {
+      "questions": 400,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 0.99,
+      "mean_top5_overlap": 5.0
+    },
+    "priv2/Q1": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv2/Q2": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv2/Q3": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 1.0,
+      "mean_top5_overlap": 5.0
+    },
+    "priv2/Q5": {
+      "questions": 100,
+      "top1_equal": 1.0,
+      "ordered_top5_equal": 0.96,
+      "mean_top5_overlap": 5.0
+    }
+  },
+  "different_questions": [
+    "pub2_q_0103",
+    "pub2_q_0208",
+    "pub2_q_0272",
+    "priv2_q_0005",
+    "priv2_q_0039",
+    "priv2_q_0138",
+    "priv2_q_0339"
+  ],
+  "reference_csv_sha256": "4574860126366e957f871ba1ad947ed78f2a056b043d74c30473c868fb410005",
+  "reference_is_original": true
+}

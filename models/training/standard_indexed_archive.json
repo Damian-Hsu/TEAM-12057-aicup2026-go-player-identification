@@ -1,0 +1,18 @@
+{
+  "schema": "primary-index-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "acceptance_eligible": false,
+  "source_roster_manifest_sha256": "2d54a245537c2539fce2b3e683b00227ff203278d6d0852bb7f708d497250811",
+  "extractors": ["historical_standard_raw_checkpoint_bound", "historical_standard_raw_checkpoint_unknown"],
+  "games": 54000,
+  "positions": 5998616,
+  "training_games": 50000,
+  "holdout_games": 4000,
+  "training_prefix": true,
+  "classes": 2000,
+  "normalization": {
+    "path": "models/neural/standard_normalizer.npz",
+    "sha256": "8f18bb8fe2b80f75004d146e764a121671329a2fcf2cd1a1a61bcd15de2835d5"
+  }
+}

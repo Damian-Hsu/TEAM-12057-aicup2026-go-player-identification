@@ -1,0 +1,43 @@
+{
+  "1": {
+    "kind": "components",
+    "weights": {
+      "angle": 1,
+      "aux": 1,
+      "rank": 0.125,
+      "new": 0,
+      "standard_temporal_fraction": 0.25,
+      "evidence_ensemble": 1,
+      "relation_auxiliary": 0.125
+    }
+  },
+  "2": {
+    "kind": "components",
+    "weights": {
+      "angle": 1,
+      "aux": 0.75,
+      "rank": 0.25,
+      "new": 0.05,
+      "standard_temporal_fraction": 0.5,
+      "evidence_ensemble": 1,
+      "relation_auxiliary": 0.125
+    }
+  },
+  "3": {
+    "kind": "components",
+    "weights": {
+      "angle": 1,
+      "aux": 1,
+      "rank": 0.0625,
+      "new": 0,
+      "standard_temporal_fraction": 0,
+      "evidence_ensemble": 2,
+      "relation_auxiliary": 0.125
+    }
+  },
+  "5": {
+    "kind": "mixture",
+    "leaf": "support_corrected",
+    "lambda": 0.06
+  }
+}

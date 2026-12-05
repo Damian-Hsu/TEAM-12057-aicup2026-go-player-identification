@@ -1,0 +1,20 @@
+{
+  "origin": "historical_availability_metadata",
+  "feature_values_included": false,
+  "model_weights_included": false,
+  "raw_reconstruction_of_availability": false,
+  "source_index_sha256": "80c078743a1a771dfe7b969a6acb18a4a65a1ddab026e8533a7db4e0290c8c54",
+  "predicate": "source bank name is non-empty OR row occurs in validation encoded row IDs",
+  "files": {
+    "teacher_cached_row_ids.npy": {
+      "path": "dataset/roster_inputs/source_player_roles/teacher_cached_row_ids.npy",
+      "sha256": "7fe5fe7dcd13805c215d355d86450265b9b857b5dca184d22fc7590bb0df2846",
+      "bytes": 3277840
+    },
+    "validation_encoded_row_ids.npy": {
+      "path": "dataset/roster_inputs/source_player_roles/validation_encoded_row_ids.npy",
+      "sha256": "566fe5aedbdc90cf775e85b6140fefce2200ec820dc02d9b500ebb7093a61603",
+      "bytes": 475960
+    }
+  }
+}

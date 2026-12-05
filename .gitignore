@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+# Regenerable products (underscore folders): downloaded or rebuilt by tools/
+/_training/
+/_features/*
+!/_features/README.md
+/_submissions/*
+!/_submissions/README.md
+
+# Release attachments: keep text settings and licenses in the repository.
+/models/**
+!/models/**/
+!/models/**/*.json
+!/models/**/*.txt
+!/models/**/*.md
+!/models/**/*.csv
+!/models/**/*.yaml
+!/models/**/*.yml
+!/models/**/*.toml
+/models/retrained/
+/dataset/testing/
+
+# Historical local feature arrays and converted shards (not versioned).
+/dataset/feature_library/deep50_archive/segments/
+/dataset/feature_library/deep50_archive/standard_shards/
+
+# Local diagnostic and recovery scripts; not shipped.
+/_scripts/
+/_logs/
+/AGENTS.md
+/TODO.md
+/main.py
+
+# Internal development tests; kept locally, not shipped.
+/tests/
+.pytest_cache/

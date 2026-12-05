@@ -1,0 +1,33 @@
+{
+  "schema": "cnn-normalizer-source-selection.v1",
+  "roster_generation": {
+    "path": "models/training/roster_generation.json",
+    "sha256": "e7fa2be0caf8848600f7203262a8b47afff40b52c46ed526bae593552038ef0d"
+  },
+  "known_generation": {
+    "path": "models/training/known_player_sources.json",
+    "sha256": "41cc4497b3ba0f772be5b554c6af4a1061e642dc9b968462a11e4dbb0fc0228e"
+  },
+  "raw_catalog": {
+    "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+    "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+  },
+  "balanced_roster": {
+    "path": "_features/recovery/rosters/balanced_player_source_generated_protection/roster.json",
+    "sha256": "0e40ce5dc83d50a840194734cf2e23458c47534fb83aed7daa3244761d9b043b"
+  },
+  "balanced_receipt": "_features/recovery/rosters/balanced_player_source_generated_protection/receipt.json",
+  "known_roster": {
+    "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/known_player_source.json",
+    "sha256": "692b2d91dc99ff75aa57f887f9dfb224a640102ea55539c2dcd70a593e1f0dac"
+  },
+  "known_receipt": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/receipt.json",
+  "source_code_compatibility": {
+    "selection.py": {
+      "recorded_sha256": "80fbb1070025aed1723b2e72ff02780c6740c30694878e48bcc0049d8312ac50",
+      "current_sha256": "fa0509b1549ebd62697cbb03aa929895b94e00604c9b3a77a67b9ecf422ca583",
+      "scope_before_function": "sequence_transform_table",
+      "ast_sha256": "43389257bac0ae5d1838e888b1212aff5d0df6bf4f5827bb13a1a861f9b90cfb"
+    }
+  }
+}

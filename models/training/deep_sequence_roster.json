@@ -1,0 +1,20 @@
+{
+  "schema": "deep-sequence-source-roster.v1",
+  "inputs": {
+    "source_binding": {
+      "path": "_features/recovery/rosters/source_run_bindings/deep_source_binding.json",
+      "sha256": "46a039bef8bf2adbfd9041d5311f0572b94100e58cdaee549927107c5f55da94"
+    },
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    }
+  },
+  "schedule": {
+    "seed": 20261702,
+    "epochs": 15,
+    "batch": 40
+  },
+  "original_trainer_sha256": "36c3694af07e604589210479582165ef382234fe76e2a489cfa3067616807d3c",
+  "acceptance_eligible": false
+}

@@ -1,0 +1,35 @@
+{
+  "deep_source_config": "models/training/deep50_frozen_library.json",
+  "original_axes_sha256": {
+    "bounds": "789a4e1f86bb6212d5152b77c90214353e62308ccb5ac6dd42b462b09d3a7643",
+    "labels": "193246b64d20562fcf072a8f65e318ee39bb80e5a3ccb0c8704f076527a83ff4",
+    "train_indices": "a1a85f33e835d3d1f16516cbca27024fd244ffea2f359a3ff4045680cfd0a792",
+    "holdout_indices": "9fec6d20b79e4d6f6881247ce3086cd7c838638cfb26dd7d8dee9e091faefa93"
+  },
+  "schedule": {
+    "seed": 20261532,
+    "epochs": 15,
+    "batch": 40,
+    "sha256": "2d5da5e1ef4992b6770add7618e7910ffea90a8308b0a34bf68e7634a8f89564"
+  },
+  "normalization": {
+    "original_producer_sha256": "981b0f2e6d559d9970bdd141be0d45abbee09188733f3f815e2c0917b6d0dc72",
+    "original_fit_receipt_sha256": "899dfefae39dda440feb2b2bbebab983a70f93ba0dac1f21609ad18708dd1b01",
+    "comparison_output_sha256": {
+      "3k": "d03efe7291d4efb8bd651d5b798c2f8ef5cb4362ed502acb5f4304d21f790d81",
+      "9d": "24db7559447c35fad4dc2b37989ca2630eec180e6e5ab46faab8dcdd08fbb078"
+    },
+    "comparison_value_sha256": {
+      "3k": {
+        "mean": "dae0b6a9051f0802d60b04d8de9d0d34f52316db105099236a09ce2b47d3decc",
+        "std": "782ade77552f0eb1ecdf9e0d28753caefd89e79164c37f22255184c7c6c4f237"
+      },
+      "9d": {
+        "mean": "7b197be96cf2a44408030a8ee0e156e931b07191a4075dedf64fdfc7f16a9c5c",
+        "std": "0701d8eb95a35394709f2752cd4e09112fe5f948256c511758c2ad20caffafee"
+      }
+    }
+  },
+  "original_three_k_payload_sha256": "fbf733c2b772d465f5449da2b46ca8081ecc4c843c962c421fca2f955dab3fe9",
+  "original_nine_d_payload_sha256": "7bbcc1a4eb9488f81f761f8878106ed0839126977b5924bf5592b5c572c65376"
+}

@@ -1,0 +1,64 @@
+{
+  "recipe": "Fixed-seed fresh initialization with source-only normalization and early-stop selection",
+  "historical_resume_required": false,
+  "episode_profile": "r10",
+  "ways": 32,
+  "max_steps": 80000,
+  "min_stop_step": 60000,
+  "episode_seed": 20261591,
+  "model_seed": 20261592,
+  "early_seed": 20261593,
+  "model": {
+    "d": 128,
+    "heads": 4,
+    "latents": 16,
+    "dropout": 0.1,
+    "game_chunk": 384,
+    "pair_chunk": 1024
+  },
+  "objective": "GroupCE +0.2*CE(12*cosine(query_side_mean,reference_side_mean)); mask20%; clip1",
+  "optimizer": "AdamW lr3e-4 weight_decay0.05; 1000warmup; cosine to3e-5 across80k",
+  "ema": "min(0.999,(1+step)/(10+step))",
+  "log_every": 128,
+  "validate_every": 1000,
+  "save_every": 100,
+  "schema": "relation-source-training.v1",
+  "name": "relation_main",
+  "initialization": "fresh",
+  "episode_minimum_games": 15,
+  "source": {
+    "contract": {
+      "path": "_features/recovery/rosters/extended_reference_inputs/common_keys.parquet",
+      "sha256": "28a627ec131d297cf6041cfe09a6f09ef3bb3e99df5b6326517d81716697e825"
+    },
+    "receipt": {
+      "path": "_features/recovery/rosters/extended_reference_inputs/receipt.json",
+      "sha256": "f714a03ae3965f07d6956c9a326f298703dce027f65938680dd9cddc7bca1c92"
+    },
+    "producer_config": {
+      "path": "models/training/extended_reference_inputs.json",
+      "sha256": "60338d90ba4f46a44772d3e51399e9470c5d80cf4ad04c8ff7ee05c195f74480"
+    }
+  },
+  "inputs": {
+    "fresh_bank_manifest": null
+  },
+  "raw_catalog": {
+    "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+    "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+  },
+  "checkpoint_selection": "Best source early-stop utility; stop after both utility and CE fail to improve for five evaluations past minimum stop step",
+  "normalizer": "FP64 sum/squares over every gradient row in native order, variance floor 1e-10, sqrt then FP32",
+  "acceptance_ready": false,
+  "expected_source": {
+    "games": 238920,
+    "gradient_players": 5930,
+    "gradient_games": 237120,
+    "episode_players": 5406,
+    "episode_games": 230672,
+    "early_stop_players": 150,
+    "early_stop_games": 1800,
+    "positions": 26593931,
+    "normalizer_positions": 26394425
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "functional_family": "standalone_human_retrieval",
+  "systems": ["EL_all", "M_all"],
+  "input_width": 2304,
+  "projection_width": 256,
+  "torch_seed": 20261239,
+  "dev_seed": 20261239,
+  "episode_seed": 20261240,
+  "threads": 10,
+  "way": 256,
+  "support_games": 10,
+  "query_games": [1, 2, 3, 5],
+  "minimum_player_games": 15,
+  "dev_players": 500,
+  "normalization": {
+    "block_rows": 16384,
+    "accumulation": "float64_two_pass",
+    "epsilon_after_sqrt": 0.000001,
+    "storage": "float32",
+    "shift": "normalized_train_white_mean_minus_black_mean_torch_fp32"
+  },
+  "optimizer": {"name": "AdamW", "lr": 0.001, "weight_decay": 0.01},
+  "schedule": {"warmup_steps": 100, "horizon_steps": 12000},
+  "selection": {"every": 400, "minimum_steps": 2400, "patience": 4, "stale_threshold": 0.002},
+  "verified_roster": {
+    "sha256": "2b89975ff0191198b534bf9bcfa4d37a690de00e89a0fa4c664cea4a2775c1be",
+    "rows": 217595,
+    "training_players": 3622,
+    "normalizer_rows": 175354,
+    "dev_player_sha256": "86a63a413deb973a18783bec00f3db9505518a448f7144528bb87f3cd20fe6da"
+  },
+  "reconstructed_schedule_check": {
+    "steps": 5200,
+    "episode_sha256": "c668fb932e087540806b22407a91ca0dec0a21ce236ea3df98be47617dc123f3",
+    "dev_schedule_sha256": "53fa9fc491ec82a91766fbbdb868c6914b989ab03b55a71273da32ba198848de",
+    "original_persisted_schedule": false,
+    "forces_training_stop": false
+  }
+}

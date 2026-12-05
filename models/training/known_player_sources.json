@@ -1,0 +1,30 @@
+{
+  "schema": "known-player-source-generation.v1",
+  "seed": 10887,
+  "inputs": {
+    "source_order": {
+      "path": "_features/recovery/rosters/clean_source_order/source_order.json",
+      "sha256": "5ab081bebad639bc507e50f7444c6fc981c2832e45c237a7f932af059d50aed4"
+    },
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "source_metadata": {
+      "path": "dataset/roster_inputs/known_player_sources/validation_manifest.json",
+      "sha256": "eb250552b123dae14d5a15e5eac49bf68381dd71bfa8b66350457968298e369d"
+    }
+  },
+  "quotas": {
+    "exclude_per_rank": 30,
+    "train_players_per_rank": 200,
+    "source_games_per_player": 10,
+    "dev_test_players_per_rank": 10,
+    "transfer_players": 774,
+    "transfer_games_per_player": 20,
+    "protection_players_per_rank": 60,
+    "protection_minimum_games": 20,
+    "parent_players_per_rank": 100
+  },
+  "acceptance_eligible": false
+}

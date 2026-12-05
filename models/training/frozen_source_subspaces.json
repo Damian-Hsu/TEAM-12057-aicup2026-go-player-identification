@@ -1,0 +1,19 @@
+{
+  "schema": "frozen-source-subspaces.v1",
+  "data_policy": "verified_frozen_feature_library",
+  "scope": "New source-only sufficient statistics from immutable deterministic per-game archive features; no archived fitted parameters",
+  "families": {
+    "human": {
+      "intake": {
+        "path": "_features/recovery/historical_game_aggregate_import/inputs/human/intake.json",
+        "sha256": "6564312201da10d5eff6c212cd40edd5a85f556dc4828265b8afc6a295fa8c18"
+      }
+    },
+    "standard": {
+      "intake": {
+        "path": "_features/recovery/historical_game_aggregate_import/inputs/standard/intake.json",
+        "sha256": "6b2f685a1052bc95e0c30c95abe4ed0f3b55bebe8b085cd5f3c27c7eee80e47f"
+      }
+    }
+  }
+}

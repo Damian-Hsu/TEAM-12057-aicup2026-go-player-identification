@@ -1,0 +1,85 @@
+{
+  "stages": [
+    {
+      "stage": "weighted_bayes_integration",
+      "models": "weighted_bayes_pair_heads",
+      "rules": {
+        "1": {
+          "checkpoint": "new_uniform_s100",
+          "mode": "delta",
+          "value": 0.15
+        },
+        "2": null,
+        "3": {
+          "checkpoint": "weighted_s10",
+          "mode": "bounded_delta",
+          "value": 0.2
+        }
+      }
+    },
+    {
+      "stage": "reference_redraw_integration",
+      "models": "reference_redraw_heads",
+      "rules": {
+        "1": {
+          "checkpoint": "balanced_s500",
+          "mode": "delta",
+          "value": -0.05
+        },
+        "2": null,
+        "3": {
+          "checkpoint": "old_s25",
+          "mode": "bounded_delta",
+          "value": -0.2
+        }
+      }
+    },
+    {
+      "stage": "opposite_redraw_integration",
+      "models": "opposite_color_redraw_heads",
+      "rules": {
+        "1": {
+          "checkpoint": "old_s25",
+          "mode": "bounded_delta",
+          "value": -0.05
+        },
+        "2": {
+          "checkpoint": "extreme_s10",
+          "mode": "delta",
+          "value": 0.4
+        },
+        "3": null
+      }
+    },
+    {
+      "stage": "quality_skip_integration",
+      "models": "quality_skip_heads",
+      "rules": {
+        "1": null,
+        "2": {
+          "checkpoint": "skip_full_s25",
+          "mode": "delta",
+          "value": -0.1
+        },
+        "3": {
+          "checkpoint": "skip_masked_s50",
+          "mode": "delta",
+          "value": 0.05
+        }
+      }
+    },
+    {
+      "stage": "linear_capacity_integration",
+      "models": "linear_capacity_control",
+      "rules": {
+        "1": null,
+        "2": {
+          "checkpoint": "full_s500",
+          "mode": "mixture",
+          "value": 0.1
+        },
+        "3": null
+      }
+    }
+  ]
+}

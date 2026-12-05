@@ -1,0 +1,73 @@
+{
+  "schema_version": "s045.cnn-training.v1",
+  "model_id": "temporal_residual1000",
+  "enable_training": true,
+  "model": {
+    "family": "width",
+    "input_width": 768,
+    "width": 256,
+    "classes": 1000,
+    "residual_conv": true,
+    "phase_count": 3,
+    "second_dilation": 1,
+    "dropout": 0.1,
+    "score_mode": "affine",
+    "cosine_scale": 32.0,
+    "freeze_head_bias": false
+  },
+  "inputs": {
+    "archive_control_bank_manifest": "standard_residual_indexed_archive.json",
+    "bank_manifest": "../../_features/katago_teacher/training/train/standard_residual_source_bank.json",
+    "normalization": {
+      "path": "../retrained/normalizers/standard_normalizer/normalization.npz"
+    },
+    "schedule": {
+      "mode": "external",
+      "path": "../../_features/recovery/rosters/standard_residual_source/schedule.npy",
+      "sha256": "740c107fefbdb1da02eba8b40c56460a071e1b738c934433bcd128cfb02febfa"
+    },
+    "frozen_bank_manifest": "standard_residual_frozen_library.json",
+    "frozen_normalizer_asset": "standard_normalizer"
+  },
+  "initialization": {
+    "mode": "fresh"
+  },
+  "recipe_fidelity": "Pinned source architecture, optimizer and schedule; full roster and rebuilt normalization required.",
+  "training": {
+    "seed": 10935,
+    "batch_size": 40,
+    "epochs": 20,
+    "steps_per_epoch": 625,
+    "total_steps": 12500,
+    "stop_step": 12500,
+    "lr": 0.001,
+    "eta_min": 0.00015,
+    "weight_decay": 0.0001,
+    "angular_margin": 0.0,
+    "apply_dropout": true,
+    "bank_already_normalized": true,
+    "best_metric": "Top1",
+    "cpu_threads": 2,
+    "normalization_mask": "masked_fill",
+    "log_every": 25
+  },
+  "expected_roles": {
+    "training_games": 39761,
+    "holdout_games": 2000
+  },
+  "normalization_mask": "masked_fill",
+  "feature_profile": "standard",
+  "provenance": {
+    "source_config_sha256": "bf781aab286b5c13f1a80673d6f6a350f6d79fbf2a65c593ae81716b06279fa2",
+    "source_trainer_sha256": "6c889727f20202d04403a10a1284579dd3380c3ca4caa905560f0e8d618537d5"
+  },
+  "execution": {
+    "device": "cuda",
+    "precision": "float32",
+    "amp": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "source_device_verified": true
+  }
+}

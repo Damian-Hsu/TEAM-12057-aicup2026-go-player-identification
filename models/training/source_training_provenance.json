@@ -1,0 +1,52 @@
+{
+  "schema": "source-training-provenance.v1",
+  "journal_export_format": "short-iso-precise",
+  "assets": {
+    "source_reference_embedding": {
+      "original_training": {
+        "device": "cpu",
+        "forward_dtype": "float32",
+        "threads": 6,
+        "threads_source": "The recorded launch used the trainer default, which sets six PyTorch threads.",
+        "autocast": false,
+        "last_step": 10400,
+        "selected_step": 8800
+      },
+      "journal_export": {
+        "sha256": "4d3223ba454d50a5dff299012eda263c16e955bfffc5f467d7a76a16f0999cc0",
+        "bytes": 494,
+        "entries": 2,
+        "first_entry": "2026-11-13T16:28:02.761871+08:00",
+        "last_entry": "2026-11-13T16:50:24.135424+08:00"
+      },
+      "trainer_source_sha256": "c91fe09d7f5ed77d008d7aa342431bbd914f0cd2d87ee27ebd0b6664db9613fb",
+      "training_report_sha256": "811cbb7687b56c123ac54fd20e8baad6c0f0394bdff25558fa3542b5fcd95124",
+      "checkpoint_bytes": 4768583,
+      "checkpoint_sha256": "98316c7db6d543ab8eac0b9ff8b9701bac98fe4f70ddb91d82615fb93b73fc34"
+    },
+    "source_mean_encoder": {
+      "original_training": {
+        "device": "cpu",
+        "forward_dtype": "float32",
+        "threads": 4,
+        "threads_source": "The recorded launch set both OpenBLAS and OpenMP to four threads, and the invoked trainer sets four PyTorch threads.",
+        "autocast": false,
+        "last_step": 400,
+        "selected_step": 400
+      },
+      "journal_export": {
+        "sha256": "23811ca34e7b20cba7752b91129f6ea07b22989ae4bd8e733c4013387e68762b",
+        "bytes": 618,
+        "entries": 2,
+        "first_entry": "2026-11-11T17:49:56.963866+08:00",
+        "last_entry": "2026-11-11T18:02:43.103458+08:00"
+      },
+      "launch_entry_source_sha256": "d9ffa31c8dc2c7bd713e63be72bcc7f665f105498de1e76349a86d6e3b2cd987",
+      "trainer_source_sha256": "b8870a9c2def15af30a3a4d8032d4f653eb4eec80338cb0fdb39244ef198ec75",
+      "model_source_sha256": "8c534207854faa8d8b85d4ea89db21c23a9afb8faefbbda248f3e611e3314213",
+      "training_report_sha256": "e0172a97d7006845742266ab5d7cec48fb5f868f92f2005a2f73579436d0c890",
+      "checkpoint_bytes": 700382,
+      "checkpoint_sha256": "3bc0e36418fe1d037ea8d47651d64bc94fcec5b654be1fdb8aff6c8026ae84bf"
+    }
+  }
+}

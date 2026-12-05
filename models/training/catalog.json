@@ -1,0 +1,1826 @@
+{
+  "schema": "training-rebuild.v1",
+  "assets": [
+    {
+      "name": "temporal_balanced2000",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 21156189,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed original-recipe GPU training and verified GPU checkpoint publication required; CPU weights retired"
+      ],
+      "config": "models/training/temporal_balanced2000_gpu.json",
+      "model_seed": 10935,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 10935,
+        "epochs": 30
+      },
+      "steps": 37500,
+      "batch": 40,
+      "initialization": {
+        "mode": "fresh"
+      },
+      "entry": "python -m tools.training.cnn_gpu",
+      "source_roster_pins": {
+        "temporal_balanced_source.json": {
+          "path": "_features/recovery/rosters/balanced_player_source_generated_protection/roster.json",
+          "sha256": "0e40ce5dc83d50a840194734cf2e23458c47534fb83aed7daa3244761d9b043b"
+        },
+        "human_source_extra_roles.parquet": {
+          "path": "_training/rosters/human_source_extra_roles.parquet",
+          "sha256": "25a8a16192cb46e667aaf3821c3e817d1a7eba61bf7ba9617ea7214dad1113b6"
+        },
+        "human_deep_selection.parquet": {
+          "path": "_training/rosters/human_deep_selection.parquet",
+          "sha256": "27525e88efb9b91f55c7162581d3ac4ab482b837d0ba640bba1d3e59eb52b716"
+        },
+        "temporal_cosine_a_schedule": {
+          "path": "_training/rosters/temporal_cosine_a_schedule.npy",
+          "sha256": "8a7326f23d25aebd778aa0e403dece0c27c102becf040342a0742e28043f5bc5",
+          "shape": [
+            15,
+            2405,
+            40
+          ],
+          "order_seed": 20261702
+        }
+      },
+      "execution_device": "cuda"
+    },
+    {
+      "name": "temporal_residual1000",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 18069563,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed original-recipe GPU training and verified GPU checkpoint publication required; CPU weights retired"
+      ],
+      "config": "models/training/temporal_residual1000_gpu.json",
+      "model_seed": 10935,
+      "schedule": {
+        "mode": "external",
+        "path": "../../_features/recovery/rosters/standard_residual_source/schedule.npy",
+        "sha256": "740c107fefbdb1da02eba8b40c56460a071e1b738c934433bcd128cfb02febfa"
+      },
+      "steps": 12500,
+      "batch": 40,
+      "initialization": {
+        "mode": "fresh"
+      },
+      "entry": "python -m tools.training.cnn_gpu",
+      "source_roster_pins": {
+        "cohort": {
+          "path": "dataset/roster_inputs/standard_residual_source/depth_cohort.json",
+          "sha256": "627a0c9836aab69fbd30681bb7a51dd158f57fb2179bc555435fef13031fd2f1"
+        },
+        "base_manifest": {
+          "path": "dataset/roster_inputs/standard_residual_source/base_roster.json",
+          "sha256": "31a92e3cd9a907a070ee1a6c5f0c043f927022dffa5107398a83295209ff43e4"
+        },
+        "known": {
+          "path": "dataset/roster_inputs/standard_residual_source/initial_cohort.json",
+          "sha256": "43782ac073277acc9e5d6144da3475dcd3c174ccee0dfe7d17a91270161b06f9"
+        },
+        "additional": {
+          "path": "dataset/roster_inputs/standard_residual_source/audited_additional_games.json",
+          "sha256": "0fbcd2fcced2e4bf23b0d368a88ff314780db5d5febc2caa5f6e5784f109e5d9"
+        },
+        "split": {
+          "path": "dataset/roster_inputs/standard_residual_source/initial_split.npz",
+          "sha256": "76aa9955f577184d248c6b296d349aca4896be7a86191bffa826a205feb5bf99"
+        }
+      },
+      "source_roster_generation": {
+        "config": "models/training/standard_residual_roster.json",
+        "entry": "python -m tools.preprocessing.rosters.residual_cnn",
+        "source_cohort_selection_rebuilt": false
+      },
+      "historical_control_contract": "models/training/standard_residual_indexed_archive.json",
+      "execution_device": "cuda"
+    },
+    {
+      "name": "reference_embedding",
+      "family": "source_readout",
+      "kind": "gradient_weights",
+      "archived_bytes": 2389210,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed 12-epoch CUDA rebuild on the ordered Standard source bank and newly fitted normalizer required"
+      ],
+      "entry": "python -m tools.training.workflow --asset reference_embedding --execute",
+      "config": "models/training/reference_readout.json"
+    },
+    {
+      "name": "temporal_deep50",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 7049697,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed original-recipe GPU training and verified GPU checkpoint publication required; CPU weights retired"
+      ],
+      "config": "models/training/temporal_deep50_gpu.json",
+      "model_seed": 20261531,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 20261702,
+        "epochs": 15
+      },
+      "steps": 36075,
+      "batch": 40,
+      "initialization": {
+        "mode": "fresh"
+      },
+      "entry": "python -m tools.training.cnn_gpu",
+      "source_roster_pins": {
+        "temporal_balanced_source.json": {
+          "path": "_features/recovery/rosters/balanced_player_source_generated_protection/roster.json",
+          "sha256": "0e40ce5dc83d50a840194734cf2e23458c47534fb83aed7daa3244761d9b043b"
+        },
+        "human_source_extra_roles.parquet": {
+          "path": "_training/rosters/human_source_extra_roles.parquet",
+          "sha256": "25a8a16192cb46e667aaf3821c3e817d1a7eba61bf7ba9617ea7214dad1113b6"
+        },
+        "human_deep_selection.parquet": {
+          "path": "_training/rosters/human_deep_selection.parquet",
+          "sha256": "27525e88efb9b91f55c7162581d3ac4ab482b837d0ba640bba1d3e59eb52b716"
+        },
+        "temporal_cosine_a_schedule": {
+          "path": "_training/rosters/temporal_cosine_a_schedule.npy",
+          "sha256": "8a7326f23d25aebd778aa0e403dece0c27c102becf040342a0742e28043f5bc5",
+          "shape": [
+            15,
+            2405,
+            40
+          ],
+          "order_seed": 20261702
+        }
+      },
+      "training_status": "running",
+      "active_run": {
+        "config": "_features/audits/comparison_training/temporal_deep50/config.json",
+        "output": "models/retrained/temporal_deep50",
+        "initialization": "fresh",
+        "full_source_roster_verified": true,
+        "trainer_source_sha256": "b3e84cc916d91b896ffcd618dd64fd1d1bc5b4024b16918e9fca7cd5ed6657fa"
+      },
+      "execution_device": "cuda"
+    },
+    {
+      "name": "temporal_cosine_a",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 21153419,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly rebuilt terminal temporal_deep50 parent and completed derived training/publication"
+      ],
+      "config": "models/training/temporal_cosine_a.json",
+      "model_seed": 20261119,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 20261702,
+        "epochs": 15,
+        "expected_npy_sha256": "45ca8b4a06f8fecd7967bc71c48d82fdc474015f2099e38da5de9ad65240a814"
+      },
+      "steps": 36075,
+      "batch": 40,
+      "initialization": {
+        "mode": "rebuilt_asset",
+        "asset": "temporal_deep50"
+      },
+      "entry": "python -m tools.training.cnn_derived",
+      "source_roster_pins": {
+        "deep_source_roster": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+          "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+        },
+        "deep_source_receipt": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+          "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+        }
+      },
+      "source_roster_generation": {
+        "config": "models/training/deep_sequence_roster.json",
+        "entry": "python -m tools.preprocessing.rosters.sequence_roster"
+      },
+      "frozen_library_contract": "models/training/deep50_frozen_library.json"
+    },
+    {
+      "name": "temporal_cosine_b",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 21153419,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly rebuilt terminal temporal_deep50 parent and completed derived training/publication"
+      ],
+      "config": "models/training/temporal_cosine_b.json",
+      "model_seed": 20261120,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 20261703,
+        "epochs": 15,
+        "expected_npy_sha256": "ac7ff62bcd55be2caea29e4f33f6138f83c4ad7c6d6e97a7ee58626cfb1fe500"
+      },
+      "steps": 36075,
+      "batch": 40,
+      "initialization": {
+        "mode": "rebuilt_asset",
+        "asset": "temporal_deep50"
+      },
+      "entry": "python -m tools.training.cnn_derived",
+      "source_roster_pins": {
+        "deep_source_roster": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+          "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+        },
+        "deep_source_receipt": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+          "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+        }
+      },
+      "source_roster_generation": {
+        "config": "models/training/deep_sequence_roster.json",
+        "entry": "python -m tools.preprocessing.rosters.sequence_roster"
+      },
+      "frozen_library_contract": "models/training/deep50_frozen_library.json"
+    },
+    {
+      "name": "human_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6644,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.cnn_normalizers",
+      "config": "models/training/cnn_normalizers.json"
+    },
+    {
+      "name": "temporal_tuned_a",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 7050783,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly rebuilt terminal temporal_deep50 parent and completed derived training/publication"
+      ],
+      "config": "models/training/temporal_tuned_a.json",
+      "model_seed": 20261122,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 20261702,
+        "epochs": 15,
+        "expected_npy_sha256": "45ca8b4a06f8fecd7967bc71c48d82fdc474015f2099e38da5de9ad65240a814"
+      },
+      "steps": 24050,
+      "batch": 40,
+      "initialization": {
+        "mode": "rebuilt_asset",
+        "asset": "temporal_deep50"
+      },
+      "entry": "python -m tools.training.cnn_derived",
+      "source_roster_pins": {
+        "deep_source_roster": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+          "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+        },
+        "deep_source_receipt": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+          "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+        }
+      },
+      "source_roster_generation": {
+        "config": "models/training/deep_sequence_roster.json",
+        "entry": "python -m tools.preprocessing.rosters.sequence_roster"
+      },
+      "frozen_library_contract": "models/training/deep50_frozen_library.json"
+    },
+    {
+      "name": "temporal_tuned_b",
+      "family": "source_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 7050783,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly rebuilt terminal temporal_deep50 parent and completed derived training/publication"
+      ],
+      "config": "models/training/temporal_tuned_b.json",
+      "model_seed": 20261122,
+      "schedule": {
+        "mode": "epoch_permutation",
+        "order_seed": 20261702,
+        "epochs": 15,
+        "expected_npy_sha256": "45ca8b4a06f8fecd7967bc71c48d82fdc474015f2099e38da5de9ad65240a814"
+      },
+      "steps": 24050,
+      "batch": 40,
+      "initialization": {
+        "mode": "rebuilt_asset",
+        "asset": "temporal_deep50"
+      },
+      "entry": "python -m tools.training.cnn_derived",
+      "source_roster_pins": {
+        "deep_source_roster": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+          "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+        },
+        "deep_source_receipt": {
+          "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+          "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+        }
+      },
+      "source_roster_generation": {
+        "config": "models/training/deep_sequence_roster.json",
+        "entry": "python -m tools.preprocessing.rosters.sequence_roster"
+      },
+      "frozen_library_contract": "models/training/deep50_frozen_library.json"
+    },
+    {
+      "name": "relation_main",
+      "family": "relation",
+      "kind": "gradient_weights",
+      "archived_bytes": 5204155,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Corresponding newly fitted normalizer, complete original training and independent selected-EMA publication required"
+      ],
+      "entry": "python -m tools.training.frozen_relation --asset relation_main",
+      "config": "models/training/relation_main.json",
+      "source_roster_pins": {
+        "contract": {
+          "path": "_features/recovery/rosters/extended_reference_inputs/common_keys.parquet",
+          "sha256": "28a627ec131d297cf6041cfe09a6f09ef3bb3e99df5b6326517d81716697e825"
+        },
+        "receipt": {
+          "path": "_features/recovery/rosters/extended_reference_inputs/receipt.json",
+          "sha256": "f714a03ae3965f07d6956c9a326f298703dce027f65938680dd9cddc7bca1c92"
+        },
+        "producer_config": {
+          "path": "models/training/extended_reference_inputs.json",
+          "sha256": "60338d90ba4f46a44772d3e51399e9470c5d80cf4ad04c8ff7ee05c195f74480"
+        }
+      },
+      "input_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "relation_main_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6638,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Complete verified primary source recipe coverage and newly fitted gradient-only normalization receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_relation_normalizers --asset relation_main_normalizer",
+      "config": "models/training/relation_main.json",
+      "source_roster_pins": {
+        "contract": {
+          "path": "_features/recovery/rosters/extended_reference_inputs/common_keys.parquet",
+          "sha256": "28a627ec131d297cf6041cfe09a6f09ef3bb3e99df5b6326517d81716697e825"
+        },
+        "receipt": {
+          "path": "_features/recovery/rosters/extended_reference_inputs/receipt.json",
+          "sha256": "f714a03ae3965f07d6956c9a326f298703dce027f65938680dd9cddc7bca1c92"
+        },
+        "producer_config": {
+          "path": "models/training/extended_reference_inputs.json",
+          "sha256": "60338d90ba4f46a44772d3e51399e9470c5d80cf4ad04c8ff7ee05c195f74480"
+        }
+      },
+      "input_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "relation_auxiliary",
+      "family": "relation",
+      "kind": "gradient_weights",
+      "archived_bytes": 5204155,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Corresponding newly fitted normalizer, complete original training and independent selected-EMA publication required"
+      ],
+      "entry": "python -m tools.training.frozen_relation --asset relation_auxiliary",
+      "config": "models/training/relation_auxiliary.json",
+      "source_roster_pins": {
+        "contract": {
+          "path": "_features/recovery/rosters/capped_reference_inputs/common_keys.parquet",
+          "sha256": "04da4c37fd3029bbc0493f6a8de88c0f2e9179c0376bcb9ec3ad1cd850ff2806"
+        },
+        "receipt": {
+          "path": "_features/recovery/rosters/capped_reference_inputs/receipt.json",
+          "sha256": "78375ce58942eb1749d74bcd372fb7db628d8838b39ce41ac7fecc142eb792cb"
+        },
+        "producer_config": {
+          "path": "models/training/capped_reference_inputs.json",
+          "sha256": "a9a5ae25fbaa8f1aad715192028ec5b542014bf699cca732b5fec1ae44a5b0da"
+        }
+      },
+      "input_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "relation_auxiliary_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6638,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Complete verified primary source recipe coverage and newly fitted gradient-only normalization receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_relation_normalizers --asset relation_auxiliary_normalizer",
+      "config": "models/training/relation_auxiliary.json",
+      "source_roster_pins": {
+        "contract": {
+          "path": "_features/recovery/rosters/capped_reference_inputs/common_keys.parquet",
+          "sha256": "04da4c37fd3029bbc0493f6a8de88c0f2e9179c0376bcb9ec3ad1cd850ff2806"
+        },
+        "receipt": {
+          "path": "_features/recovery/rosters/capped_reference_inputs/receipt.json",
+          "sha256": "78375ce58942eb1749d74bcd372fb7db628d8838b39ce41ac7fecc142eb792cb"
+        },
+        "producer_config": {
+          "path": "models/training/capped_reference_inputs.json",
+          "sha256": "a9a5ae25fbaa8f1aad715192028ec5b542014bf699cca732b5fec1ae44a5b0da"
+        }
+      },
+      "input_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "paired_same_profile",
+      "family": "paired_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 9408950,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly fitted paired normalizers, original CUDA training and terminal weight publication"
+      ],
+      "entry": "python -m tools.training.paired_gpu --asset paired_same_profile",
+      "training_config": "models/training/paired_cnn_frozen.json",
+      "training_source_axes": "models/training/paired_source_axes.json"
+    },
+    {
+      "name": "paired_cross_profile",
+      "family": "paired_cnn",
+      "kind": "gradient_weights",
+      "archived_bytes": 9408950,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly fitted paired normalizers, original CUDA training and terminal weight publication"
+      ],
+      "entry": "python -m tools.training.paired_gpu --asset paired_cross_profile",
+      "training_config": "models/training/paired_cnn_frozen.json",
+      "training_source_axes": "models/training/paired_source_axes.json"
+    },
+    {
+      "name": "paired_3k_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6644,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset paired_3k_normalizer"
+    },
+    {
+      "name": "paired_9d_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6644,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset paired_9d_normalizer"
+    },
+    {
+      "name": "standard_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 6902,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.cnn_normalizers",
+      "config": "models/training/cnn_normalizers.json"
+    },
+    {
+      "name": "source_color_covariance",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 2982599,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --asset source_color_covariance --data-policy verified_frozen_feature_library --execute"
+    },
+    {
+      "name": "source_rank_covariances",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 20015311,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --asset source_rank_covariances --data-policy verified_frozen_feature_library --execute"
+    },
+    {
+      "name": "source_game_quality_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 18300,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.source_quality_workflow"
+    },
+    {
+      "name": "source_pair_quality_normalizer",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 18400,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.source_quality_workflow"
+    },
+    {
+      "name": "standalone_human_retrieval",
+      "family": "source_representation",
+      "kind": "gradient_weights",
+      "archived_bytes": 4768909,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "The frozen source roster and original 5,200-step episode stream are verified; require the newly trained and published checkpoint."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset standalone_human_retrieval --execute",
+      "config": "models/training/standalone_human_retrieval.json"
+    },
+    {
+      "name": "source_reference_embedding",
+      "family": "source_representation",
+      "kind": "gradient_weights",
+      "archived_bytes": 4768583,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "The original development draws and reconstructed episode stream are verified; require the newly trained and published checkpoint."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset source_reference_embedding --execute",
+      "config": "models/training/source_reference_embedding.json"
+    },
+    {
+      "name": "source_mean_encoder",
+      "family": "source_representation",
+      "kind": "gradient_weights",
+      "archived_bytes": 700382,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Frozen-library native sampled means are bound to the historical roster. Regeneration of the original selection and an independently raw-SGF rebuild still need source lineage."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset source_mean_encoder --execute"
+    },
+    {
+      "name": "board_encoder_continuation",
+      "family": "source_representation",
+      "kind": "gradient_weights",
+      "archived_bytes": 13486087,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 366,516-game replay roster and independently rebuilt 7,100-game internal selection control verified; requires a GPU with capacity for the original BF16 batch."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset board_encoder_continuation --execute",
+      "config": "models/training/board_encoder_history.json"
+    },
+    {
+      "name": "board_encoder_final",
+      "family": "source_representation",
+      "kind": "gradient_weights",
+      "archived_bytes": 13486174,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 366,516-game replay roster and independently rebuilt 7,100-game internal selection control verified; requires a GPU with capacity for the original BF16 batch."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset board_encoder_final --execute",
+      "config": "models/training/board_encoder_history.json"
+    },
+    {
+      "name": "local_shape3_vocabulary",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 4224,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset local_shape3_vocabulary",
+      "config": "models/training/local_shapes.json"
+    },
+    {
+      "name": "local_shape5_vocabulary",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 4224,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset local_shape5_vocabulary",
+      "config": "models/training/local_shapes.json"
+    },
+    {
+      "name": "source_subspace_standard_early_late",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 38036708,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_standard_early_late",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_standard_early_late",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_standard_mean",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 9706724,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_standard_mean",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_standard_mean",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_standard_sampled_distribution",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 38036708,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_standard_sampled_distribution",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_standard_sampled_distribution",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_local_shapes",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 17104612,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified source feature matrix and ordered source-training layout required",
+        "Completed full raw-SGF extraction/aggregation provenance and fit receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset source_subspace_local_shapes",
+      "config": "models/training/local_shapes.json"
+    },
+    {
+      "name": "source_subspace_geometric_behavior",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 2282460,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified source feature matrix and ordered source-training layout required",
+        "Completed full raw-SGF extraction/aggregation provenance and fit receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --execute --asset source_subspace_geometric_behavior",
+      "config": "models/training/geometric_behavior_data.json"
+    },
+    {
+      "name": "source_subspace_human_early_late",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 38088420,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_human_early_late",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_human_early_late",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_human_mean",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 9758436,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_human_mean",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_human_mean",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_human_sampled_distribution",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 38088420,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Completed newly fitted source statistics and validated frozen-library receipt required"
+      ],
+      "entry": "python -m tools.training.frozen_source_subspaces --asset source_subspace_human_sampled_distribution",
+      "config": "models/training/frozen_source_subspaces.json",
+      "raw_sgf_entry": "python -m tools.training.source_subspaces --space source_subspace_human_sampled_distribution",
+      "raw_sgf_config": "models/training/source_subspaces.json",
+      "config_sha256": "378af9baa8ca0c1d2cb3a93ed615a8b9f97ac1ca03594cf5baacbd05ba54b909",
+      "data_policy": "verified_frozen_feature_library"
+    },
+    {
+      "name": "source_subspace_board_continuation",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 1553060,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "The original 85,129-game source axis is verified. Fit after the corresponding newly rebuilt board encoder exports its FP16 embeddings."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset source_subspace_board_continuation --execute",
+      "config": "tools/training/board_encoder_subspaces.py"
+    },
+    {
+      "name": "source_subspace_board_final",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 1553060,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "The original 85,129-game source axis is verified. Fit after the corresponding newly rebuilt board encoder exports its FP16 embeddings."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset source_subspace_board_final --execute",
+      "config": "tools/training/board_encoder_subspaces.py"
+    },
+    {
+      "name": "source_support_corrector",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 5051,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Requires newly rebuilt temporal cosine A and its source normalization, the ordered A/B reference galleries, and a completed cross-fit publication."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset source_support_corrector --execute",
+      "config": "models/training/source_support_corrector.json"
+    },
+    {
+      "name": "conditional_choice_fold_0",
+      "family": "conditional_choice",
+      "kind": "gradient_weights",
+      "archived_bytes": 511449,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.conditional_choice_workflow --asset conditional_choice_fold_0"
+    },
+    {
+      "name": "conditional_choice_fold_1",
+      "family": "conditional_choice",
+      "kind": "gradient_weights",
+      "archived_bytes": 511449,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.conditional_choice_workflow --asset conditional_choice_fold_1"
+    },
+    {
+      "name": "sourcehead::strong_pair_residual::joint_step100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 68891,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::strong_pair_residual::joint_step100 --execute"
+    },
+    {
+      "name": "sourcehead::strong_pair_residual::pair_step100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 68880,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::strong_pair_residual::pair_step100 --execute"
+    },
+    {
+      "name": "sourcehead::strong_pair_residual::pair_step250",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 68880,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::strong_pair_residual::pair_step250 --execute"
+    },
+    {
+      "name": "sourcehead::residual_width_controls::joint_w32_lr0.0003_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 69129,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::residual_width_controls::joint_w32_lr0.0003_s500 --execute"
+    },
+    {
+      "name": "sourcehead::residual_width_controls::joint_w32_lr0.001_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 69118,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::residual_width_controls::joint_w32_lr0.001_s500 --execute"
+    },
+    {
+      "name": "sourcehead::residual_width_controls::joint_w64_lr0.0003_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135305,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::residual_width_controls::joint_w64_lr0.0003_s500 --execute"
+    },
+    {
+      "name": "sourcehead::residual_width_controls::joint_w64_lr0.003_s100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135294,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::residual_width_controls::joint_w64_lr0.003_s100 --execute"
+    },
+    {
+      "name": "sourcehead::residual_width_controls::joint_w64_lr0.003_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135219,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::residual_width_controls::joint_w64_lr0.003_s25 --execute"
+    },
+    {
+      "name": "sourcehead::matched_pair_control::pair_w64_lr0.003_s100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135219,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::matched_pair_control::pair_w64_lr0.003_s100 --execute"
+    },
+    {
+      "name": "sourcehead::matched_pair_control::pair_w64_lr0.003_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135208,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::matched_pair_control::pair_w64_lr0.003_s25 --execute"
+    },
+    {
+      "name": "sourcehead::matched_pair_control::pair_w64_lr0.003_s250",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135219,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::matched_pair_control::pair_w64_lr0.003_s250 --execute"
+    },
+    {
+      "name": "sourcehead::quality_factorial::bf1_depth_w64_lr0.003_s250",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135402,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::quality_factorial::bf1_depth_w64_lr0.003_s250 --execute"
+    },
+    {
+      "name": "sourcehead::single_query_specialist::q1_half_w64_lr0.003_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135380,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::single_query_specialist::q1_half_w64_lr0.003_s500 --execute"
+    },
+    {
+      "name": "sourcehead::negative_pair_residual::ce_w64_lr0.003_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135250,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::negative_pair_residual::ce_w64_lr0.003_s25 --execute"
+    },
+    {
+      "name": "sourcehead::regularized_pair_residual::reg0.1_w64_lr0.003_s100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135369,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::regularized_pair_residual::reg0.1_w64_lr0.003_s100 --execute"
+    },
+    {
+      "name": "sourcehead::regularized_pair_residual::reg0.1_w64_lr0.003_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135358,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::regularized_pair_residual::reg0.1_w64_lr0.003_s25 --execute"
+    },
+    {
+      "name": "sourcehead::regularized_pair_residual::reg1_w64_lr0.003_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135283,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::regularized_pair_residual::reg1_w64_lr0.003_s500 --execute"
+    },
+    {
+      "name": "sourcehead::independent_seed_pair_residual::reg0_seed20261121_w64_lr0.003_s250",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135490,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::independent_seed_pair_residual::reg0_seed20261121_w64_lr0.003_s250 --execute"
+    },
+    {
+      "name": "sourcehead::independent_seed_pair_residual::reg0_seed20261121_w64_lr0.003_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135490,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::independent_seed_pair_residual::reg0_seed20261121_w64_lr0.003_s500 --execute"
+    },
+    {
+      "name": "sourcehead::candidate_context_midrank::score_context_w64_lr0.003_s250",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 137833,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original score-only context masking and 500 batches were validated; rebuild the auxiliary pair bank and both candidate context normalizers before running the CUDA fit."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::candidate_context_midrank::score_context_w64_lr0.003_s250 --execute",
+      "config": "tools/training/candidate_context_head.py"
+    },
+    {
+      "name": "sourcehead::weighted_bayes_pair_heads::new_uniform_s100",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135164,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Weighted source features recomputed; new auxiliary EMA, pair features and newly fitted core normalizer pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::weighted_bayes_pair_heads::new_uniform_s100 --execute",
+      "config": "tools/training/weighted_pair_heads.py"
+    },
+    {
+      "name": "sourcehead::weighted_bayes_pair_heads::weighted_s10",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135120,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Weighted source features recomputed; new auxiliary EMA, pair features and newly fitted core normalizer pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::weighted_bayes_pair_heads::weighted_s10 --execute",
+      "config": "tools/training/weighted_pair_heads.py"
+    },
+    {
+      "name": "sourcehead::reference_redraw_heads::balanced_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135131,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original and alternate reference axes verified; new auxiliary EMA and regenerated pair features pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::reference_redraw_heads::balanced_s500 --execute",
+      "config": "tools/training/reference_redraw_heads.py"
+    },
+    {
+      "name": "sourcehead::reference_redraw_heads::old_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 134873,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original and alternate reference axes verified; new auxiliary EMA and regenerated pair features pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::reference_redraw_heads::old_s25 --execute",
+      "config": "tools/training/reference_redraw_heads.py"
+    },
+    {
+      "name": "sourcehead::opposite_color_redraw_heads::extreme_s10",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 135109,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original and alternate reference axes verified; new auxiliary EMA and regenerated pair features pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::opposite_color_redraw_heads::extreme_s10 --execute",
+      "config": "tools/training/reference_redraw_heads.py"
+    },
+    {
+      "name": "sourcehead::opposite_color_redraw_heads::old_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 134873,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original and alternate reference axes verified; new auxiliary EMA and regenerated pair features pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::opposite_color_redraw_heads::old_s25 --execute",
+      "config": "tools/training/reference_redraw_heads.py"
+    },
+    {
+      "name": "sourcehead::quality_skip_heads::skip_full_s25",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 150237,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source quality axes and original schedule verified; new auxiliary pair features and common normalizers pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::quality_skip_heads::skip_full_s25 --execute",
+      "config": "tools/training/quality_skip_heads.py"
+    },
+    {
+      "name": "sourcehead::quality_skip_heads::skip_masked_s50",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 150261,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source quality axes and original schedule verified; new auxiliary pair features and common normalizers pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::quality_skip_heads::skip_masked_s50 --execute",
+      "config": "tools/training/quality_skip_heads.py"
+    },
+    {
+      "name": "sourcehead::linear_capacity_control::full_s500",
+      "family": "residual_heads",
+      "kind": "gradient_weights",
+      "archived_bytes": 150189,
+      "required_action": "retrain",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source quality axes and original schedule verified; new auxiliary pair features and common normalizers pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset sourcehead::linear_capacity_control::full_s500 --execute",
+      "config": "tools/training/quality_skip_heads.py"
+    },
+    {
+      "name": "strong_pair_residual::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset strong_pair_residual::source_normalizer.npz --execute"
+    },
+    {
+      "name": "residual_width_controls::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset residual_width_controls::source_normalizer.npz --execute"
+    },
+    {
+      "name": "matched_pair_control::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset matched_pair_control::source_normalizer.npz --execute"
+    },
+    {
+      "name": "quality_factorial::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset quality_factorial::source_normalizer.npz --execute"
+    },
+    {
+      "name": "single_query_specialist::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset single_query_specialist::source_normalizer.npz --execute"
+    },
+    {
+      "name": "negative_pair_residual::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset negative_pair_residual::source_normalizer.npz --execute"
+    },
+    {
+      "name": "regularized_pair_residual::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset regularized_pair_residual::source_normalizer.npz --execute"
+    },
+    {
+      "name": "independent_seed_pair_residual::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Verified full training input contract and completed rebuild receipt required"
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset independent_seed_pair_residual::source_normalizer.npz --execute"
+    },
+    {
+      "name": "candidate_context_midrank::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Complete the rebuilt auxiliary relation EMA and score the authenticated source panel to refit this normalizer"
+      ],
+      "entry": "python -m tools.training.candidate_context_normalizers --execute"
+    },
+    {
+      "name": "candidate_context_midrank::source_context_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 89982,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Complete the rebuilt auxiliary relation EMA and score the authenticated source panel to refit this normalizer"
+      ],
+      "entry": "python -m tools.training.candidate_context_normalizers --execute"
+    },
+    {
+      "name": "weighted_bayes_pair_heads::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 250,000-pair core normalizer and fit order verified; new auxiliary pair bank pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset weighted_bayes_pair_heads::source_normalizer.npz --execute",
+      "config": "tools/training/capacity_source_normalizers.py"
+    },
+    {
+      "name": "reference_redraw_heads::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 250,000-pair core normalizer and fit order verified; new auxiliary pair bank pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset reference_redraw_heads::source_normalizer.npz --execute",
+      "config": "tools/training/capacity_source_normalizers.py"
+    },
+    {
+      "name": "opposite_color_redraw_heads::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 250,000-pair core normalizer and fit order verified; new auxiliary pair bank pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset opposite_color_redraw_heads::source_normalizer.npz --execute",
+      "config": "tools/training/capacity_source_normalizers.py"
+    },
+    {
+      "name": "quality_skip_heads::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 250,000-pair core normalizer and fit order verified; new auxiliary pair bank pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset quality_skip_heads::source_normalizer.npz --execute",
+      "config": "tools/training/capacity_source_normalizers.py"
+    },
+    {
+      "name": "linear_capacity_control::source_normalizer.npz",
+      "family": "source_statistics",
+      "kind": "learned_statistics",
+      "archived_bytes": 93678,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Original 250,000-pair core normalizer and fit order verified; new auxiliary pair bank pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset linear_capacity_control::source_normalizer.npz --execute",
+      "config": "tools/training/capacity_source_normalizers.py"
+    },
+    {
+      "name": "move_evidence::source_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 9108,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source shortlist, move identity and whitening verified using the new retrieval model. Full CUDA move matching and coefficient fit await the new auxiliary EMA."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset move_evidence::source_coefficients --execute",
+      "config": "tools/training/source_move_coefficients.py"
+    },
+    {
+      "name": "later6::whitened_choice_linear_readouts::KC_evidence_s50_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 181,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source shortlist, move identity and whitening verified using the new retrieval model. Full CUDA move matching and coefficient fit await the new auxiliary EMA."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::whitened_choice_linear_readouts::KC_evidence_s50_coefficients --execute",
+      "config": "tools/training/source_move_coefficients.py"
+    },
+    {
+      "name": "later6::whitened_choice_linear_readouts::BF_baseline_s50_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 101,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source Bayesian channels regenerated and validated on the full 1,000-question panel; require the new relation_auxiliary EMA to regenerate the native offset before fitting."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::whitened_choice_linear_readouts::BF_baseline_s50_coefficients --execute",
+      "config": "tools/training/source_linear_heads.py"
+    },
+    {
+      "name": "later6::color_gate_heads::augmented_gate_s10_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 130,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Four source draws and 4,000 gate episodes verified; new auxiliary EMA offset and 500-step fitting pending."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::color_gate_heads::augmented_gate_s10_coefficients --execute",
+      "config": "tools/training/augmented_color_gate.py"
+    },
+    {
+      "name": "later6::color_gate_heads::original_global_s10_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 97,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [
+        "Source Bayesian channels regenerated and validated on the full 1,000-question panel; require the new relation_auxiliary EMA to regenerate the native offset before fitting."
+      ],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::color_gate_heads::original_global_s10_coefficients --execute",
+      "config": "tools/training/source_linear_heads.py"
+    },
+    {
+      "name": "later6::game_bayes_linear_heads::KC_control6_s0_coefficients",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 101,
+      "required_action": "recreate_initializer",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::game_bayes_linear_heads::KC_control6_s0_coefficients --execute"
+    },
+    {
+      "name": "later6::color_gate_clip::source_gate_clip_before_AB",
+      "family": "source_coefficients",
+      "kind": "learned_coefficients",
+      "archived_bytes": 74,
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "blockers": [],
+      "entry": "python -m tools.training.workflow --data-policy verified_frozen_feature_library --asset later6::color_gate_clip::source_gate_clip_before_AB --execute"
+    },
+    {
+      "name": "legacy_standard_early_late",
+      "family": "original_format",
+      "kind": "learned_statistics",
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "entry": "python -m tools.training.legacy_source_workflow --asset legacy_standard_early_late --execute",
+      "blockers": [
+        "Stage the pinned original training features and ordered roles; refit train normalization and source-only scatter"
+      ]
+    },
+    {
+      "name": "legacy_standard_mean",
+      "family": "original_format",
+      "kind": "learned_statistics",
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "entry": "python -m tools.training.legacy_source_workflow --asset legacy_standard_mean --execute",
+      "blockers": [
+        "Stage the pinned original training features and ordered roles; refit train normalization and source-only scatter"
+      ]
+    },
+    {
+      "name": "legacy_standard_sampled_distribution",
+      "family": "original_format",
+      "kind": "learned_statistics",
+      "required_action": "refit",
+      "output_root": "models/retrained",
+      "acceptance_ready": false,
+      "entry": "python -m tools.training.legacy_source_workflow --asset legacy_standard_sampled_distribution --execute",
+      "blockers": [
+        "Stage the pinned original training features and ordered roles; refit train normalization and source-only scatter"
+      ]
+    }
+  ],
+  "reference_fit_branches": [
+    {
+      "name": "paired_logits_gplda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "paired_logits_hellinger_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "context_conditioned_move_matching_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "reverse_reference_game_matching_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "forward_query_game_matching_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "surprisal_stratified_choice_ce_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "phase_stratified_choice_gplda_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_supervector_gplda_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "temporal_cnn_residual_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "temporal_cnn_additive_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "rare_corner_sequence_bm25_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "sgf_choice_early_fusion_gplda_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_supervector_ce_correction_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "wide_context_vlad_gplda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "context_occupancy_ce_correction_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_fisher_vector_gplda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_fisher_vector_gplda_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "cnn_reference_ce_adaptive_normalization_correction_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "dual_vlad_rbf_normalization_correction_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "expert_choice_vlad_gplda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "expert_behavior_dynamics_gplda_q2",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "whole_board_opening_tfidf_gplda_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_kernel_gplda_q5",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "length_weighted_choice_bayes_plda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_lda_cosine_score_mean_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "query_aware_choice_bayes_plda_q5",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "paired_policy_cnn_cross_color_subspace_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "dual_vlad_within_color_plda_q3",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "sgf_macro_board_ce_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "choice_diagonal_covariance_bayes_plda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "expert_choice_mean_bayes_plda_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    },
+    {
+      "name": "joint_multimodal_ce_q1",
+      "fit_scope": "same pool R10 references only; queries unlabeled",
+      "must_recompute": true
+    }
+  ],
+  "upstream_dependencies": [
+    {
+      "name": "standard_katago",
+      "weights_sha256": "a25d2048f4995f4006dfb5a46d47e99dd0b13f9ef82fcfc43e7c6dcd6f6e29c5",
+      "usage": "frozen feature extractor",
+      "release_provenance_status": "source hash verified; public release metadata needs binding"
+    },
+    {
+      "name": "human_supervised_katago",
+      "weights_sha256": "f5fcac3335d032e14aa2a0a7afaaf13b819d4ea97b2f1f38c596387122a54a58",
+      "usage": "frozen feature extractor",
+      "release_provenance_status": "source hash verified; public release metadata needs binding"
+    }
+  ],
+  "training_code": {
+    "cnn": "932b2fc49947baecc590609bb2c488492418d0478b742a791b8a971670f38a60",
+    "paired": "2e158bc42e9de2da89c2679dc314b0a80e5c04ca25290839769b5587ac7dcbf1",
+    "relation": "b5bf6f64e9f2f8713693403855342d226abae155878d4f86622046b8e3cdf354"
+  },
+  "inference_assets_manifest": "models/retrained/assets.json",
+  "acceptance_ready": false,
+  "source_roster_bindings": {
+    "temporal_balanced_source.json": {
+      "path": "_features/recovery/rosters/balanced_player_source_generated_protection/roster.json",
+      "sha256": "0e40ce5dc83d50a840194734cf2e23458c47534fb83aed7daa3244761d9b043b"
+    },
+    "human_source_extra_roles.parquet": {
+      "path": "_training/rosters/human_source_extra_roles.parquet",
+      "sha256": "25a8a16192cb46e667aaf3821c3e817d1a7eba61bf7ba9617ea7214dad1113b6"
+    },
+    "human_deep_selection.parquet": {
+      "path": "_training/rosters/human_deep_selection.parquet",
+      "sha256": "27525e88efb9b91f55c7162581d3ac4ab482b837d0ba640bba1d3e59eb52b716"
+    },
+    "temporal_cosine_a_schedule": {
+      "path": "_training/rosters/temporal_cosine_a_schedule.npy",
+      "sha256": "8a7326f23d25aebd778aa0e403dece0c27c102becf040342a0742e28043f5bc5",
+      "shape": [
+        15,
+        2405,
+        40
+      ],
+      "order_seed": 20261702
+    }
+  }
+}

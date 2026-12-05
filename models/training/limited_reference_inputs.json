@@ -1,0 +1,47 @@
+{
+  "schema": "limited-reference-inputs.v1",
+  "seed": 20261752,
+  "cap": 50,
+  "minimum_games": 12,
+  "inputs": {
+    "source_config": {
+      "path": "models/training/deep_source_inputs.json",
+      "sha256": "21ac7e00936e5d80a18ab176796a02df00b14e31c4273db26f4d6a43abd249a2"
+    },
+    "common": {
+      "path": "_features/recovery/rosters/shared_reference_inputs/common_keys.parquet",
+      "sha256": "b0d911e479e0ea0b3b022470ba069f976a4605d5a8dec11d55e7049f4e49c3d3"
+    },
+    "common_receipt": {
+      "path": "_features/recovery/rosters/shared_reference_inputs/receipt.json",
+      "sha256": "27473065c6bbac8720afe46c3b0173ca6c6bfd65a990d7782e431359c6035783"
+    },
+    "move_labels": {
+      "path": "_features/recovery/rosters/move_source_inputs/labels.parquet",
+      "sha256": "8e65b75891e76089c62b89a1ea938b2540fc1e89c8d142fdacc04056e1a01600"
+    },
+    "move_receipt": {
+      "path": "_features/recovery/rosters/move_source_inputs/receipt.json",
+      "sha256": "ce68e08ae90436940067655bc8f775653b34eebcaab3ebb336640b5147e2ce0d"
+    },
+    "wide_selection": {
+      "path": "_features/recovery/rosters/wide_reference_inputs/selection.parquet",
+      "sha256": "7c1f4c0bb0128b78c5c6bab671b0ad9b9347970f2bd373590a0812eb87a173ac"
+    },
+    "wide_receipt": {
+      "path": "_features/recovery/rosters/wide_reference_inputs/receipt.json",
+      "sha256": "62247849d8c2c71fbebd8939424d8974d475b8229543bf2d14c505228bedb473"
+    },
+    "deep_selection": {
+      "path": "_features/recovery/rosters/deep_source_extension/selection.parquet",
+      "sha256": "25ec8cdba630a8ec4eeba0dcc38b2b72587ae0fd715c935e4e70f2018caff80d"
+    },
+    "deep_receipt": {
+      "path": "_features/recovery/rosters/deep_source_extension/receipt.json",
+      "sha256": "838d7b72bad8684781c0de6ab4ca5275c9af9be0d997d112cfd1be0e92ae5fbf"
+    }
+  },
+  "retrieved_source_sha256": "d468f1e2c7bc600f2afd207d38902d790d6b5b54d76158b31b4be503efc746f8",
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}

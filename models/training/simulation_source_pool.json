@@ -1,0 +1,79 @@
+{
+  "schema": "stratified-source-pool-inputs.v1",
+  "pool": "simulation",
+  "seed": 20261233,
+  "source_roles": [
+    "dev",
+    "test"
+  ],
+  "inputs": {
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "player_roles": {
+      "path": "_features/recovery/rosters/source_player_role_lineage_verified/candidate_matched_roles_02.parquet",
+      "sha256": "e6c454b3255f2a2d979ddf01b753216b27626660e19551c67ec37fc42a9835a4"
+    },
+    "role_receipt": {
+      "path": "_features/recovery/rosters/source_player_role_lineage_verified/receipt.json",
+      "sha256": "df904d7d80e9d865dc6cc3e3d171a98e3e8fc8d3307c1531d36ff6b48ff0af9d"
+    },
+    "candidate_template": {
+      "path": "dataset/testing/player_identification_candidates2_private.csv",
+      "sha256": "8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812"
+    },
+    "query_template": {
+      "path": "dataset/testing/player_identification_test2_private.csv",
+      "sha256": "52e01bcc508e3e350f47b6430a7c841531976ac4a9d294fc2328b4570ca8a527"
+    },
+    "execution_parameters": {
+      "path": "dataset/roster_inputs/source_pool_execution/simulation.json",
+      "sha256": "b87cc8af3b984eb40752d492cdab357d8be6703bd9d112d59b7d59c5c1647f03"
+    }
+  },
+  "raw_sources": [
+    {
+      "path": "_training/train_D.csv",
+      "sha256": "4f2fab08929bae7fd6a142044a2ba98d093df17f1e7ca7834ab52ec721f3df78"
+    },
+    {
+      "path": "_training/train_C.csv",
+      "sha256": "4e10a420fae0b0e03f1574e3c7cd0e63731ddf2719e5f135889ff81a95b53e6d"
+    },
+    {
+      "path": "_training/train_B.csv",
+      "sha256": "77f8042c60e6e193364f0dab99c816bf65fa8b3d478cda6cf4d55ae304c485a6"
+    },
+    {
+      "path": "_training/train_A.csv",
+      "sha256": "4f95c02cac49fc913b113a5250d2722c242e54145c9432d7d82f50cc9d8df47d"
+    },
+    {
+      "path": "_training/train_1D.csv",
+      "sha256": "33c405a0a51b1e57dcb25a597585141dfccb5508c2e4635ac654174729fed1f8"
+    },
+    {
+      "path": "_training/train_2D.csv",
+      "sha256": "950864405342dd5e58107e7daa4aeb3cec17e3aa821034d83fc1668410e6dca9"
+    },
+    {
+      "path": "_training/train_3D.csv",
+      "sha256": "6f832c44d04a167b1458ab3c9c3a0625adcf37d656ca540b4e758039d7057a4d"
+    },
+    {
+      "path": "_training/train_4D.csv",
+      "sha256": "2c18fbaceb6fc0bb971d99942a1379020224f3924de744edb50e26e004653372"
+    },
+    {
+      "path": "_training/train_5D.csv",
+      "sha256": "3efd1ade4d93f8b344b5cf67517ca83cf3e22f8c6efce2ffe472cf10d00aadd5"
+    },
+    {
+      "path": "_training/train_6D.csv",
+      "sha256": "a90e226f22319cf37a305668e668914ab99ff9bf5a7d8b16b17a0892e474963d"
+    }
+  ],
+  "original_source_sha256": "f4dfef9301ccf2080aa5f5eba1fef0bafe39b2b6dab54e9d836cd32510fcac06",
+  "acceptance_eligible": false
+}

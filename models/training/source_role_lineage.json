@@ -1,0 +1,81 @@
+{
+  "schema": "source-player-role-lineage.v1",
+  "inputs": {
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "teacher_available_rows": {
+      "path": "dataset/roster_inputs/source_player_roles/teacher_cached_row_ids.npy",
+      "sha256": "7fe5fe7dcd13805c215d355d86450265b9b857b5dca184d22fc7590bb0df2846"
+    },
+    "validation_available_rows": {
+      "path": "dataset/roster_inputs/source_player_roles/validation_encoded_row_ids.npy",
+      "sha256": "566fe5aedbdc90cf775e85b6140fefce2200ec820dc02d9b500ebb7093a61603"
+    },
+    "official_candidates": {
+      "path": "dataset/testing/player_identification_candidates2_private.csv",
+      "sha256": "8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812"
+    }
+  },
+  "initial": {
+    "seed": 20261025,
+    "per_rank": 40,
+    "pool_size": 400,
+    "minimum_black_games": 120
+  },
+  "test_holdout": {
+    "seed": 20261026,
+    "pool_size": 400,
+    "minimum_black_games": 120
+  },
+  "opening_holdout": {
+    "seed": 20261111,
+    "extra_players": 200,
+    "minimum_games": 10
+  },
+  "covered_confirmation": {
+    "seed": 20261112,
+    "pool_size": 600,
+    "minimum_games": 10
+  },
+  "balanced_holdouts": {
+    "seeds": [
+      [
+        "internal",
+        20261121
+      ],
+      [
+        "confirm",
+        20261122
+      ]
+    ],
+    "pool_size": 600,
+    "minimum_games": 10
+  },
+  "candidate_matched": {
+    "seeds": [
+      20261130,
+      20261204
+    ],
+    "pool_size": 600,
+    "reference_games": 10,
+    "minimum_games": 10
+  },
+  "provenance": {
+    "availability": {
+      "path": "dataset/roster_inputs/source_player_roles/provenance.json",
+      "sha256": "ff1a652f47ae8176e55969cb1e2b860cf0559a21fb173c0f3f67b17811262db1"
+    },
+    "availability_rebuilt_from_raw": false,
+    "feature_values_included": false,
+    "source_revisions": {
+      "initial": "838af7c71a52b430d27880503bb9d736957b12ec2558fabbbdc7d5b9f665abdb",
+      "test_holdout": "d67d541a0e6f1c7ecb58935e8d9f5bc9ca7a4af7ab9fa0cbb600b23cf060779d",
+      "opening_holdout": "131df32169785746ab42f1fdb438a4660965249cf76e6368d8428a6eab4156bf",
+      "covered_confirmation": "12f02183e0bc0e7e1a73ddec37f71b680241ee3c279c4e7cfff4d9a15cd0ee11",
+      "balanced_holdouts": "5e227edd0637f3dc6da8148e6afd655af3d08c8662f6659598dd82d933f82f5a",
+      "candidate_matched": "e04a4e46a1d6512780bfddc84d61ab9cc64e77fc8ca25d0b230d794a7605d1ee"
+    }
+  }
+}

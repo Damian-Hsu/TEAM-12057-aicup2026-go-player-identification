@@ -1,0 +1,230 @@
+{
+  "schema": "go-player-id.selected-refinement.v1",
+  "status": "frozen-coefficients-not-end-to-end-validated-in-this-project",
+  "ordered_signals": [
+    {
+      "name": "paired_logits_gplda_q1",
+      "query_game_count": 1,
+      "coefficient": -0.01,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "paired_logits_hellinger_q2",
+      "query_game_count": 2,
+      "coefficient": 0.1,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "context_conditioned_move_matching_q3",
+      "query_game_count": 3,
+      "coefficient": 0.2,
+      "uses_9d": false,
+      "formula": "row_z(previous) - 0.07 * reference_length_logz + coefficient * row_z(signal)"
+    },
+    {
+      "name": "reverse_reference_game_matching_q2",
+      "query_game_count": 2,
+      "coefficient": 0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "forward_query_game_matching_q3",
+      "query_game_count": 3,
+      "coefficient": 0.08,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "surprisal_stratified_choice_ce_q1",
+      "query_game_count": 1,
+      "coefficient": 0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "phase_stratified_choice_gplda_q2",
+      "query_game_count": 2,
+      "coefficient": -0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_supervector_gplda_q3",
+      "query_game_count": 3,
+      "coefficient": 0.08,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "temporal_cnn_residual_q1",
+      "query_game_count": 1,
+      "coefficient": 0.5,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * (row_z(signal) - row_z(temporal_cosine_a))"
+    },
+    {
+      "name": "temporal_cnn_additive_q2",
+      "query_game_count": 2,
+      "coefficient": 0.06,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "rare_corner_sequence_bm25_q1",
+      "query_game_count": 1,
+      "coefficient": 0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "sgf_choice_early_fusion_gplda_q2",
+      "query_game_count": 2,
+      "coefficient": 0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_supervector_ce_correction_q3",
+      "query_game_count": 3,
+      "coefficient": -0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "wide_context_vlad_gplda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.2,
+      "uses_9d": false,
+      "formula": "row_z(previous) + 0.2 * min(1, query_target_moves / 128) * row_z(signal)"
+    },
+    {
+      "name": "context_occupancy_ce_correction_q2",
+      "query_game_count": 2,
+      "coefficient": -0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_fisher_vector_gplda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_fisher_vector_gplda_q3",
+      "query_game_count": 3,
+      "coefficient": 0.04,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "cnn_reference_ce_adaptive_normalization_correction_q2",
+      "query_game_count": 2,
+      "coefficient": -0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "dual_vlad_rbf_normalization_correction_q3",
+      "query_game_count": 3,
+      "coefficient": -0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "expert_choice_vlad_gplda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.01,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "expert_behavior_dynamics_gplda_q2",
+      "query_game_count": 2,
+      "coefficient": 0.03,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "whole_board_opening_tfidf_gplda_q3",
+      "query_game_count": 3,
+      "coefficient": 0.02,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_kernel_gplda_q5",
+      "query_game_count": 5,
+      "coefficient": 0.15,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "length_weighted_choice_bayes_plda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.03,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_lda_cosine_score_mean_q3",
+      "query_game_count": 3,
+      "coefficient": 0.05,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "query_aware_choice_bayes_plda_q5",
+      "query_game_count": 5,
+      "coefficient": 0.05,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "paired_policy_cnn_cross_color_subspace_q1",
+      "query_game_count": 1,
+      "coefficient": 0.01,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "dual_vlad_within_color_plda_q3",
+      "query_game_count": 3,
+      "coefficient": 0.08,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "sgf_macro_board_ce_q1",
+      "query_game_count": 1,
+      "coefficient": 0.01,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "choice_diagonal_covariance_bayes_plda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.05,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "expert_choice_mean_bayes_plda_q1",
+      "query_game_count": 1,
+      "coefficient": 0.03,
+      "uses_9d": true,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    },
+    {
+      "name": "joint_multimodal_ce_q1",
+      "query_game_count": 1,
+      "coefficient": 0.03,
+      "uses_9d": false,
+      "formula": "row_z(previous) + coefficient * row_z(signal)"
+    }
+  ]
+}

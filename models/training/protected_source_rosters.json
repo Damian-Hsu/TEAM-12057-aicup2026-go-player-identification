@@ -1,0 +1,73 @@
+{
+  "schema": "protected-source-rosters.v1",
+  "raw_sources": [
+    {
+      "path": "_training/train_D.csv",
+      "sha256": "4f2fab08929bae7fd6a142044a2ba98d093df17f1e7ca7834ab52ec721f3df78"
+    },
+    {
+      "path": "_training/train_C.csv",
+      "sha256": "4e10a420fae0b0e03f1574e3c7cd0e63731ddf2719e5f135889ff81a95b53e6d"
+    },
+    {
+      "path": "_training/train_B.csv",
+      "sha256": "77f8042c60e6e193364f0dab99c816bf65fa8b3d478cda6cf4d55ae304c485a6"
+    },
+    {
+      "path": "_training/train_A.csv",
+      "sha256": "4f95c02cac49fc913b113a5250d2722c242e54145c9432d7d82f50cc9d8df47d"
+    },
+    {
+      "path": "_training/train_1D.csv",
+      "sha256": "33c405a0a51b1e57dcb25a597585141dfccb5508c2e4635ac654174729fed1f8"
+    },
+    {
+      "path": "_training/train_2D.csv",
+      "sha256": "950864405342dd5e58107e7daa4aeb3cec17e3aa821034d83fc1668410e6dca9"
+    },
+    {
+      "path": "_training/train_3D.csv",
+      "sha256": "6f832c44d04a167b1458ab3c9c3a0625adcf37d656ca540b4e758039d7057a4d"
+    },
+    {
+      "path": "_training/train_4D.csv",
+      "sha256": "2c18fbaceb6fc0bb971d99942a1379020224f3924de744edb50e26e004653372"
+    },
+    {
+      "path": "_training/train_5D.csv",
+      "sha256": "3efd1ade4d93f8b344b5cf67517ca83cf3e22f8c6efce2ffe472cf10d00aadd5"
+    },
+    {
+      "path": "_training/train_6D.csv",
+      "sha256": "a90e226f22319cf37a305668e668914ab99ff9bf5a7d8b16b17a0892e474963d"
+    }
+  ],
+  "source_order": {
+    "path": "_features/recovery/rosters/clean_source_order/source_order.json",
+    "sha256": "5ab081bebad639bc507e50f7444c6fc981c2832e45c237a7f932af059d50aed4"
+  },
+  "known_source_receipt": {
+    "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/receipt.json",
+    "sha256": "a9d135cd8f841d010120a050b7efecea0b930ebda12e74804d1c6b7ed36f123a"
+  },
+  "selection": {
+    "cross_color_players_per_rank": 60,
+    "disjoint_cross_color_players_per_rank": 50,
+    "prepool_extra_players_per_rank": 20,
+    "source_games_per_color": 10,
+    "panel_reference_games_per_color": 5,
+    "panel_query_games_per_color": 2,
+    "extension_query_games_per_color": 1,
+    "depth_prepool_players_per_rank": 145,
+    "depth_candidate_games_per_player": 23,
+    "depth_players_per_rank": 100,
+    "depth_extra_games_per_player": 17
+  },
+  "original_source_sha256": {
+    "available_cross_color": "1541b942579012b15a34a237f6c1b0a473c1997885feb73a2b37088dee50ef23",
+    "unavailable_first_cross_color": "af915742c82e8c9f25b665e8fd03a0c3b6bf8899e281f2265f822fadbdae64ce",
+    "depth": "fbcab3d9dfab6a6b59bc454df8df86b3e2028bdab74af1a679e2aa4773cbdba9",
+    "query_extension": "3f61aa23ad2e908d432afd44875438febacfb8032dd1acdbc96d6eb69bc3b953"
+  },
+  "acceptance_eligible": false
+}

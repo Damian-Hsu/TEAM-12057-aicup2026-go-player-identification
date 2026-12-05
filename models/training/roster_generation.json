@@ -1,0 +1,186 @@
+{
+  "schema": "source-roster-generation.v1",
+  "raw_sources": [
+    {
+      "path": "_training/train_D.csv",
+      "sha256": "4f2fab08929bae7fd6a142044a2ba98d093df17f1e7ca7834ab52ec721f3df78"
+    },
+    {
+      "path": "_training/train_C.csv",
+      "sha256": "4e10a420fae0b0e03f1574e3c7cd0e63731ddf2719e5f135889ff81a95b53e6d"
+    },
+    {
+      "path": "_training/train_B.csv",
+      "sha256": "77f8042c60e6e193364f0dab99c816bf65fa8b3d478cda6cf4d55ae304c485a6"
+    },
+    {
+      "path": "_training/train_A.csv",
+      "sha256": "4f95c02cac49fc913b113a5250d2722c242e54145c9432d7d82f50cc9d8df47d"
+    },
+    {
+      "path": "_training/train_1D.csv",
+      "sha256": "33c405a0a51b1e57dcb25a597585141dfccb5508c2e4635ac654174729fed1f8"
+    },
+    {
+      "path": "_training/train_2D.csv",
+      "sha256": "950864405342dd5e58107e7daa4aeb3cec17e3aa821034d83fc1668410e6dca9"
+    },
+    {
+      "path": "_training/train_3D.csv",
+      "sha256": "6f832c44d04a167b1458ab3c9c3a0625adcf37d656ca540b4e758039d7057a4d"
+    },
+    {
+      "path": "_training/train_4D.csv",
+      "sha256": "2c18fbaceb6fc0bb971d99942a1379020224f3924de744edb50e26e004653372"
+    },
+    {
+      "path": "_training/train_5D.csv",
+      "sha256": "3efd1ade4d93f8b344b5cf67517ca83cf3e22f8c6efce2ffe472cf10d00aadd5"
+    },
+    {
+      "path": "_training/train_6D.csv",
+      "sha256": "a90e226f22319cf37a305668e668914ab99ff9bf5a7d8b16b17a0892e474963d"
+    }
+  ],
+  "families": {
+    "geometric_behavior_sources": {
+      "implementation": "geometric_behavior_sources",
+      "seed": 20261121,
+      "per_color": 8,
+      "minimum_games": 4,
+      "inputs": {
+        "raw_catalog": {
+          "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+          "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+        },
+        "parent_player_roles": {
+          "path": "_features/recovery/rosters/source_player_role_lineage_verified/balanced_roles.parquet",
+          "sha256": "cd08592270939fb2bd662cb680e9411d269b0ee02b1bf039dfb368a215f55ac0"
+        },
+        "player_roles": {
+          "path": "_features/recovery/rosters/source_player_role_lineage_verified/candidate_matched_roles_02.parquet",
+          "sha256": "e6c454b3255f2a2d979ddf01b753216b27626660e19551c67ec37fc42a9835a4"
+        }
+      },
+      "scope": "Sample the regenerated parent cohort first, then filter regenerated final training roles without rerunning RNG; role generation retains versioned historical availability metadata",
+      "role_generation": {
+        "config": {
+          "path": "models/training/source_role_lineage.json",
+          "sha256": "6cfc264ca6701c8375b77256b9141bfc62d785802f232ef9834d200e8d937995"
+        },
+        "receipt": "_features/recovery/rosters/source_player_role_lineage_verified/receipt.json"
+      }
+    },
+    "move_identity_sources": {
+      "implementation": "per_move_sources",
+      "seed": 20261410,
+      "players": 2000,
+      "games_per_player": 12,
+      "inputs": {
+        "training_rows": null
+      },
+      "scope": "Select from an explicit upstream training membership; does not reconstruct historical cache availability"
+    },
+    "validation_player_roles": {
+      "implementation": "rank_stratified_player_roles",
+      "seed": 20261025,
+      "per_rank": 40,
+      "pool_size": 400,
+      "minimum_black_games": 120,
+      "scope": "Player roles only; game cache-priority selection is a separate unresolved input contract"
+    },
+    "balanced_player_source": {
+      "implementation": "balanced_source",
+      "players_per_rank": 200,
+      "model_families": [
+        "temporal_balanced2000",
+        "reference_embedding",
+        "temporal_deep50_base"
+      ],
+      "seed": null,
+      "rng": "none; deterministic allocation",
+      "raw_root_order_rebuild_status": "Coverage, clean order and protection cohort selections regenerated; historical coverage/validation metadata and fixed validation layouts remain versioned inputs",
+      "inputs": {
+        "source_order": {
+          "path": "_features/recovery/rosters/clean_source_order/source_order.json",
+          "sha256": "5ab081bebad639bc507e50f7444c6fc981c2832e45c237a7f932af059d50aed4"
+        },
+        "feature_availability": {
+          "path": "_features/recovery/rosters/source_coverage/feature_availability.json",
+          "sha256": "9c20d0f267f990697d19df2b9ee2947446521b75eb2b09a299d5f07dbcf014c6"
+        },
+        "protected_layouts": [
+          {
+            "path": "dataset/roster_inputs/balanced_player_source/prior_public_layout.json",
+            "sha256": "9c5d4b0122033a6729114283e7096a74e39c4564e67860edb490e05ef373d6d5"
+          },
+          {
+            "path": "dataset/roster_inputs/balanced_player_source/prior_private_layout.json",
+            "sha256": "c50bab506d8065e89bada94c47e40834dd895dca28698b2224b79eb4a8c458b2"
+          }
+        ],
+        "protected_cohorts": [
+          {
+            "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/two_stage_source.json",
+            "sha256": "e6077c945000cc4b62cf5321215b80569e69476d3bef3906e6d9934589abb7e9"
+          },
+          {
+            "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/validation_transfer_source.json",
+            "sha256": "fa50dd60604ab161ea09ef5eb80fe8abe0d8ba0fbb6cfbb04e7ad0c8560137db"
+          },
+          {
+            "path": "_features/recovery/rosters/protected_panel_sources/mixed_query_source.json",
+            "sha256": "0cdd6e7ce8bf2aa53226f71cfe8ee04a9f2ed2a8d78845dcf7009ad1afdcad5b"
+          },
+          {
+            "path": "_features/recovery/rosters/protected_panel_sources/disjoint_mixed_query_source.json",
+            "sha256": "9d3698feb7a8e346ffde560b7755319e82c8b803f70053459431f76bb41d55e9"
+          }
+        ],
+        "heldout_cohort": {
+          "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/known_player_source.json",
+          "sha256": "692b2d91dc99ff75aa57f887f9dfb224a640102ea55539c2dcd70a593e1f0dac"
+        },
+        "heldout_split": {
+          "path": "_features/recovery/rosters/known_player_split/validation_split.npz",
+          "sha256": "5231fef972672e72fbbf978d0fd33a82fcb15c797c3d886a5d9fbf17dafcf59a"
+        }
+      },
+      "protection_generation": {
+        "known_source": {
+          "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/receipt.json",
+          "sha256": "a9d135cd8f841d010120a050b7efecea0b930ebda12e74804d1c6b7ed36f123a"
+        },
+        "panel_source": {
+          "path": "_features/recovery/rosters/protected_panel_sources/receipt.json",
+          "sha256": "5cf1e8a46228436f1405cfa8807a76bbb2abe305c28f18da9031aa712b6b440c"
+        },
+        "split": {
+          "path": "_features/recovery/rosters/known_player_split/receipt.json",
+          "sha256": "8bf6282481a73167c284f38de6d7d4d26a831908f6bbf95884d9d8ade5ea6675"
+        }
+      }
+    },
+    "deep_player_extension": {
+      "implementation": "deep_player_extension",
+      "seed": 20261750,
+      "rng": "numpy.random.default_rng / Generator.choice(replace=False)",
+      "extra_per_player": 25,
+      "model_families": [
+        "temporal_deep50",
+        "temporal_cosine_a",
+        "temporal_cosine_b",
+        "temporal_tuned_a",
+        "temporal_tuned_b",
+        "paired_policy_cnn"
+      ],
+      "status": "Selection function ported; exact raw row-ID mapping and protection roots not yet bound",
+      "inputs": {
+        "indexed_raw_games": null,
+        "base_keys": null,
+        "protected_sgfs": null,
+        "official_sgfs": null
+      }
+    }
+  }
+}

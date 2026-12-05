@@ -1,0 +1,19 @@
+{
+  "model_id": "temporal_residual1000",
+  "submitted_checkpoint_selection": {
+    "mode": "terminal",
+    "step": 12500,
+    "epoch": 20
+  },
+  "submitted_checkpoint": {
+    "path": "models/neural/temporal_residual1000.pt",
+    "sha256": "594cb792e8e8bf7fcc42f8714269c29536e94007a741db0648e7c04ab5547389"
+  },
+  "gpu_retraining": {
+    "config": "models/training/temporal_residual1000_gpu.json",
+    "selection_metric": "holdout Top1",
+    "tie_break": "earliest",
+    "published_completed_steps": 12500,
+    "published_selected_step": 10625
+  }
+}

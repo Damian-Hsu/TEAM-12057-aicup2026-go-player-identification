@@ -1,0 +1,31 @@
+{
+  "schema": "capped-source-expansion.v1",
+  "seed": 20261237,
+  "cap": 32,
+  "parts": 3,
+  "inputs": {
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "player_roles": {
+      "path": "_features/recovery/rosters/source_player_role_lineage_verified/candidate_matched_roles_02.parquet",
+      "sha256": "e6c454b3255f2a2d979ddf01b753216b27626660e19551c67ec37fc42a9835a4"
+    },
+    "role_receipt": {
+      "path": "_features/recovery/rosters/source_player_role_lineage_verified/receipt.json",
+      "sha256": "df904d7d80e9d865dc6cc3e3d171a98e3e8fc8d3307c1531d36ff6b48ff0af9d"
+    },
+    "existing_rows": {
+      "path": "_features/recovery/rosters/geometric_behavior_sources_generated_roles/training_rows.parquet",
+      "sha256": "1537531e770d9c19b70ddb716e97149bf6743b0cd4dcfb5d67d6db57123117ed"
+    },
+    "existing_receipt": {
+      "path": "_features/recovery/rosters/geometric_behavior_sources_generated_roles/receipt.json",
+      "sha256": "e2049955dbfa66193c8c609496bc8d1206aac41c2b6ce86c6e5a79fe838cbc11"
+    }
+  },
+  "original_source_sha256": "6478effdaa0b8c02ba16917aa254fdf39988f8f119fbc99c4eb8cf7b8cc9b2a0",
+  "eligible_source_sha256": "9b55ddef819f13ca966c20a642c75807f630e5c77bbddbc1941fa461ff5d4283",
+  "acceptance_eligible": false
+}

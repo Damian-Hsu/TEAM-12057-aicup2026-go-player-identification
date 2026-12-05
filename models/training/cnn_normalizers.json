@@ -1,0 +1,35 @@
+{
+  "schema": "cnn-normalizer-recipes.v1",
+  "source_binding": null,
+  "recipes": {
+    "human_normalizer": {
+      "input_dtype": "float16",
+      "width": 768,
+      "accumulation": "global_ordered_chunks",
+      "chunk_rows": 32768,
+      "variance_floor": 1e-12,
+      "std_floor": null,
+      "source_family": "balanced_player_source",
+      "training_selection": "First 50000 games of the ordered 54000-game source roster; exclude the final 4000 holdout games",
+      "fresh_bank_manifest": null,
+      "verified_source_sha256": {
+        "formula": "b295d8e79467154c2a1f8b353906537fc8aed36e9f3083e7c386e12799f5da05",
+        "entry": "f9824e7b75efd8447c8dc8905ef157913acec3d3e94d84e7d64061db694d48f8"
+      }
+    },
+    "standard_normalizer": {
+      "input_dtype": "float32",
+      "width": 768,
+      "accumulation": "ordered_games",
+      "chunk_rows": null,
+      "variance_floor": 0.0,
+      "std_floor": 0.0001,
+      "source_family": "known_player_source",
+      "training_selection": "For each of 2000 ordered classes, select games 0 through 7 from its 10-game block; 16000 training games, 1775333 original positions",
+      "fresh_bank_manifest": null,
+      "verified_source_sha256": {
+        "formula": "ca937713717184ebab0161b9498ba447cf4df690b2fb26f4e39d971ca199b328"
+      }
+    }
+  }
+}

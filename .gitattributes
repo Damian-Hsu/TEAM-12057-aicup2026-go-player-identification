@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+# Frozen CNN training protocols recorded this file's CRLF bytes.
+tools/modeling/temporal_cnn.py text eol=crlf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+models/extractors/KATAGO_NETWORK_LICENSE.txt text eol=lf
+*.csv -text
+*.pt -text
+*.ckpt -text
+*.npy -text
+*.npz -text

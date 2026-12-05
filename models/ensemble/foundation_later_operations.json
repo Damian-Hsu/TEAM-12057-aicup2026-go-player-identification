@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "conditional_choice_pooling",
+    "q": 5,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "0"
+  },
+  {
+    "stage": "whitened_choice_contrast",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "1"
+  },
+  {
+    "stage": "game_bayes_control",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 0.95,
+    "signal": "2"
+  },
+  {
+    "stage": "color_gate_contrast",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "3"
+  },
+  {
+    "stage": "cross_profile_rawmove_contrast",
+    "q": 1,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "4"
+  },
+  {
+    "stage": "cross_profile_rawmove_contrast",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "5"
+  },
+  {
+    "stage": "shared_paired_projection",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 1.0,
+    "signal": "6"
+  }
+]

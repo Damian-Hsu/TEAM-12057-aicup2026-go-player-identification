@@ -1,0 +1,16 @@
+{
+  "origin": "versioned_source_role_assignments",
+  "role_assignment_rebuilt": false,
+  "acceptance_eligible": false,
+  "scope": "Source player role roots for selection; upstream derivation remains unresolved",
+  "files": {
+    "parent_roles.parquet": {
+      "sha256": "cd08592270939fb2bd662cb680e9411d269b0ee02b1bf039dfb368a215f55ac0",
+      "bytes": 151128
+    },
+    "roles.parquet": {
+      "sha256": "e6c454b3255f2a2d979ddf01b753216b27626660e19551c67ec37fc42a9835a4",
+      "bytes": 151387
+    }
+  }
+}

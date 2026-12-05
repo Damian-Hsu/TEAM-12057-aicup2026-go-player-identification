@@ -1,0 +1,22 @@
+{
+  "source_files": [
+    {
+      "id": "paired_gplda_router",
+      "snapshot": "tools/modeling/selected_math/paired_gplda_router.py",
+      "snapshot_sha256": "a675517415362af190b3c741e6c3be7b7e9c980e1e8993230ca6d8e901b9cc7f",
+      "source_sha256": "f8d667d1737716da18c6606a046a85811df83a9880fdfcd795d471f6fb335eae"
+    },
+    {
+      "id": "array_lifetime",
+      "snapshot": "tools/modeling/selected_math/array_lifetime.py",
+      "snapshot_sha256": "180b00a4b87f14385b6455977ad3fe16c614a1af1f7218b638a9e8188e3bd325",
+      "source_sha256": "e6504454f9f19a3ca24cfb18475fa9b2506e929ee3c07c81a08ad36409541d73"
+    },
+    {
+      "id": "producer_support",
+      "snapshot": "tools/modeling/producer_support.py",
+      "snapshot_sha256": "7911eac5595d74d4892d5b18a5edb4acd9d196e46b42fa6095d11fc7695f1166",
+      "source_sha256": "7911eac5595d74d4892d5b18a5edb4acd9d196e46b42fa6095d11fc7695f1166"
+    }
+  ]
+}

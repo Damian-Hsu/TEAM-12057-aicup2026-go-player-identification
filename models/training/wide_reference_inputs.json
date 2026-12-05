@@ -1,0 +1,11 @@
+{
+  "schema": "wide-reference-raw-inputs.v1",
+  "seed": 20261781,
+  "source_config": {
+    "path": "models/training/deep_source_inputs.json",
+    "sha256": "21ac7e00936e5d80a18ab176796a02df00b14e31c4273db26f4d6a43abd249a2"
+  },
+  "retrieved_source_sha256": "5ecaee6f6383ee54868ebd7d2ee2c1031b0a5f9b7606ad678c14b03371f88b91",
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "primary-index-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "acceptance_eligible": false,
+  "extractors": [
+    "historical_standard_raw_checkpoint_bound",
+    "historical_standard_raw_checkpoint_unknown"
+  ],
+  "games": 41761,
+  "positions": 4638850,
+  "training_games": 39761,
+  "holdout_games": 2000,
+  "training_prefix": false,
+  "classes": 1000,
+  "normalization": {
+    "path": "models/neural/standard_normalizer.npz",
+    "sha256": "8f18bb8fe2b80f75004d146e764a121671329a2fcf2cd1a1a61bcd15de2835d5"
+  },
+  "source_roster_manifest_sha256s": [
+    "2d54a245537c2539fce2b3e683b00227ff203278d6d0852bb7f708d497250811",
+    "a8b82dbbdfad2e38d72c2e0dfce4b06e6b179ca4fec60d4856f3e37e9d052fda"
+  ],
+  "roster": {
+    "path": "_features/recovery/rosters/standard_residual_source/layout.npz",
+    "sha256": "bf7c3aeb49cd17359e5577ac9a36dd8036f2a80bfdbf59b5462e3028d726a984"
+  }
+}

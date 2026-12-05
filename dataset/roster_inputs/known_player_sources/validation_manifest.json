@@ -1,0 +1,20 @@
+{
+  "schema": "known-player-source-metadata.v2",
+  "feature_values_included": false,
+  "output_cohorts_included": false,
+  "upstream_selection_rebuilt": false,
+  "validation_pool": {
+    "path": "validation_pool.jsonl.gz",
+    "sha256": "e1b756b8d4736402ad5d523b94460045ecd396da382953b47420e87f26a59bd4",
+    "records": 19480,
+    "source_sha256": "51ce163808e55d2e8a2c4c06b4fe2bd2190d9db253633bd3489e6648e5c30eb6",
+    "projection": "role equals validation; key and dual SGF SHA only, retain original order"
+  },
+  "original_selection_code_sha256": "5a9f37e6628dddfdbcaa65073ceb04a147040a2d94c3a00792b4bfd15c78f6fd",
+  "original_transfer_code_sha256": "bc4b6805585b45d383c7551ebe1f800ecb2e76a1b5bc7680dd64205af3678762",
+  "unresolved": [
+    "Validation pool selection retains an explicit versioned source order",
+    "Original inventory own-turn equals legal-turn gate is not rebuilt here"
+  ],
+  "exclusion_pool_selection": "Regenerated from clean source order, raw catalog dual hashes and validation membership"
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "expanded-residual-source-roster.v1",
+  "inputs": {
+    "cohort": {
+      "path": "dataset/roster_inputs/standard_residual_source/depth_cohort.json",
+      "sha256": "627a0c9836aab69fbd30681bb7a51dd158f57fb2179bc555435fef13031fd2f1"
+    },
+    "base_manifest": {
+      "path": "dataset/roster_inputs/standard_residual_source/base_roster.json",
+      "sha256": "31a92e3cd9a907a070ee1a6c5f0c043f927022dffa5107398a83295209ff43e4"
+    },
+    "known": {
+      "path": "dataset/roster_inputs/standard_residual_source/initial_cohort.json",
+      "sha256": "43782ac073277acc9e5d6144da3475dcd3c174ccee0dfe7d17a91270161b06f9"
+    },
+    "additional": {
+      "path": "dataset/roster_inputs/standard_residual_source/audited_additional_games.json",
+      "sha256": "0fbcd2fcced2e4bf23b0d368a88ff314780db5d5febc2caa5f6e5784f109e5d9"
+    },
+    "split": {
+      "path": "dataset/roster_inputs/standard_residual_source/initial_split.npz",
+      "sha256": "76aa9955f577184d248c6b296d349aca4896be7a86191bffa826a205feb5bf99"
+    }
+  },
+  "recipe": {
+    "seed": 10935,
+    "epochs": 20,
+    "batch": 40,
+    "replacement_slots": 8
+  },
+  "expected_schedule_sha256": "740c107fefbdb1da02eba8b40c56460a071e1b738c934433bcd128cfb02febfa",
+  "source_cohort_selection_rebuilt": false,
+  "acceptance_eligible": false
+}

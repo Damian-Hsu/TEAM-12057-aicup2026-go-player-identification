@@ -1,0 +1,10 @@
+{
+  "purpose": "cache_backed_comparison_only",
+  "acceptance_eligible": false,
+  "excluded_output_roots": [
+    "models/retrained/comparison",
+    "models/retrained/temporal_deep50",
+    "models/retrained/normalizers/human_normalizer",
+    "models/retrained/smoke"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "known-player-game-split.v1",
+  "source": {
+    "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/known_player_source.json",
+    "sha256": "692b2d91dc99ff75aa57f887f9dfb224a640102ea55539c2dcd70a593e1f0dac"
+  },
+  "source_receipt": {
+    "path": "_features/recovery/rosters/known_player_sources_rebuilt_exclusions/receipt.json",
+    "sha256": "a9d135cd8f841d010120a050b7efecea0b930ebda12e74804d1c6b7ed36f123a"
+  },
+  "players": 2000,
+  "games_per_class": [
+    8,
+    2
+  ],
+  "original_source_sha256": "ac351c7621d2d164f75c69f392c6e3e2330aaf210aa68a646f3e7c6df9dbc368",
+  "acceptance_eligible": false
+}

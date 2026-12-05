@@ -1,0 +1,20 @@
+{
+  "schema": "primary-index-frozen-standard-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "source_roster_manifest_sha256": "2d54a245537c2539fce2b3e683b00227ff203278d6d0852bb7f708d497250811",
+  "extractors": [
+    "historical_standard_raw_checkpoint_bound",
+    "historical_standard_raw_checkpoint_unknown"
+  ],
+  "games": 54000,
+  "positions": 5998616,
+  "training_games": 50000,
+  "holdout_games": 4000,
+  "training_prefix": true,
+  "classes": 2000,
+  "data_policy": "verified_frozen_feature_library",
+  "complete": true,
+  "fresh_sgf_extraction": false,
+  "normalizer_asset": "standard_normalizer"
+}

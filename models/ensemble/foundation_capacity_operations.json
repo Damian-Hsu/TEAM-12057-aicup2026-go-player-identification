@@ -1,0 +1,65 @@
+[
+  {
+    "stage": "weighted_bayes_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "0"
+  },
+  {
+    "stage": "weighted_bayes_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "1"
+  },
+  {
+    "stage": "reference_redraw_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "2"
+  },
+  {
+    "stage": "reference_redraw_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "3"
+  },
+  {
+    "stage": "opposite_redraw_integration",
+    "q": 1,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "4"
+  },
+  {
+    "stage": "opposite_redraw_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "5"
+  },
+  {
+    "stage": "quality_skip_integration",
+    "q": 2,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "6"
+  },
+  {
+    "stage": "quality_skip_integration",
+    "q": 3,
+    "kind": "add",
+    "coefficient": 1.0,
+    "signal": "7"
+  },
+  {
+    "stage": "linear_capacity_integration",
+    "q": 2,
+    "kind": "normalized",
+    "coefficient": 0.9,
+    "signal": "8"
+  }
+]

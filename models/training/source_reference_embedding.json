@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "functional_family": "source_reference_embedding",
+  "systems": [
+    "EL_all",
+    "M_all"
+  ],
+  "input_width": 2304,
+  "projection_width": 256,
+  "torch_seed": 20261239,
+  "dev_seed": 20261239,
+  "episode_seed": 20261240,
+  "threads": 6,
+  "way": 256,
+  "support_games": 10,
+  "query_games": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "minimum_player_games": 15,
+  "dev_players": 500,
+  "normalization": {
+    "block_rows": 16384,
+    "accumulation": "float64_two_pass",
+    "epsilon_after_sqrt": 1e-06,
+    "storage": "float32",
+    "shift": "normalized_train_white_mean_minus_black_mean_torch_fp32"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01
+  },
+  "schedule": {
+    "warmup_steps": 100,
+    "horizon_steps": 12000
+  },
+  "selection": {
+    "every": 400,
+    "minimum_steps": 2400,
+    "patience": 4,
+    "stale_threshold": 0.002
+  },
+  "verified_roster": {
+    "sha256": "d8f5f37b1fefd5029f6ff4a7a2f28777a04c97f94b35aeaf172ff1bdaa3ca57b",
+    "rows": 217595,
+    "training_players": 4314,
+    "normalizer_rows": 195814,
+    "dev_player_sha256": "86a63a413deb973a18783bec00f3db9505518a448f7144528bb87f3cd20fe6da"
+  },
+  "reconstructed_schedule_check": {
+    "steps": 10400,
+    "episode_sha256": "417b4fcdcd78fcaeb3c4c7e537db3c32b65974079fe5728b8a41f2a4c0f32f91",
+    "dev_schedule_sha256": "53fa9fc491ec82a91766fbbdb868c6914b989ab03b55a71273da32ba198848de",
+    "original_persisted_schedule": false,
+    "forces_training_stop": false
+  },
+  "historical_selection": {
+    "observed_best_step": 8800,
+    "observed_stop_step": 10400,
+    "report_sha256": "811cbb7687b56c123ac54fd20e8baad6c0f0394bdff25558fa3542b5fcd95124",
+    "dev_episodes_sha256": "96d0d21755799cd7594c925a4d23ce6614000d045a6537d6e3f2ad4b1829c912",
+    "threads_provenance": "Original trainer defaults to six CPU threads; no launch override has been verified."
+  }
+}

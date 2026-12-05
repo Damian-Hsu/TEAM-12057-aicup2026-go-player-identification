@@ -1,0 +1,4 @@
+{
+  "pub2": {"random_seed_family": "A", "reference_cohort_seed": 20261122},
+  "priv2": {"random_seed_family": "B", "reference_cohort_seed": 20261123}
+}

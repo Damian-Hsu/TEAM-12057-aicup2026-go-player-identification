@@ -1,0 +1,49 @@
+{
+  "asset_name": "source_support_corrector",
+  "feature_recipe": "historical_human_centered_3k",
+  "dependencies": [
+    "temporal_cosine_a",
+    "human_normalizer"
+  ],
+  "encoder_config": "models/neural/encoders.json",
+  "device": "cuda",
+  "pools": {
+    "A": {
+      "roster": "tools/validate/pools/A.csv",
+      "reference_rows_sha256": "256b81256d00c76b4405e51aa8046b4710d7064ea76d0af613f207fe6ea31071",
+      "ordered_sgf_color_sha256": "5ca7716206be05f9eda36ec407e29eb37933a1144c68a240b4bf85e7082e682c",
+      "historic_source_axes_sha256": "e5ad863890da5bd64a9d9c92aeca3d877524afd8f5850d7ce1f34d24204fb167"
+    },
+    "B": {
+      "roster": "tools/validate/pools/B.csv",
+      "reference_rows_sha256": "b7770008ed33de3ecfebdce669341d98d08309bb122dc8f2045f8fd765ba9eb6",
+      "ordered_sgf_color_sha256": "f69b3c1b2e8c139ed78f7f38775ec4c3d15aeaa78b5192f223a9373d73e57710",
+      "historic_source_axes_sha256": "c74d9f9afbe8fab758d0cd985e384cf4a0f664985942ce847c67bf2141ed3b54"
+    }
+  },
+  "candidates_per_pool": 600,
+  "reference_games_per_candidate": 10,
+  "training_candidates_per_pool": 480,
+  "seed": 20261121,
+  "compact_width": 128,
+  "blas_threads": 2,
+  "adam_batch_size": 32,
+  "adam_lr": 0.003,
+  "checkpoints": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "historical_selected_epoch": 8,
+  "selection": "max equal-pool held-out utility; min CE then earliest on exact ties",
+  "evidence": {
+    "protocol": "5a3f2f7d143691081156452df967a37816161b96eace8ef6dfe921e60af50edf",
+    "crossfit_source": "6043af01d9314543e7a04cb1400312623ac43cbc7987e1192094782093273f5d",
+    "trainer_source": "30c54ab3af08ac58a8034525b00695dfcde328ef30dbea0fc32ad866e27c7032",
+    "model_receipt": "da09a903ac6604119d92b4b4a49cfa825e8a367f21d8a07815afa8da526e0096",
+    "selection_receipt": "d16deb08d7442cf080731981dfc05632f89eef9e55688aad7be5c3ec2ecb3e1b"
+  }
+}

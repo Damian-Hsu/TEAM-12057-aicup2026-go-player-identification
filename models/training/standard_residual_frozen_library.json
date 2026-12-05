@@ -1,0 +1,39 @@
+{
+  "schema": "primary-index-frozen-standard-source-bank.v1",
+  "index": "_features/index.sqlite",
+  "origin": "historical_import",
+  "extractors": [
+    "historical_standard_raw_checkpoint_bound",
+    "historical_standard_raw_checkpoint_unknown"
+  ],
+  "games": 41761,
+  "positions": 4638850,
+  "training_games": 39761,
+  "holdout_games": 2000,
+  "training_prefix": false,
+  "classes": 1000,
+  "source_roster_manifest_sha256s": [
+    "2d54a245537c2539fce2b3e683b00227ff203278d6d0852bb7f708d497250811",
+    "a8b82dbbdfad2e38d72c2e0dfce4b06e6b179ca4fec60d4856f3e37e9d052fda"
+  ],
+  "roster": {
+    "path": "_features/recovery/rosters/standard_residual_source/layout.npz",
+    "sha256": "bf7c3aeb49cd17359e5577ac9a36dd8036f2a80bfdbf59b5462e3028d726a984"
+  },
+  "data_policy": "verified_frozen_feature_library",
+  "complete": true,
+  "fresh_sgf_extraction": false,
+  "normalizer_asset": "standard_normalizer",
+  "source_membership_provenance": {
+    "source_cohort_selection_rebuilt": false,
+    "input_basis": "Versioned membership metadata and regenerated branch roster",
+    "roster_generation": {
+      "path": "models/training/standard_residual_roster.json",
+      "sha256": "665318d2604253bbfb4a95fef47e80a5464d7ed1699398f434f8e51072eee074"
+    },
+    "generated_roster": {
+      "path": "_features/recovery/rosters/standard_residual_source/roster.parquet",
+      "sha256": "44bd943951e8569cac091dc8671aa08092002a6b1823aa45d47cf42fbb00dfaf"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "temporal-cpu-numeric-runtime.v1",
+  "python": "3.12.14",
+  "platform": "linux",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.3",
+  "cpu_capability": "AVX512",
+  "torch_threads": 2,
+  "torch_build_sha256": "cd818ce1023b8ac3851c5dfc430f9b0c42fcf72d1d3fe1caba197aae9e73e0cc",
+  "libraries": {
+    "torch/lib/libtorch_cpu.so": "5acf62dcd9d367db4788122f8fefd506027ed5a7aec70467a7fffd08a97ad64c",
+    "numpy.libs/libscipy_openblas64_-f48b354e.so": "432e1c1739731468ba305771af96773939e43016643e2d630f58cb45b6670e96"
+  },
+  "vendor_dispatch_source": "tools/inference/mkl_vendor_dispatch.s",
+  "vendor_dispatch_reference": "https://petsc.org/main/manualpages/Sys/PetscOverrideIntelMKLCPUVendorDetection/"
+}

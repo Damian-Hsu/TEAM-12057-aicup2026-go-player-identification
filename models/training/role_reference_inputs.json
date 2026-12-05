@@ -1,0 +1,23 @@
+{
+  "schema": "role-reference-inputs.v1",
+  "seed": 20261850,
+  "cap": 50,
+  "minimum_games": 12,
+  "inputs": {
+    "source_config": {
+      "path": "models/training/deep_source_inputs.json",
+      "sha256": "21ac7e00936e5d80a18ab176796a02df00b14e31c4273db26f4d6a43abd249a2"
+    },
+    "reference_contract": {
+      "path": "_features/recovery/rosters/capped_reference_inputs/common_keys.parquet",
+      "sha256": "04da4c37fd3029bbc0493f6a8de88c0f2e9179c0376bcb9ec3ad1cd850ff2806"
+    },
+    "reference_receipt": {
+      "path": "_features/recovery/rosters/capped_reference_inputs/receipt.json",
+      "sha256": "78375ce58942eb1749d74bcd372fb7db628d8838b39ce41ac7fecc142eb792cb"
+    }
+  },
+  "retrieved_source_sha256": "f357e7912f02952d675f3509fa879502e2b16f459c4acbe56906b4536df6f700",
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}

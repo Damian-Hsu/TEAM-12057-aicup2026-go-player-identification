@@ -1,0 +1,37 @@
+{
+  "worker_log_sha256": "8ace0b54cf9f67e873ca724ea323b1237425b7ac7c5ae58aa2299a37267ad381",
+  "observed_jobs": 591,
+  "settings": {
+    "batch": [
+      "32"
+    ],
+    "config_sha256": [
+      "2dbfc4075c0d5e5432b326c74811eb1e1e0b88c9d4c89062fcdd0ee267dc7342"
+    ],
+    "dtype": [
+      "float16"
+    ],
+    "leo_clean_checkpoint_sha256": [
+      "f5fcac3335d032e14aa2a0a7afaaf13b819d4ea97b2f1f38c596387122a54a58"
+    ],
+    "precision": [
+      "bf16"
+    ],
+    "profile": [
+      "inverse_rank_12"
+    ],
+    "state_sha256": [
+      "674cba79f24707f88eaad27e906fd0f208ff02b66cddfd077ffdc816de6b6e93"
+    ],
+    "worker_sha256": [
+      "733af1d8b2231d2e2ac2a1acd64b49020ea1e4715b849fbfc7c303dd23e1cdc3"
+    ]
+  },
+  "evidence_scope": "Only the logged jobs; coverage of reused shards is unknown.",
+  "design_note_sha256": "47ab62f128ccf9f19a4cc26d48fd6cd63f9424669e34a13ac9f0692949df2567",
+  "additional_segment_hardware_evidence": "Design notes describe laptop workers and Colab L4 workers; exact packed-row attribution is unknown.",
+  "additional_segment_forward_precision": "BF16 described in design notes; complete per-shard receipts unknown",
+  "additional_segment_profile": "inverse_rank_12 described in design notes; complete per-shard receipts unknown",
+  "additional_segment_checkpoint_sha256": "unknown",
+  "additional_segment_batch_positions": "unknown"
+}

@@ -1,0 +1,18 @@
+{
+  "initial_state_sha256": "d33f3077fb1e7d93e18ef016122a03b81502e762f23cc0c9563cd1c630a6e489",
+  "original_model_source_sha256": "43c07f42b5573ab47f6d4468e6457c8247fed2be2ee53446947e5cefc149457c",
+  "model_seed": 20261531,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "minimum_learning_rate": 0.00015,
+  "heldout_batch": 64,
+  "terminal_step": 36075,
+  "torch_threads": 2,
+  "cublas_workspace_config": ":4096:8",
+  "cudnn_conv_workspace_cap": "512",
+  "original_accelerator": "NVIDIA L4",
+  "original_memory_fraction": 0.6,
+  "original_run_protocol_sha256": "7e8052bfcee8c5c8c1127bff7b46a21ede41586d57d364c523a4b62a2662c3c6",
+  "original_torch": "2.14.1+cu130",
+  "original_cudnn": 92800
+}

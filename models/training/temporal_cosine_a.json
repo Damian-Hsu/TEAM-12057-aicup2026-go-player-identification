@@ -1,0 +1,69 @@
+{
+  "schema_version": "s045.cnn-training.v1",
+  "model_id": "temporal_cosine_a",
+  "enable_training": true,
+  "model": {
+    "family": "phase_residual",
+    "input_width": 768,
+    "width": 256,
+    "classes": 2000,
+    "residual_conv": true,
+    "phase_count": 3,
+    "second_dilation": 1,
+    "dropout": 0.0,
+    "score_mode": "cosine",
+    "cosine_scale": 32.0,
+    "freeze_head_bias": true
+  },
+  "inputs": {
+    "bank_manifest": "../../_features/katago_humansl_3k/training/train/human_source_bank.json",
+    "normalization": {
+      "asset": "human_normalizer"
+    },
+    "schedule": {
+      "mode": "epoch_permutation",
+      "order_seed": 20261702,
+      "epochs": 15,
+      "expected_npy_sha256": "45ca8b4a06f8fecd7967bc71c48d82fdc474015f2099e38da5de9ad65240a814"
+    },
+    "frozen_bank_manifest": "deep50_frozen_library.json",
+    "frozen_normalizer_asset": "human_normalizer"
+  },
+  "initialization": {
+    "mode": "rebuilt_asset",
+    "asset": "temporal_deep50"
+  },
+  "recipe_fidelity": "Pinned source architecture, optimizer and schedule; full roster and rebuilt normalization required.",
+  "training": {
+    "seed": 20261119,
+    "batch_size": 40,
+    "epochs": 15,
+    "steps_per_epoch": 2405,
+    "total_steps": 36075,
+    "stop_step": 36075,
+    "lr": 0.0001,
+    "eta_min": 1e-05,
+    "weight_decay": 0.0001,
+    "angular_margin": 0.2,
+    "apply_dropout": false,
+    "bank_already_normalized": false,
+    "best_metric": "CE",
+    "cpu_threads": 2,
+    "normalization_mask": "masked_fill",
+    "checkpoint_selection": {
+      "mode": "terminal",
+      "step": 36075
+    },
+    "log_every": 5
+  },
+  "expected_roles": {
+    "training_games": 96229,
+    "holdout_games": 4000
+  },
+  "normalization_mask": "masked_fill",
+  "feature_profile": "three_k",
+  "provenance": {
+    "source_config_sha256": "af129e2250aedc8ea35717e0b4f71dc5a575713cb7a832d4c4641327b807bc8c",
+    "source_trainer_sha256": "6c889727f20202d04403a10a1284579dd3380c3ca4caa905560f0e8d618537d5"
+  }
+}

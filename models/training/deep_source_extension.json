@@ -1,0 +1,21 @@
+{
+  "schema": "deep-source-extension.v1",
+  "seed": 20261704,
+  "cap": 25,
+  "minimum_games": 20,
+  "source_config": {
+    "path": "models/training/deep_source_inputs.json",
+    "sha256": "21ac7e00936e5d80a18ab176796a02df00b14e31c4273db26f4d6a43abd249a2"
+  },
+  "prior_slate": {
+    "path": "_features/recovery/rosters/wide_reference_inputs/selection.parquet",
+    "sha256": "7c1f4c0bb0128b78c5c6bab671b0ad9b9347970f2bd373590a0812eb87a173ac"
+  },
+  "prior_receipt": {
+    "path": "_features/recovery/rosters/wide_reference_inputs/receipt.json",
+    "sha256": "62247849d8c2c71fbebd8939424d8974d475b8229543bf2d14c505228bedb473"
+  },
+  "retrieved_source_sha256": "a20c0d55dd54231691aa5f3ed67404266eeff6adc0c6f86b269cf30549c1e100",
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}

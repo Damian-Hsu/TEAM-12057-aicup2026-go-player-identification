@@ -1,0 +1,177 @@
+{
+  "schema": "deep-player-raw-sources.v1",
+  "seed": 20261750,
+  "extra_per_player": 25,
+  "inputs": {
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    },
+    "cohort": {
+      "path": "_features/recovery/rosters/balanced_player_source_generated_protection/roster.json",
+      "sha256": "0e40ce5dc83d50a840194734cf2e23458c47534fb83aed7daa3244761d9b043b"
+    },
+    "cohort_receipt": {
+      "path": "_features/recovery/rosters/balanced_player_source_generated_protection/receipt.json",
+      "sha256": "a73461b3d0d0efc92212cce8d900bf8afa7439eebd52a99d8d8691437559306e"
+    },
+    "parent_settings": {
+      "path": "models/training/roster_generation.json",
+      "sha256": "e7fa2be0caf8848600f7203262a8b47afff40b52c46ed526bae593552038ef0d"
+    },
+    "pool_A": {
+      "path": "tools/validate/pools/A.csv",
+      "sha256": "b66d59b6712459af77492679fa75f106e637d59ca41e528096a3f770835c5efd"
+    },
+    "pool_B": {
+      "path": "tools/validate/pools/B.csv",
+      "sha256": "2bcea099a88ab604a7166ac0b791cf5b5e9832e6fd8fa61bfefaf1280c1552f2"
+    },
+    "catalog_receipt": {
+      "path": "_features/recovery/rosters/raw_catalog/receipt.json",
+      "sha256": "34b5b51b701f65418780a7ce4791445b80216eff1af49b087113bd6fc207be48"
+    }
+  },
+  "protected_sources": [
+    {
+      "name": "move_part0",
+      "games": {
+        "path": "_features/recovery/rosters/move_source_inputs/part0/games_trainm_00.parquet",
+        "sha256": "fd34f47ad7b81b7defadab845f274e394d9433a53756327e736ec63afb80bb5e"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/move_source_inputs/receipt.json",
+        "sha256": "ce68e08ae90436940067655bc8f775653b34eebcaab3ebb336640b5147e2ce0d"
+      },
+      "output": "part0/games_trainm_00.parquet",
+      "generation_flag": "historical_labels_or_sgfs_used_as_generation_inputs"
+    },
+    {
+      "name": "move_part1",
+      "games": {
+        "path": "_features/recovery/rosters/move_source_inputs/part1/games_trainm_00.parquet",
+        "sha256": "03e2f4ff0a9e9cac49f6b254f946b6a97c2f1bdea961a9ff670baeed80fb7267"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/move_source_inputs/receipt.json",
+        "sha256": "ce68e08ae90436940067655bc8f775653b34eebcaab3ebb336640b5147e2ce0d"
+      },
+      "output": "part1/games_trainm_00.parquet",
+      "generation_flag": "historical_labels_or_sgfs_used_as_generation_inputs"
+    },
+    {
+      "name": "internal",
+      "games": {
+        "path": "_features/recovery/rosters/source_validation_internal/games.parquet",
+        "sha256": "fc4464b60c5c7e0c6eb6ea893a42478c2edd72f948c1eb9e64e3c11b5ad71538"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/source_validation_internal/receipt.json",
+        "sha256": "dd341f637bd90fcef5c23bf7db7fe370ecc6b89199ea8caef0f093b57c4aaefe"
+      },
+      "output": "games.parquet",
+      "generation_flag": "historical_games_or_questions_used_as_generation_inputs"
+    },
+    {
+      "name": "simulation",
+      "games": {
+        "path": "_features/recovery/rosters/source_validation_simulation/games.parquet",
+        "sha256": "74bd686d974050cb78a7e4c097e283dbe30f3e8a1e5b656cb38078473702fbf8"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/source_validation_simulation/receipt.json",
+        "sha256": "26c194314cfb89a8aa7f75841fcb3740d607a12ba4a94c6bda268d11633cf9fb"
+      },
+      "output": "games.parquet",
+      "generation_flag": "historical_games_or_questions_used_as_generation_inputs"
+    },
+    {
+      "name": "conditional",
+      "games": {
+        "path": "_features/recovery/rosters/source_validation_conditional/games.parquet",
+        "sha256": "d51f2fbb2721a67cddfd13b0ac8c276111dcef7918cb1a4b2a4cafcfec5f5a6f"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/source_validation_conditional/receipt.json",
+        "sha256": "76314d31b5394484211b1b76203fd6134f32ab2c1d2aa4ce7659eb1e344b715c"
+      },
+      "output": "games.parquet",
+      "generation_flag": "historical_games_or_questions_used_as_generation_inputs"
+    },
+    {
+      "name": "research_a",
+      "games": {
+        "path": "_features/recovery/rosters/research_source_pools/a_games.parquet",
+        "sha256": "5a97f9be7dace12c91117f354c1637062383df277f9071ba4f8c9ffdb3b1372f"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/research_source_pools/receipt.json",
+        "sha256": "b7174fc7c83a6375714aa64ca261b30c1fbc736b9862f42e40d64a57de220633"
+      },
+      "output": "a_games.parquet",
+      "generation_flag": "historical_research_pools_used_as_generation_inputs"
+    },
+    {
+      "name": "research_b",
+      "games": {
+        "path": "_features/recovery/rosters/research_source_pools/b_games.parquet",
+        "sha256": "72456ca099f828f824c76537708e75bab04c55e85d26d2a66f4356af16ca3686"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/research_source_pools/receipt.json",
+        "sha256": "b7174fc7c83a6375714aa64ca261b30c1fbc736b9862f42e40d64a57de220633"
+      },
+      "output": "b_games.parquet",
+      "generation_flag": "historical_research_pools_used_as_generation_inputs"
+    },
+    {
+      "name": "research_c",
+      "games": {
+        "path": "_features/recovery/rosters/research_source_pools/c_games.parquet",
+        "sha256": "94609fc8a6d0b63da05d2f9b38ba12b44459c042661768a71ee67732677386bd"
+      },
+      "receipt": {
+        "path": "_features/recovery/rosters/research_source_pools/receipt.json",
+        "sha256": "b7174fc7c83a6375714aa64ca261b30c1fbc736b9862f42e40d64a57de220633"
+      },
+      "output": "c_games.parquet",
+      "generation_flag": "historical_research_pools_used_as_generation_inputs"
+    }
+  ],
+  "official_sources": [
+    {
+      "path": "dataset/testing/player_identification_candidates2_private.csv",
+      "sha256": "8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812"
+    },
+    {
+      "path": "dataset/testing/player_identification_candidates2_public.csv",
+      "sha256": "ac3d7d20d1a19ee7e670638b556f5c3cc021904ca4e1644bc0d0bcec4ff6616d"
+    },
+    {
+      "path": "dataset/testing/player_identification_candidates_private.csv",
+      "sha256": "db2cfe33be9c1e36355fac5664b758909ef80bce1be257e55bae056fba40d963"
+    },
+    {
+      "path": "dataset/testing/player_identification_candidates_public.csv",
+      "sha256": "e662242cb0f0b2be2009c129abd291c9c852af7fae25d8f1e1c00208785ee24d"
+    },
+    {
+      "path": "dataset/testing/player_identification_test2_private.csv",
+      "sha256": "52e01bcc508e3e350f47b6430a7c841531976ac4a9d294fc2328b4570ca8a527"
+    },
+    {
+      "path": "dataset/testing/player_identification_test2_public.csv",
+      "sha256": "33485b58da29a43d53526f9f83d92ebdc4610948cb0f5249e07bba5cbdd53d6a"
+    },
+    {
+      "path": "dataset/testing/player_identification_test_private.csv",
+      "sha256": "eedd2630731070633dfa264897ac739aec03879f90ac57149bba033d9bd53dee"
+    },
+    {
+      "path": "dataset/testing/player_identification_test_public.csv",
+      "sha256": "fbf6f14de57bc37bbec6e3d732143a2561887d37b1f36271223ad1a14810ac74"
+    }
+  ],
+  "original_source_sha256": "d468f1e2c7bc600f2afd207d38902d790d6b5b54d76158b31b4be503efc746f8",
+  "acceptance_eligible": false
+}

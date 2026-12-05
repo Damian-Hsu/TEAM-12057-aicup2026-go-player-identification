@@ -1,0 +1,63 @@
+{
+  "schema": "shared-reference-source-inputs.v1",
+  "seeds": [
+    20261585,
+    20261586
+  ],
+  "inputs": {
+    "sequence_roster": {
+      "path": "_features/recovery/rosters/deep_sequence_roster/roster.parquet",
+      "sha256": "50ba7449494bbd0d591bec8d4cffbe7a3a984f1aabd54de780bd63100de9b8dc"
+    },
+    "sequence_rows": {
+      "path": "_features/recovery/rosters/deep_sequence_roster/source_rows.parquet",
+      "sha256": "9ac37ef547de945db2e89dc6deab1c922f064e2d3eea4a4599435cc10c11f363"
+    },
+    "sequence_receipt": {
+      "path": "_features/recovery/rosters/deep_sequence_roster/receipt.json",
+      "sha256": "75e0fea166060a8eae6406128c7c3202e938aa5924c2720f30f0a12a74d6347c"
+    },
+    "move_labels": {
+      "path": "_features/recovery/rosters/move_source_inputs/labels.parquet",
+      "sha256": "8e65b75891e76089c62b89a1ea938b2540fc1e89c8d142fdacc04056e1a01600"
+    },
+    "move_part0": {
+      "path": "_features/recovery/rosters/move_source_inputs/part0/games_trainm_00.parquet",
+      "sha256": "fd34f47ad7b81b7defadab845f274e394d9433a53756327e736ec63afb80bb5e"
+    },
+    "move_part1": {
+      "path": "_features/recovery/rosters/move_source_inputs/part1/games_trainm_00.parquet",
+      "sha256": "03e2f4ff0a9e9cac49f6b254f946b6a97c2f1bdea961a9ff670baeed80fb7267"
+    },
+    "move_receipt": {
+      "path": "_features/recovery/rosters/move_source_inputs/receipt.json",
+      "sha256": "ce68e08ae90436940067655bc8f775653b34eebcaab3ebb336640b5147e2ce0d"
+    },
+    "internal_games": {
+      "path": "_features/recovery/rosters/source_validation_internal/games.parquet",
+      "sha256": "fc4464b60c5c7e0c6eb6ea893a42478c2edd72f948c1eb9e64e3c11b5ad71538"
+    },
+    "internal_receipt": {
+      "path": "_features/recovery/rosters/source_validation_internal/receipt.json",
+      "sha256": "dd341f637bd90fcef5c23bf7db7fe370ecc6b89199ea8caef0f093b57c4aaefe"
+    },
+    "pool_A": {
+      "path": "tools/validate/pools/A.csv",
+      "sha256": "b66d59b6712459af77492679fa75f106e637d59ca41e528096a3f770835c5efd"
+    },
+    "pool_B": {
+      "path": "tools/validate/pools/B.csv",
+      "sha256": "2bcea099a88ab604a7166ac0b791cf5b5e9832e6fd8fa61bfefaf1280c1552f2"
+    },
+    "raw_catalog": {
+      "path": "_features/recovery/rosters/raw_catalog/catalog.parquet",
+      "sha256": "bc641387666f8cc74c5b6211ed0835a26484a2f2c977efa6c4a1ce2415e08a1f"
+    }
+  },
+  "retrieved_source_sha256": {
+    "role_freeze": "20757bb5fb18d9fef01dc3c8ae42b0891202b46a63460085300dd4a4d5335399",
+    "game_selection": "2eac27874b5fd0765555c9f9ceacb760a3d04f4808bc4297e2416b0f956982d2"
+  },
+  "historical_run_source_revision": "unknown",
+  "acceptance_eligible": false
+}
