@@ -499,7 +499,22 @@ KataGo 特徵抽取同樣在 GPU 上開啟 benchmark，從 SGF 重新抽取的�
 
 ## 原始抽取程式
 
-以下是獨立的抽取規格，用於從原始棋譜重建特徵。
+隨附的歷史特徵由下列程式從 SGF 抽出；不下載特徵庫時，可用同一組程式從官方棋譜重新抽取。每份配方固定網路、棋力條件、前向精度、回放規則與保存欄位，配方雜湊與原始 SGF 的 SHA-256 一起登錄到 `_features/index.sqlite`。
+
+```powershell
+.venv\Scripts\python.exe -c "from tools import features; print(features.extract(['humansl_3k', 'humansl_9d'], dataset='official', pool='pub2'))"
+```
+
+[`features.extract(extractors, dataset, pool)`](tools/features/dispatch.py) 只補齊索引中缺少的棋局與棋色，已登錄的視角直接略過。盤面回放在本機 CPU 進行，每盤只回放一次，同一份網路輸入分送給列出的各個配方；加上 `use_colab=True` 可另接 Colab L4 一起計算。單一 GPU 的版本為 [`features.extract_single`](tools/features/extract.py)。
+
+| 配方 | 網路與條件 | 前向精度 | 回放規則 | 保存內容 |
+|---|---|---|---|---|
+| `katago_standard`、`katago_standard_compiled`、`katago_standard_sample16` | Teacher | BF16 | 中國規則、simple ko、預設貼目 | 棋盤平均與落點各 384 維，FP32；`sample16` 以棋譜雜湊固定抽 16 手 |
+| `katago_standard_hd` | Teacher | FP32 | 依 HD 放讓子，日本規則，貼目 6.5（HD 0）或 0.5 | 同上，供標準 CNN 讀取 |
+| `humansl_3k`、`humansl_9d` | HumanSL，3K／9D 棋力條件 | BF16 | 中國規則、simple ko | 棋盤平均、落點與策略置中向量各 384 維（FP16），以及 5 個 FP32 純量 |
+| `humansl_3k_policy_centered_fp32`、`humansl_9d_policy_centered_fp32` | HumanSL，3K／9D | BF16，策略期望以 FP32 計算 | 中國規則、simple ko | 策略置中向量 384 維（FP16） |
+
+完整配方定義見 [recipes.py](tools/features/recipes.py)，回放規則見 [katago.py](tools/features/katago.py)。
 
 ### 舊題型的抽取環境
 
