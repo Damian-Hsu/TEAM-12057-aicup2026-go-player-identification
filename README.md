@@ -37,7 +37,7 @@ uv pip install --python _features/recovery/runtime/linux_cpu/bin/python --extra-
 | 模式 | GPU | 磁碟 |
 |---|---|---|
 | 原權重推論 | NVIDIA GPU 8 GB，實測環境為 RTX 5060 Laptop 8 GB | 空碟約 244 GB，另計 venv：歷史特徵 176.8 GB、Release 解開 1.1 GB、單輪推論增量 19.4 GiB，以及預設保留 40＋2 GiB |
-| 完整重訓 | 棋盤編碼器啟動時可用顯存至少 21.61 GiB（卡的總顯存至少 23.66 GB）；配對 CNN 正式入口要求 NVIDIA L4、PyTorch 2.14.1+cu130 與 cuDNN 92800，在 RTX 5060 上只執行過原批次的短跑 | 推論所需空間之外，棋盤編碼器另需 384 MiB 存放 checkpoint |
+| 完整重訓 | 棋盤編碼器與配對 CNN 的原訓練在 NVIDIA L4（24 GB）完成；配對 CNN 正式入口另核對 PyTorch 2.14.1+cu130 與 cuDNN 92800 | 推論所需空間之外，棋盤編碼器另需 384 MiB 存放 checkpoint |
 
 ### 運算環境
 
@@ -58,8 +58,6 @@ GitHub Release [v1.0](https://github.com/Damian-Hsu/TEAM-12057-aicup2026-go-play
 ```powershell
 .venv\Scripts\python.exe -c "from tools import preprocessing; preprocessing.download_release_assets()"
 ```
-
-下表大小以 MB（10⁶ 位元組）計。
 
 | 檔案 | 內容 | 大小 | SHA-256 |
 |---|---|---:|---|
@@ -508,6 +506,12 @@ KataGo 特徵抽取同樣在 GPU 上開啟 benchmark，從 SGF 重新抽取的�
 舊題型公、私榜使用 `katago_standard_compiled`：BF16 前向、channels-last、`torch.compile` 固定每批 2,048 局面，尾批重複最後一個有效局面補齊，只保留真實局面的 FP32 特徵。回放與每盤 16 個取樣局面沿用原規則。此路徑需要支援 CUDA、TorchInductor 和 Triton 的環境，使用獨立快取。
 
 這條重抽驗證路徑先比對固定棋譜的逐手及盤級特徵，再計算舊公榜、私榜各 400 題的有序 Top-5。
+
+## 生成式 AI 使用揭露
+
+團隊訂定研究方向，設計模型架構與訓練方法，查閱文獻、選用資料來源，並決定如何處理實驗問題及是否繼續。例如，團隊構想用時序 CNN 衡量每盤棋與一批已知棋手的相似程度，作為棋風表示。
+
+Codex（Sol 6.1）負責大部分程式實作及實驗執行。Claude 協助方法邏輯與程式審查、專案管理、文件及報告撰寫與潤稿。團隊另在 Antigravity 使用 Gemini 3.5 Flash 監看實驗及回報錯誤，後期以 Gemini 4 Neon 與 Codex 協作，逐項調整既定方法的細節並比較分數。團隊透過共用聊天室分派實作、資料查詢、文件撰寫和實驗監看等工作，並決定採用哪些調整。
 
 ## 授權
 
